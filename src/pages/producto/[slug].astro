@@ -108,7 +108,6 @@ const PLACEHOLDERS: Record<string, string> = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-  <script type="module" src="/src/scripts/cart.js"></script>
 
   <nav class="container py-4" aria-label="Breadcrumb">
     <ol class="flex items-center gap-2 text-sm text-ink-muted" role="list">
@@ -352,10 +351,9 @@ const PLACEHOLDERS: Record<string, string> = {
     </section>
   )}
 
-  <script type="module">
-    import { addToCart } from '/src/scripts/cart.js';
-
+  <script>
     document.addEventListener('DOMContentLoaded', () => {
+      const addToCart = window.addToCart;
       const qtyInput = document.getElementById('cantidad');
       const decrementBtn = document.querySelector('[data-action="decrement"]');
       const incrementBtn = document.querySelector('[data-action="increment"]');

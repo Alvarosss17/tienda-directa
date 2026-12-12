@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import { getCart } from '../scripts/cart.js';
 ---
 
 <Layout title="Tu carrito · Tienda3D" description="Revisa y gestiona tus productos antes de pagar">
@@ -49,7 +48,6 @@ import { getCart } from '../scripts/cart.js';
     </div>
   </section>
 
-  <script type="module" src="/src/scripts/cart.js"></script>
   <script type="module">
     import { calcTotals, formatPrice } from '/src/lib/cart-calc.ts';
     document.addEventListener('DOMContentLoaded', () => {
