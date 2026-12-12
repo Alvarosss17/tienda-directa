@@ -6,6 +6,11 @@ const IS_PRODUCTION = import.meta.env.PROD === 'true' || import.meta.env.NODE_EN
 const CSRF_SECRET = import.meta.env.CSRF_SECRET || (!IS_PRODUCTION ? 'dev-secret-change-in-production' : undefined);
 const CSRF_COOKIE = 'csrf_token';
 
+function makeNonce(): string {
+  const buf = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(buf, b => b.toString(16).padStart(2, '0')).join('');
+}
+
 function getCsrfSecret(): string {
   if (!CSRF_SECRET) {
     return 'dev-secret-change-in-production';
@@ -63,6 +68,7 @@ async function validateCsrfToken(request: Request, token: string): Promise<boole
 
 export const onRequest: APIMiddleware = async (context, next) => {
   const { request, url } = context;
+  const nonce = makeNonce();
 
   // Protect admin routes
   if (ADMIN_PATHS.some(path => url.pathname.startsWith(path))) {
@@ -117,7 +123,7 @@ export const onRequest: APIMiddleware = async (context, next) => {
     const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(token));
     const sigHex = Array.from(new Uint8Array(signature)).map(b => b.toString(16).padStart(2, '0')).join('');
     const fullToken = `${token}.${sigHex}`;
-    response.headers.append('Set-Cookie', `${CSRF_COOKIE}=${fullToken}; Path=/; SameSite=Lax; Secure`);
+    response.headers.append('Set-Cookie', `${CSRF_COOKIE}=${fullToken}; Path=/; SameSite=Strict; Secure; HttpOnly`);
   }
 
   response.headers.set('X-Content-Type-Options', 'nosniff');
@@ -127,14 +133,24 @@ export const onRequest: APIMiddleware = async (context, next) => {
     'Content-Security-Policy',
     [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com/",
+      "script-src 'self' https://www.googletagmanager.com/",
       "style-src 'self' https://fonts.googleapis.com/",
       "img-src 'self' data: https:",
       "font-src 'self' https://fonts.gstatic.com/",
       "connect-src 'self'",
       "frame-ancestors 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
     ].join('; ')
   );
+
+  response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  response.headers.set(
+    'Permissions-Policy',
+    'geolocation=(), microphone=(), camera=(), payment=(), usb=()'
+  );
+  response.headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+  response.headers.set('Cross-Origin-Opener-Policy', 'same-origin');
 
   return response;
 };

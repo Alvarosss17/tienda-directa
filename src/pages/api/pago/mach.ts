@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { commitMachPayment } from '../../../lib/payment/mach';
-import { updateOrderPayment, updateOrderStatus } from '../../../lib/orders';
+import { updateOrderPayment, updateOrderStatus, getOrder } from '../../../lib/orders';
 
 export const prerender = false;
 
@@ -12,6 +12,33 @@ export const GET: APIRoute = async ({ url }) => {
     return new Response(
       `<html><body><h1>Error: Token faltante</h1><a href="/checkout">Volver al checkout</a></body></html>`,
       { status: 400, headers: { 'Content-Type': 'text/html' } }
+    );
+  }
+  if (!ordenId) {
+    return new Response(
+      `<html><body><h1>Error: Orden faltante</h1><a href="/checkout">Volver al checkout</a></body></html>`,
+      { status: 400, headers: { 'Content-Type': 'text/html' } }
+    );
+  }
+
+  // Verificar que la orden existe y el token corresponde
+  const order = await getOrder(ordenId);
+  if (!order) {
+    return new Response(
+      `<html><body><h1>Error: Orden no encontrada</h1><a href="/checkout">Volver al checkout</a></body></html>`,
+      { status: 404, headers: { 'Content-Type': 'text/html' } }
+    );
+  }
+  if (order.token && order.token !== token) {
+    return new Response(
+      `<html><body><h1>Error: Token no coincide con la orden</h1><a href="/checkout">Volver al checkout</a></body></html>`,
+      { status: 403, headers: { 'Content-Type': 'text/html' } }
+    );
+  }
+  if (order.estado === 'pagado') {
+    return new Response(
+      `<html><body><h1>Orden ya pagada</h1><a href="/gracias?orden=${ordenId}&pago=mach">Ver confirmación</a></body></html>`,
+      { status: 200, headers: { 'Content-Type': 'text/html' } }
     );
   }
 

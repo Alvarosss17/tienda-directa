@@ -16,6 +16,31 @@ const PHONE_REGEX = /^\+56\s?9\s?\d{8}$/;
 
 const BASE_URL = import.meta.env.PUBLIC_SITE_URL || 'http://localhost:4321';
 
+// Rate limiting simple en memoria (por IP y por email)
+const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minuto
+const RATE_LIMIT_MAX_REQUESTS = 10; // 10 requests por ventana
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+
+function rateLimit(key: string): boolean {
+  const now = Date.now();
+  const entry = rateLimitMap.get(key);
+  if (!entry || now > entry.resetAt) {
+    rateLimitMap.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+  if (entry.count >= RATE_LIMIT_MAX_REQUESTS) {
+    return false;
+  }
+  entry.count++;
+  return true;
+}
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get('x-forwarded-for');
+  if (forwarded) return forwarded.split(',')[0].trim();
+  return 'unknown';
+}
+
 function redactPII(cliente: any) {
   return {
     nombre: '[redacted]',
@@ -36,6 +61,13 @@ export const GET: APIRoute = async ({ url }) => {
       headers: { 'Content-Type': 'application/json' },
     });
   }
+  // Rate limiting por email en consulta de órdenes
+  if (!rateLimit(`email-query:${email.toLowerCase()}`)) {
+    return new Response(JSON.stringify({ success: false, error: 'Demasiadas solicitudes. Intenta de nuevo más tarde.' }), {
+      status: 429,
+      headers: { 'Content-Type': 'application/json', 'Retry-After': '60' },
+    });
+  }
   const orders = await getOrdersByEmail(email);
   return new Response(JSON.stringify({ orders }), {
     status: 200,
@@ -44,6 +76,15 @@ export const GET: APIRoute = async ({ url }) => {
 };
 
 export const POST: APIRoute = async ({ request }) => {
+  // Rate limiting por IP
+  const ip = getClientIp(request);
+  if (!rateLimit(`ip:${ip}`)) {
+    return new Response(JSON.stringify({ success: false, error: 'Demasiadas solicitudes. Intenta de nuevo más tarde.' }), {
+      status: 429,
+      headers: { 'Content-Type': 'application/json', 'Retry-After': '60' },
+    });
+  }
+
   try {
     const body = await request.json();
 
@@ -52,6 +93,16 @@ export const POST: APIRoute = async ({ request }) => {
       cliente: { nombre: string; email: string; telefono: string; region: string; direccion: string; comentarios?: string; marketing?: boolean };
       pago: 'webpay' | 'mach' | 'transferencia';
     };
+
+    // Rate limiting por email (para evitar enumeración y spam)
+    if (cliente?.email) {
+      if (!rateLimit(`email:${cliente.email.toLowerCase()}`)) {
+        return new Response(JSON.stringify({ success: false, error: 'Demasiadas solicitudes. Intenta de nuevo más tarde.' }), {
+          status: 429,
+          headers: { 'Content-Type': 'application/json', 'Retry-After': '60' },
+        });
+      }
+    }
 
     // Server-side validation
     if (!items?.length) {
