@@ -1,0 +1,69 @@
+---
+import arrowRight from '@phosphor-icons/core/assets/light/arrow-right-light.svg?raw';
+import phone from '@phosphor-icons/core/assets/light/phone-light.svg?raw';
+import check from '@phosphor-icons/core/assets/light/check-light.svg?raw';
+import truck from '@phosphor-icons/core/assets/light/truck-light.svg?raw';
+import shieldCheck from '@phosphor-icons/core/assets/light/shield-check-light.svg?raw';
+import creditCard from '@phosphor-icons/core/assets/light/credit-card-light.svg?raw';
+import facebook from '@phosphor-icons/core/assets/light/facebook-logo-light.svg?raw';
+import instagram from '@phosphor-icons/core/assets/light/instagram-logo-light.svg?raw';
+import twitter from '@phosphor-icons/core/assets/light/twitter-logo-light.svg?raw';
+import mail from '@phosphor-icons/core/assets/light/envelope-light.svg?raw';
+import mapPin from '@phosphor-icons/core/assets/light/map-pin-light.svg?raw';
+import quotes from '@phosphor-icons/core/assets/light/quotes-light.svg?raw';
+import user from '@phosphor-icons/core/assets/light/user-light.svg?raw';
+import rotateCcw from '@phosphor-icons/core/assets/light/device-rotate-light.svg?raw';
+import search from '@phosphor-icons/core/assets/light/magnifying-glass-light.svg?raw';
+import chevronDown from '@phosphor-icons/core/assets/light/arrow-down-light.svg?raw';
+import chevronRight from '@phosphor-icons/core/assets/light/arrow-right-light.svg?raw';
+import shoppingBag from '@phosphor-icons/core/assets/light/shopping-bag-light.svg?raw';
+import star from '@phosphor-icons/core/assets/light/star-light.svg?raw';
+import chat from '@phosphor-icons/core/assets/light/chat-light.svg?raw';
+import x from '@phosphor-icons/core/assets/light/x-light.svg?raw';
+import minus from '@phosphor-icons/core/assets/light/minus-light.svg?raw';
+import plus from '@phosphor-icons/core/assets/light/plus-light.svg?raw';
+import upload from '@phosphor-icons/core/assets/light/upload-light.svg?raw';
+import info from '@phosphor-icons/core/assets/light/info-light.svg?raw';
+
+const icons = {
+  arrowRight,
+  phone,
+  check,
+  truck,
+  shieldCheck,
+  creditCard,
+  facebook,
+  instagram,
+  twitter,
+  mail,
+  mapPin,
+  quote: quotes,
+  user,
+  rotateCcw,
+  search,
+  chevronDown,
+  chevronRight,
+  shoppingBag,
+  star,
+  chat,
+  x,
+  minus,
+  plus,
+  upload,
+  info,
+};
+
+interface Props {
+  name: keyof typeof icons;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className = '' } = Astro.props;
+const svg = icons[name]?.toString().replace(
+  '<svg ',
+  `<svg aria-hidden="true" focusable="false" width="${size}" height="${size}" class="${className}" `
+) || '';
+---
+
+<Fragment set:html={svg} />

@@ -1,0 +1,140 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+const footerLinks = {
+  empresa: [
+    { href: '/sobre-nosotros', label: 'Sobre nosotros' },
+    { href: '/contacto', label: 'Contacto' },
+    { href: '/prensa', label: 'Prensa' },
+    { href: '/trabaja-con-nosotros', label: 'Trabaja con nosotros' },
+  ],
+  ayuda: [
+    { href: '/preguntas-frecuentes', label: 'Preguntas frecuentes' },
+    { href: '/envios-y-devoluciones', label: 'Envíos y devoluciones' },
+    { href: '/metodos-de-pago', label: 'Métodos de pago' },
+    { href: '/condiciones', label: 'Condiciones de uso' },
+  ],
+  legal: [
+    { href: '/privacidad', label: 'Política de privacidad' },
+    { href: '/cookies', label: 'Política de cookies' },
+    { href: '/aviso-legal', label: 'Aviso legal' },
+  ],
+};
+
+const features = [
+  { icon: 'truck', label: 'Envío gratis +$30.000', desc: 'Chile continental, 24 h hábiles' },
+  { icon: 'shieldCheck', label: 'Pago 100 % seguro', desc: 'Tarjeta, MACH, Webpay, transferencia' },
+  { icon: 'rotateCcw', label: 'Garantía 14 días', desc: 'Reimpresión gratis si hay defecto' },
+  { icon: 'user', label: 'Soporte maker en Chile', desc: 'Respuesta < 2 h hábiles' },
+];
+
+const social = [
+  { icon: 'facebook', href: 'https://facebook.com/tienda3d', label: 'Facebook' },
+  { icon: 'instagram', href: 'https://instagram.com/tienda3d', label: 'Instagram' },
+  { icon: 'twitter', href: 'https://twitter.com/tienda3d', label: 'Twitter' },
+  { icon: 'mail', href: 'mailto:hola@tienda3d.cl', label: 'Email' },
+];
+---
+
+<footer class="border-t border-border bg-surface" role="contentinfo">
+  <div class="container py-20 px-0">
+    <div class="grid grid-cols-2 md:grid-cols-6 gap-10 mb-14">
+      <div class="col-span-2">
+        <Logo />
+        <p class="mt-4 text-sm text-ink-muted text-pretty max-w-xs">
+          Impresión 3D en resina y filamento hecha en Chile. Entrega en 24 h, envío gratis desde $30.000 y garantía de calidad.
+        </p>
+        <div class="mt-6 flex gap-4">
+          {social.map((s) => (
+            <a href={s.href} class="icon p-2 text-ink-muted hover:text-accent rounded-lg bg-surface-raised transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-label={s.label} target="_blank" rel="noopener noreferrer">
+              <Icon name={s.icon} size={20} class="font-bold" />
+            </a>
+          ))}
+        </div>
+      </div>
+      <nav aria-label="Empresa">
+        <h3 class="font-semibold text-ink mb-4">Empresa</h3>
+        <ul class="space-y-2 text-sm text-ink-muted text-pretty">
+          {footerLinks.empresa.map((link) => (
+            <li><a href={link.href} class="hover:text-accent transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-label="Ayuda">
+        <h3 class="font-semibold text-ink mb-4">Ayuda</h3>
+        <ul class="space-y-2 text-sm text-ink-muted text-pretty">
+          {footerLinks.ayuda.map((link) => (
+            <li><a href={link.href} class="hover:text-accent transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h3 class="font-semibold text-ink mb-4">Legal</h3>
+        <ul class="space-y-2 text-sm text-ink-muted text-pretty">
+          {footerLinks.legal.map((link) => (
+            <li><a href={link.href} class="hover:text-accent transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div>
+        <h3 class="font-semibold text-ink mb-4">Suscríbete</h3>
+        <p class="text-sm text-ink-muted text-pretty mb-3">Ofertas exclusivas y novedades. Sin spam.</p>
+        <form class="flex gap-2" id="form-newsletter">
+          <label for="email-footer" class="sr-only">Email</label>
+          <input type="email" id="email-footer" name="email" placeholder="tu@email.cl" required class="flex-1 px-4 py-2.5 text-sm bg-surface-raised border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent" />
+          <button type="submit" class="btn btn--primary btn--sm whitespace-nowrap" id="btn-newsletter">Suscribirme</button>
+        </form>
+        <div id="msg-newsletter" class="mt-2 hidden text-sm"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-14 pt-8 border-t border-border">
+      {features.map((f) => (
+        <div class="flex gap-3">
+          <span class="icon p-2.5 bg-accent-muted text-accent rounded-lg flex-shrink-0">
+            <Icon name={f.icon} size={20} class="font-bold" />
+          </span>
+          <div>
+            <p class="font-medium text-ink">{f.label}</p>
+            <p class="text-sm text-ink-muted">{f.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-ink-muted text-pretty">
+      <p>&copy; {new Date().getFullYear()} Tienda3D. Todos los derechos reservados.</p>
+      <p>Hecho en Chile por makers, para makers.</p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('form-newsletter')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const msg = document.getElementById('msg-newsletter');
+
+      btn.disabled = true;
+      btn.textContent = 'Suscribiendo...';
+
+      const formData = new FormData(form);
+      try {
+        const res = await fetch('/api/newsletter', { method: 'POST', body: formData });
+        const data = await res.json();
+        msg.className = 'mt-2 text-sm ' + (data.success ? 'text-green-600' : 'text-red-600');
+        msg.textContent = data.message || data.error;
+        msg.classList.remove('hidden');
+        if (data.success) form.reset();
+      } catch {
+        msg.className = 'mt-2 text-sm text-red-600';
+        msg.textContent = 'Error de conexión. Intenta de nuevo.';
+        msg.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Suscribirme';
+      }
+    });
+  </script>
+</footer>

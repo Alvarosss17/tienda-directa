@@ -1,0 +1,211 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Métodos de pago · Tienda3D" description="Webpay Plus (Transbank), MACH, Transferencia bancaria. Pagos seguros, confirmación inmediata o reserva 24h">
+  <section class="section bg-bg" aria-labelledby="payments-title">
+    <div class="container max-w-3xl">
+      <header class="text-center mb-16 reveal">
+        <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Checkout</p>
+        <h1 id="payments-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink">
+          Métodos de pago
+        </h1>
+        <p class="text-lg text-ink-muted text-pretty mt-4">Tres opciones seguras. Elige la que te acomode.</p>
+      </header>
+
+      <article class="prose prose-invert max-w-none reveal space-y-12" style="transition-delay: 100ms">
+        <section aria-labelledby="webpay">
+          <h2 id="webpay" class="text-2xl font-semibold text-ink mb-4 flex items-center gap-3">
+            <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4v16h16V4zm-2 14H6V6h12v12z"/></svg>
+            Webpay Plus (Transbank)
+          </h2>
+          <p class="text-ink-muted text-pretty"><strong>Pago con tarjeta débito o crédito, redirección segura al portal de Transbank.</strong></p>
+
+          <h3 class="text-xl font-semibold text-ink mt-6 mb-3">Tarjetas aceptadas</h3>
+          <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty">
+            <li>Visa (débito y crédito)</li>
+            <li>Mastercard (débito y crédito)</li>
+            <li>American Express (crédito)</li>
+            <li>Tarjetas de tiendas con convenio Redcompra (CMR, Presto, etc.)</li>
+          </ul>
+
+          <h3 class="text-xl font-semibold text-ink mt-6 mb-3">Cómo funciona</h3>
+          <ol class="list-decimal list-inside space-y-2 text-ink-muted text-pretty">
+            <li>Seleccionas "Webpay Plus" en el checkout y confirmas el pedido.</li>
+            <li>Te redirigimos al portal seguro de <strong>Transbank</strong> (salís de nuestro sitio).</li>
+            <li>Ingresas tus datos de tarjeta en el formulario de Transbank (nosotros nunca los vemos).</li>
+            <li>Transbank autoriza y nos notifica al instante.</li>
+            <li>Volvés a nuestra página de confirmación con tu número de orden.</li>
+          </ol>
+
+          <h3 class="text-xl font-semibold text-ink mt-6 mb-3">Detalles clave</h3>
+          <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty">
+            <li><strong>Confirmación:</strong> inmediata. El pedido pasa a "Pagado" al segundo.</li>
+            <li><strong>Cuotas:</strong> según tu banco y tarjeta (3, 6, 12, 24 cuotas sin interés si el banco lo ofrece).</li>
+            <li><strong>Seguridad:</strong> 3D Secure 2.0, tokenización, certificación PCI DSS Nivel 1 (Transbank).</li>
+            <li><strong>Comprobante:</strong> recibes boleta/factura electrónica por email + comprobante de Transbank.</li>
+            <li><strong>Límite:</strong> el que tenga tu tarjeta/banco. No tenemos mínimo ni máximo por nuestra parte.</li>
+          </ul>
+
+          <div class="bg-surface-raised rounded-xl p-6 border border-border mt-6">
+            <p class="text-ink-muted text-pretty"><strong>¿La redirección falla o se cierra la ventana?</strong> No recargues. Espera 2 minutos y revisa tu email: si el pago fue aprobado, la orden ya está confirmada. Si no llegó nada, el pago fue rechazado por el banco; volvé al carrito e intentá de nuevo o elegí otro método.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="mach">
+          <h2 id="mach" class="text-2xl font-semibold text-ink mb-4 flex items-center gap-3">
+            <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+            MACH (Banco Bci)
+          </h2>
+          <p class="text-ink-muted text-pretty"><strong>Pago con saldo de la app MACH. Redirección segura, sin tarjeta física.</strong></p>
+
+          <h3 class="text-xl font-semibold text-ink mt-6 mb-3">Requisitos</h3>
+          <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty">
+            <li>Tener la app <strong>MACH</strong> instalada y cuenta activa.</li>
+            <li>Saldo suficiente en la cuenta MACH (no usa línea de crédito).</li>
+            <li>Celular con acceso a internet para autorizar en la app.</li>
+          </ul>
+
+          <h3 class="text-xl font-semibold text-ink mt-6 mb-3">Cómo funciona</h3>
+          <ol class="list-decimal list-inside space-y-2 text-ink-muted text-pretty">
+            <li>Seleccionas "MACH" en el checkout y confirmas el pedido.</li>
+            <li>Te redirigimos al portal de <strong>MACH/Bci</strong>.</li>
+            <li>Ingresas tu RUT y recibís una notificación push en la app MACH.</li>
+            <li>Abrís la app, revisás el monto y tocás <strong>"Pagar"</strong>.</li>
+            <li>MACH nos notifica al instante y volvés a nuestra confirmación.</li>
+          </ol>
+
+          <h3 class="text-xl font-semibold text-ink mt-6 mb-3">Detalles clave</h3>
+          <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty">
+            <li><strong>Confirmación:</strong> inmediata. Igual que Webpay.</li>
+            <li><strong>Sin cuotas:</strong> es débito directo a tu saldo MACH.</li>
+            <li><strong>Seguridad:</strong> autorización en app con huella/FaceID/PIN, tokenización.</li>
+            <li><strong>Comprobante:</strong> boleta/factura por email + comprobante en la app MACH.</li>
+            <li><strong>Límite diario:</strong> el que tenga tu cuenta MACH (configurable en la app).</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="transferencia">
+          <h2 id="transferencia" class="text-2xl font-semibold text-ink mb-4 flex items-center gap-3">
+            <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+            Transferencia bancaria
+          </h2>
+          <p class="text-ink-muted text-pretty"><strong>Pago por transferencia electrónica. El pedido queda reservado 24 horas hábiles.</strong></p>
+
+          <h3 class="text-xl font-semibold text-ink mt-6 mb-3">Cómo funciona</h3>
+          <ol class="list-decimal list-inside space-y-2 text-ink-muted text-pretty">
+            <li>Seleccionas "Transferencia bancaria" en el checkout y confirmas el pedido.</li>
+            <li>En la pantalla de confirmación <strong>y por email</strong> verás los datos bancarios para transferir.</li>
+            <li>Realizás la transferencia desde tu banco (web, app, cajero o sucursal).</li>
+            <li>Opcional: subís el comprobante en el link que te enviamos por email.</li>
+            <li>Nuestro sistema concilia automáticamente (revisamos cada 2 horas hábiles).</li>
+            <li>Al confirmar, el pedido pasa a "Pagado" y te llega email de confirmación.</li>
+          </ol>
+
+          <h3 class="text-xl font-semibold text-ink mt-6 mb-3">Datos para la transferencia</h3>
+          <p class="text-ink-muted text-pretty">Se muestran <strong>solo al confirmar el pedido</strong> (pantalla + email), por seguridad. Incluyen:</p>
+          <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty mt-2">
+            <li>Banco, tipo de cuenta, número de cuenta</li>
+            <li>RUT y razón social de Tienda3D</li>
+            <li>Email para comprobante</li>
+            <li><strong>Concepto/referencia obligatorio:</strong> tu número de orden (ej. #TD-2024-XXXX)</li>
+          </ul>
+
+          <h3 class="text-xl font-semibold text-ink mt-6 mb-3">Detalles clave</h3>
+          <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty">
+            <li><strong>Reserva:</strong> 24 horas hábiles desde la confirmación del pedido. Si no recibimos el pago, la orden se cancela automáticamente y el stock se libera.</li>
+            <li><strong>Confirmación:</strong> hasta 24 horas hábiles (revisión manual dos veces al día). Subir el comprobante acelera el proceso.</li>
+            <li><strong>Montos exactos:</strong> transfiere el total exacto (incluye envío si corresponde). Diferencias retrasan la conciliación.</li>
+            <li><strong>Desde otro banco:</strong> considera tiempos de transferencia interbancaria (puede demorar horas en verse reflejado).</li>
+            <li><strong>Comprobante:</strong> guárdalo. Si hay discrepancia, escríbenos a <a href="mailto:pagos@tienda3d.cl" class="text-accent hover:underline">pagos@tienda3d.cl</a> adjuntándolo.</li>
+          </ul>
+
+          <div class="bg-surface-raised rounded-xl p-6 border border-border border-warning mt-6">
+            <h3 class="font-semibold text-ink mb-2 flex items-center gap-2">
+              <svg class="w-5 h-5 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+              Importante
+            </h3>
+            <p class="text-ink-muted text-pretty">Nunca envíes dinero a cuentas que no sean las oficiales mostradas en tu orden. No pedimos transferencias a cuentas personales, billeteras digitales ni criptomonedas. Si recibes un email con datos distintos, es phishing: reenvíalo a <a href="mailto:seguridad@tienda3d.cl" class="text-accent hover:underline">seguridad@tienda3d.cl</a>.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="comparativa">
+          <h2 id="comparativa" class="text-2xl font-semibold text-ink mb-4">Comparativa rápida</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-ink-muted border border-border rounded-xl overflow-hidden">
+              <thead class="bg-surface-raised">
+                <tr class="border-b border-border">
+                  <th class="p-4 font-semibold text-ink">Característica</th>
+                  <th class="p-4 font-semibold text-ink text-center">Webpay Plus</th>
+                  <th class="p-4 font-semibold text-ink text-center">MACH</th>
+                  <th class="p-4 font-semibold text-ink text-center">Transferencia</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-border">
+                  <td class="p-4 font-medium text-ink">Confirmación</td>
+                  <td class="p-4 text-center text-accent font-semibold">Inmediata</td>
+                  <td class="p-4 text-center text-accent font-semibold">Inmediata</td>
+                  <td class="p-4 text-center text-warning font-semibold">Hasta 24 h hábiles</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="p-4 font-medium text-ink">Cuotas</td>
+                  <td class="p-4 text-center">Sí (según banco)</td>
+                  <td class="p-4 text-center">No</td>
+                  <td class="p-4 text-center">No</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="p-4 font-medium text-ink">Requiere tarjeta</td>
+                  <td class="p-4 text-center">Sí</td>
+                  <td class="p-4 text-center">No (app)</td>
+                  <td class="p-4 text-center">No</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="p-4 font-medium text-ink">Reserva de stock</td>
+                  <td class="p-4 text-center">Instantánea</td>
+                  <td class="p-4 text-center">Instantánea</td>
+                  <td class="p-4 text-center">24 h hábiles</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-medium text-ink">Ideal para</td>
+                  <td class="p-4 text-center text-sm">Cualquier compra, cuotas</td>
+                  <td class="p-4 text-center text-sm">Pago móvil, sin tarjeta</td>
+                  <td class="p-4 text-center text-sm">Empresas, montos altos, sin tarjeta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="facturacion">
+          <h2 id="facturacion" class="text-2xl font-semibold text-ink mb-4">Boleta vs Factura electrónica</h2>
+          <ul class="list-disc list-inside space-y-3 text-ink-muted text-pretty">
+            <li><strong>Boleta electrónica:</strong> por defecto para consumidor final. Se emite automáticamente al confirmar el pago. Llega por email en PDF/XML (timbre SII).</li>
+            <li><strong>Factura electrónica:</strong> selecciona "Empresa" en el checkout e ingresa RUT, razón social y giro. Se emite tras confirmar el pago. Llega por email en PDF/XML (timbre SII). Válida para crédito fiscal.</li>
+            <li><strong>Nota de crédito:</strong> si hay devolución o anulación, emitimos nota de crédito electrónica referenciada al documento original.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="seguridad">
+          <h2 id="seguridad" class="text-2xl font-semibold text-ink mb-4">Seguridad y privacidad</h2>
+          <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty">
+            <li>Nunca vemos ni guardamos tus datos de tarjeta (Webpay) ni credenciales MACH.</li>
+            <li>Toda la comunicación de pago usa TLS 1.2+ y certificados válidos.</li>
+            <li>Cumplimos PCI DSS SAQ A (redirección a proveedores certificados).</li>
+            <li>No almacenamos claves bancarias, tokens de pago ni comprobantes en nuestros servidores.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="problemas">
+          <h2 id="problemas" class="text-2xl font-semibold text-ink mb-4">¿Problemas con tu pago?</h2>
+          <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty">
+            <li><strong>Webpay/MACH rechazado:</strong> verifica saldo, límite diario, tarjeta vigente, 3D Secure activo. Intenta de nuevo o usa otro método.</li>
+            <li><strong>Transferencia no confirmada en 24 h:</strong> revisa que el concepto sea tu número de orden. Escríbenos a <a href="mailto:pagos@tienda3d.cl" class="text-accent hover:underline">pagos@tienda3d.cl</a> con comprobante adjunto.</li>
+            <li><strong>Doble cargo:</strong> raro, pero si pasa, escríbenos inmediato con capturas. Reversamos en 48 h hábiles.</li>
+            <li><strong>Soporte pagos:</strong> <a href="mailto:pagos@tienda3d.cl" class="text-accent hover:underline">pagos@tienda3d.cl</a> · Horario: Lun–Vie 9:00–18:00 (GMT-3/4)</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </section>
+</Layout>

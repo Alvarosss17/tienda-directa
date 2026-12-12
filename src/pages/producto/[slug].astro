@@ -1,0 +1,386 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const productos = await getCollection('productos');
+  return productos.map((producto) => ({
+    params: { slug: producto.id },
+    props: { producto },
+  }));
+}
+
+interface Props {
+  producto: any;
+}
+
+const { producto } = Astro.props;
+const { nombre, descripcion, precio, imagenes, material, categoria, badge, specs, incluye, slug: slugFrontmatter } = producto.data;
+const slug = producto.id;
+
+const canonical = new URL(`/producto/${slug}`, Astro.site);
+const ogImage = imagenes[0] || 'https://tienda-directa.midudev.workers.dev/og-image.jpg';
+
+const formatPrice = (price: number) => price.toLocaleString('es-CL');
+
+// JSON-LD Product schema
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: nombre,
+  description: descripcion,
+  image: imagenes.length > 0 ? imagenes : [ogImage],
+  sku: slug,
+  brand: {
+    '@type': 'Brand',
+    name: 'Tienda3D',
+  },
+  offers: {
+    '@type': 'Offer',
+    url: canonical.toString(),
+    priceCurrency: 'CLP',
+    price: precio,
+    availability: 'https://schema.org/InStock',
+    seller: {
+      '@type': 'Organization',
+      name: 'Tienda3D',
+    },
+  },
+  material: material,
+  category: categoria === 'resina' ? 'Resina 3D' : 'Filamento 3D',
+  gtin: '',
+  mpn: slug,
+};
+
+// BreadcrumbList schema
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Inicio',
+      item: Astro.site?.toString() || 'https://tienda3d.cl',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Catálogo',
+      item: new URL('/catalogo', Astro.site).toString(),
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: nombre,
+      item: canonical.toString(),
+    },
+  ],
+};
+
+// Related products (same category, exclude current)
+const allProductos = await getCollection('productos');
+const relatedProducts = allProductos
+  .filter(p => p.data.categoria === categoria && p.id !== slug)
+  .sort((a, b) => (b.data.destacado === a.data.destacado ? 0 : b.data.destacado ? 1 : -1))
+  .slice(0, 4);
+
+const PLACEHOLDERS: Record<string, string> = {
+  'miniatura-dragon': '/images/placeholders/miniature.svg',
+  'anillo-personalizado': '/images/placeholders/jewelry.svg',
+  'soporte-impresora': '/images/placeholders/printer-part.svg',
+  'organizador-escritorio': '/images/placeholders/organizer.svg',
+  'miniatura-guerrero': '/images/placeholders/miniature.svg',
+  'carcasa-electronica': '/images/placeholders/printer-part.svg',
+  'dados-resina': '/images/placeholders/dice.svg',
+  'repuesto-lavadora': '/images/placeholders/washer-part.svg',
+  'busto-coleccion': '/images/placeholders/bust.svg',
+  'gancho-pared': '/images/placeholders/hook.svg',
+  'prototipo-funcional': '/images/placeholders/prototype.svg',
+  'miniatura-mago': '/images/placeholders/miniature.svg',
+};
+---
+
+<Layout
+  title={`${nombre} · ${formatPrice(precio)} CLP · Tienda3D`}
+  description={descripcion}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="module" src="/src/scripts/cart.js"></script>
+
+  <nav class="container py-4" aria-label="Breadcrumb">
+    <ol class="flex items-center gap-2 text-sm text-ink-muted" role="list">
+      <li><a href="/" class="hover:text-accent transition-colors">Inicio</a></li>
+      <li><Icon name="chevronRight" size={14} class="font-bold" /></li>
+      <li><a href="/catalogo" class="hover:text-accent transition-colors">Catálogo</a></li>
+      <li><Icon name="chevronRight" size={14} class="font-bold" /></li>
+      <li aria-current="page" class="text-ink truncate max-w-xs">{nombre}</li>
+    </ol>
+  </nav>
+
+  <section class="section bg-bg" aria-labelledby="producto-title">
+    <div class="container">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div class="reveal">
+          <div class="aspect-square bg-accent-muted rounded-2xl overflow-hidden relative mb-6">
+            {imagenes.length > 0 ? (
+              <img
+                src={imagenes[0]}
+                alt={nombre}
+                class="w-full h-full object-cover"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+            ) : (
+              <div class="w-full h-full flex items-center justify-center text-9xl">📦</div>
+            )}
+            {badge && (
+              <span class="absolute top-4 left-4 px-3 py-1 text-sm font-semibold bg-accent text-white rounded-lg">
+                {badge}
+              </span>
+            )}
+            <span class="absolute bottom-4 right-4 px-3 py-1 text-sm font-medium bg-black/70 text-white rounded-lg">
+              {material} · {categoria === 'resina' ? '💎 Resina' : '🧱 Filamento'}
+            </span>
+          </div>
+
+          {imagenes.length > 1 && (
+            <div class="grid grid-cols-4 gap-3" role="list">
+              {imagenes.slice(1, 5).map((img, i) => (
+                <button
+                  class="aspect-square bg-surface-raised rounded-xl overflow-hidden border border-border hover:border-accent transition-colors"
+                  role="listitem"
+                  aria-label={`Ver imagen ${i + 2}`}
+                >
+                  <img src={img} alt={`${nombre} - vista ${i + 2}`} class="w-full h-full object-cover" loading="lazy" decoding="async" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div class="reveal space-y-6" style="transition-delay: 150ms">
+          <header>
+            <p class="text-sm font-medium text-accent uppercase tracking-wider mb-2">{categoria === 'resina' ? '💎 Resina' : '🧱 Filamento'} · {material}</p>
+            <h1 id="producto-title" class="text-3xl md:text-4xl font-semibold leading-tight text-balance">{nombre}</h1>
+            <p class="text-lg text-ink-muted text-pretty mt-3">{descripcion}</p>
+          </header>
+
+          <div class="flex items-baseline gap-4 pt-4 border-t border-border">
+            <span class="text-3xl font-semibold text-ink">${formatPrice(precio)}</span>
+            <span class="text-sm text-ink-muted">IVA incluido</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <label for="cantidad" class="font-medium text-ink">Cantidad:</label>
+            <div class="flex items-center border border-border rounded-lg overflow-hidden">
+              <button
+                type="button"
+                class="btn btn--outline btn--sm px-4 h-12"
+                aria-label="Disminuir cantidad"
+                data-action="decrement"
+              >
+                <Icon name="minus" size={18} class="font-bold" />
+              </button>
+              <input
+                type="number"
+                id="cantidad"
+                name="cantidad"
+                value="1"
+                min="1"
+                max="99"
+                class="w-16 text-center border-none focus:outline-none focus:ring-0 text-ink font-semibold"
+                aria-label="Cantidad"
+              />
+              <button
+                type="button"
+                class="btn btn--outline btn--sm px-4 h-12"
+                aria-label="Aumentar cantidad"
+                data-action="increment"
+              >
+                <Icon name="plus" size={18} class="font-bold" />
+              </button>
+            </div>
+          </div>
+
+          <button
+            class="btn btn--action btn--lg w-full sm:w-auto gap-3"
+            data-add-to-cart
+            data-slug={slug}
+            data-nombre={nombre}
+            data-precio={precio}
+            data-imagen={imagenes[0] || ''}
+          >
+            <Icon name="shoppingBag" size={20} class="font-bold" />
+            Añadir al carrito
+          </button>
+
+          <p class="text-sm text-ink-muted text-center sm:text-left">
+            <Icon name="truck" size={14} class="text-accent font-bold inline mr-1" /> Envío gratis desde $30.000 · Entrega 24 h en Santiago
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-border">
+            <div class="flex items-center gap-2 text-sm text-ink-muted">
+              <Icon name="rotateCcw" size={16} class="text-accent font-bold" />
+              <span>14 días para cambios</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-ink-muted">
+              <Icon name="shieldCheck" size={16} class="text-accent font-bold" />
+              <span>Garantía de impresión</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-ink-muted">
+              <Icon name="creditCard" size={16} class="text-accent font-bold" />
+              <span>Pago seguro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 reveal space-y-8">
+          <section aria-labelledby="specs-title">
+            <h2 id="specs-title" class="text-2xl font-semibold text-ink mb-4">Especificaciones</h2>
+            <dl class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              {specs?.map((spec: { label: string; value: string }) => (
+                <>
+                  <dt class="text-ink-muted">{spec.label}</dt>
+                  <dd class="font-medium text-ink">{spec.value}</dd>
+                </>
+              ))}
+            </dl>
+          </section>
+
+          <section aria-labelledby="incluye-title">
+            <h2 id="incluye-title" class="text-2xl font-semibold text-ink mb-4">Qué incluye</h2>
+            <ul class="space-y-3" role="list">
+              {incluye?.map((item: string) => (
+                <li class="flex items-start gap-3 text-sm text-ink-muted">
+                  <Icon name="check" size={18} class="text-accent font-bold flex-shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {material === 'Resina Castable' && (
+            <section class="bg-amber-50 border border-amber-200 rounded-xl p-6" aria-labelledby="castable-title">
+              <h2 id="castable-title" class="font-semibold text-ink mb-2 flex items-center gap-2">
+                <Icon name="info" size={18} class="text-amber-600 font-bold" />
+                Importante para fundición
+              </h2>
+              <p class="text-sm text-amber-800">
+                Esta pieza se imprime en resina fundible (wax-like). Requiere proceso de cera perdida estándar.
+                Temperatura de quemado: 700°C. Contracción aprox 1.5%. Recomendamos probar con una pieza test primero.
+              </p>
+            </section>
+          )}
+        </div>
+
+        <aside class="reveal card card--raised p-6 sticky top-24 space-y-6" style="transition-delay: 300ms">
+          <h3 class="font-semibold text-ink">¿Necesitas algo a medida?</h3>
+          <p class="text-sm text-ink-muted">Subes tu STL, te cotizamos en minutos. Revisión de geometría gratis.</p>
+          <a href="/contacto?asunto=personalizado" class="btn btn--outline btn--lg w-full">
+            <Icon name="upload" size={18} class="font-bold" /> Cotizar pieza personalizada
+          </a>
+
+          <div class="pt-4 border-t border-border space-y-3">
+            <h4 class="font-medium text-ink">Materiales relacionados</h4>
+            <ul class="space-y-2 text-sm" role="list">
+              <li class="flex items-center justify-between text-ink-muted hover:text-ink transition-colors cursor-default">
+                <span>PLA+ (filamento)</span>
+                <span class="font-semibold text-ink">$6.990/kg</span>
+              </li>
+              <li class="flex items-center justify-between text-ink-muted hover:text-ink transition-colors cursor-default">
+                <span>PETG (filamento)</span>
+                <span class="font-semibold text-ink">$8.990/kg</span>
+              </li>
+              <li class="flex items-center justify-between text-ink-muted hover:text-ink transition-colors cursor-default">
+                <span>Resina Standard</span>
+                <span class="font-semibold text-ink">$12.990/kg</span>
+              </li>
+              <li class="flex items-center justify-between text-ink-muted hover:text-ink transition-colors cursor-default">
+                <span>Resina Tough</span>
+                <span class="font-semibold text-ink">$18.990/kg</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {relatedProducts.length > 0 && (
+    <section class="section bg-bg" aria-labelledby="related-title">
+      <div class="container">
+        <header class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <h2 id="related-title" class="text-3xl font-semibold leading-tight text-balance">También te puede interesar</h2>
+          <p class="text-lg text-ink-muted text-pretty mt-3">Más piezas en {categoria === 'resina' ? 'resina' : 'filamento'}</p>
+        </header>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" role="list">
+          {relatedProducts.map((p, i) => {
+            const placeholder = PLACEHOLDERS[p.data.slug] || '/images/placeholders/generic.svg';
+            const isAboveFold = i < 4;
+            return (
+              <article class="card card--raised overflow-hidden reveal group" style={`transition-delay: ${i * 50}ms`} role="listitem">
+                <a href={`/producto/${p.data.slug}`} class="block">
+                  <div class="aspect-square bg-accent-muted relative overflow-hidden">
+                    <img src={placeholder} alt="" class="absolute inset-0 w-full h-full object-cover" loading={isAboveFold ? 'eager' : 'lazy'} fetchpriority={isAboveFold ? 'high' : undefined} decoding="async" />
+                    {p.data.badge && (
+                      <span class="absolute top-3 left-3 px-2 py-1 text-xs font-semibold bg-accent text-white rounded">{p.data.badge}</span>
+                    )}
+                    <span class="absolute bottom-3 right-3 px-2 py-1 text-xs font-medium bg-black/60 text-white rounded">
+                      {p.data.categoria === 'resina' ? '💎 Resina' : '🧱 Filamento'}
+                    </span>
+                  </div>
+                  <div class="p-5">
+                    <h3 class="font-semibold text-ink mb-1 line-clamp-1 group-hover:text-accent transition-colors duration-300">{p.data.nombre}</h3>
+                    <p class="text-sm text-ink-muted mb-3 line-clamp-2">{p.data.descripcion}</p>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xl font-semibold text-ink">${p.data.precio.toLocaleString('es-CL')}</span>
+                      <Icon name="arrowRight" size={16} class="text-ink-muted group-hover:text-accent transition-colors duration-300 font-bold" />
+                    </div>
+                  </div>
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const qtyInput = document.getElementById('cantidad');
+      const decrementBtn = document.querySelector('[data-action="decrement"]');
+      const incrementBtn = document.querySelector('[data-action="increment"]');
+
+      decrementBtn?.addEventListener('click', () => {
+        const val = parseInt(qtyInput.value) - 1;
+        qtyInput.value = Math.max(1, val).toString();
+      });
+
+      incrementBtn?.addEventListener('click', () => {
+        const val = parseInt(qtyInput.value) + 1;
+        qtyInput.value = Math.min(99, val).toString();
+      });
+
+      const addBtn = document.querySelector('[data-add-to-cart]');
+      addBtn?.addEventListener('click', () => {
+        const qty = parseInt(qtyInput.value);
+        const slug = addBtn.getAttribute('data-slug');
+        const nombre = addBtn.getAttribute('data-nombre');
+        const precio = parseInt(addBtn.getAttribute('data-precio') || '0');
+        const imagen = addBtn.getAttribute('data-imagen');
+        if (window.addToCart) {
+          window.addToCart({ slug, nombre, precio, imagen, cantidad: qty });
+        } else {
+          console.warn('addToCart not ready yet, cart.js may still be loading');
+        }
+      });
+    });
+  </script>
+</Layout>

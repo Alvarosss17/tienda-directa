@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Política de cookies · Tienda3D" description="Uso de cookies y tecnologías similares en Tienda3D">
+  <section class="section bg-bg" aria-labelledby="cookies-title">
+    <div class="container max-w-3xl">
+      <header class="text-center mb-16 reveal">
+        <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Legal</p>
+        <h1 id="cookies-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink">
+          Política de cookies
+        </h1>
+        <p class="text-lg text-ink-muted text-pretty mt-4">Uso de cookies y tecnologías similares en Tienda3D</p>
+        <p class="text-sm text-ink-muted mt-4">Última actualización: 15 de enero de 2026</p>
+      </header>
+
+      <article class="reveal space-y-10 text-ink-muted text-pretty prose prose-invert max-w-none">
+        <section>
+          <h2 class="text-2xl font-semibold text-ink mb-4">1. Qué son las cookies</h2>
+          <p>Las cookies son pequeños archivos de texto que los sitios web almacenan en tu dispositivo (ordenador, móvil, tablet) al visitarlos. Permiten recordar tus preferencias, reconocer tu dispositivo en visitas futuras y analizar cómo usas el sitio. Tecnologías similares incluyen <strong>localStorage</strong>, <strong>sessionStorage</strong>, <strong>píxeles de seguimiento</strong> y <strong>huella digital del navegador</strong>.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-semibold text-ink mb-4">2. Tipos de cookies que usamos</h2>
+
+          <h3 class="text-xl font-medium text-ink mb-3">A. Cookies estrictamente necesarias (siempre activas)</h3>
+          <p>Sin estas cookies el sitio no funciona correctamente. No requieren consentimiento (art. 28 bis Ley 19.628).</p>
+          <table class="w-full border-collapse mb-6">
+            <thead><tr class="border-b-2 border-border"><th class="text-left p-3 font-semibold text-ink">Cookie</th><th class="text-left p-3 font-semibold text-ink">Proveedor</th><th class="text-left p-3 font-semibold text-ink">Finalidad</th><th class="text-left p-3 font-semibold text-ink">Duración</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-border"><td class="p-3 font-mono text-sm">tienda3d_cart</td><td class="p-3">Tienda3D</td><td class="p-3">Carrito de compras (localStorage)</td><td class="p-3">Persistente (hasta borrar)</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-mono text-sm">session_id</td><td class="p-3">Tienda3D</td><td class="p-3">Sesión de usuario autenticado</td><td class="p-3">Sesión (al cerrar navegador)</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-mono text-sm">csrf_token</td><td class="p-3">Tienda3D</td><td class="p-3">Protección CSRF en formularios</td><td class="p-3">Sesión</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-mono text-sm">cookie_consent</td><td class="p-3">Tienda3D</td><td class="p-3">Recordar preferencias de consentimiento</td><td class="p-3">1 año</td></tr>
+            </tbody>
+          </table>
+
+          <h3 class="text-xl font-medium text-ink mb-3">B. Cookies analíticas (requieren consentimiento)</h3>
+          <p>Nos ayudan a entender cómo interactúan los visitantes con el sitio (páginas vistas, tiempo, origen). Usamos <strong>Google Analytics 4 (GA4)</strong> con IP anonimizada.</p>
+          <table class="w-full border-collapse mb-6">
+            <thead><tr class="border-b-2 border-border"><th class="text-left p-3 font-semibold text-ink">Cookie</th><th class="text-left p-3 font-semibold text-ink">Proveedor</th><th class="text-left p-3 font-semibold text-ink">Finalidad</th><th class="text-left p-3 font-semibold text-ink">Duración</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-border"><td class="p-3 font-mono text-sm">_ga</td><td class="p-3">Google</td><td class="p-3">Distinguir usuarios únicos (GA4)</td><td class="p-3">14 meses</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-mono text-sm">_ga_*</td><td class="p-3">Google</td><td class="p-3">Estado de sesión (GA4)</td><td class="p-3">14 meses</td></tr>
+            </tbody>
+          </table>
+
+          <h3 class="text-xl font-medium text-ink mb-3">C. Cookies de marketing / publicidad (requieren consentimiento)</h3>
+          <p>Actualmente <strong>no usamos</strong> cookies de publicidad comportamental ni remarketing (Meta Pixel, Google Ads, TikTok Pixel). Si en el futuro las incorporáramos, actualizaríamos esta política y solicitaríamos consentimiento previo.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-semibold text-ink mb-4">3. Gestión del consentimiento</h2>
+          <p>Al acceder al sitio, verás un banner de cookies con tres opciones:</p>
+          <ul class="list-disc list-inside space-y-2 mt-3">
+            <li><strong>"Aceptar todo":</strong> habilita analíticas (GA4).</li>
+            <li><strong>"Solo necesarias":</strong> rechaza analíticas; solo cookies técnicas.</li>
+            <li><strong>"Configurar":</strong> permite elegir categorías granularmente.</li>
+          </ul>
+          <p class="mt-3">Tu preferencia se guarda en la cookie <code>cookie_consent</code> (1 año). Puedes cambiarla en cualquier momento desde el enlace "Gestionar cookies" en el footer o borrando las cookies del sitio en tu navegador.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-semibold text-ink mb-4">4. Cómo desactivar o eliminar cookies</h2>
+          <p>Puedes configurar tu navegador para bloquear o alertar sobre cookies. Ten en cuenta que desactivar las necesarias romperá funciones del sitio (carrito, login, checkout).</p>
+          <ul class="list-disc list-inside space-y-2 mt-3">
+            <li><strong>Chrome:</strong> Configuración → Privacidad y seguridad → Cookies de terceros</li>
+            <li><strong>Firefox:</strong> Opciones → Privacidad y seguridad → Cookies y datos de sitios</li>
+            <li><strong>Safari:</strong> Preferencias → Privacidad → Cookies y datos de sitios web</li>
+            <li><strong>Edge:</strong> Configuración → Cookies y permisos de sitio → Administrar y eliminar cookies</li>
+          </ul>
+          <p class="mt-3">Para optar fuera de Google Analytics en todos los sitios: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">Complemento de inhabilitación para navegadores de Google Analytics</a>.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-semibold text-ink mb-4">5. Transferencias internacionales</h2>
+          <p>Google Analytics procesa datos en EE. UU. Google LLC está certificada bajo el <strong>Marco de Privacidad de Datos UE-EE. UU. (Data Privacy Framework)</strong> y ofrece cláusulas contractuales tipo para transferencias. La IP se anonimiza antes de enviarse a servidores de Google (anonymize_ip = true).</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-semibold text-ink mb-4">6. Cookies de terceros integrados</h2>
+          <p>El sitio puede cargar recursos de terceros que establecen sus propias cookies (fuentes Google Fonts, iconos, CDN de imágenes). Estos proveedores tienen sus propias políticas de privacidad. Tienda3D no controla esas cookies.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-semibold text-ink mb-4">7. Actualizaciones de esta política</h2>
+          <p>Revisaremos esta política al menos una vez al año o cuando cambiemos proveedores de analítica. Publicaremos la versión actualizada aquí con la fecha de modificación. Cambios sustanciales se notificarán mediante banner en el sitio.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-semibold text-ink mb-4">8. Contacto</h2>
+          <dl class="space-y-2">
+            <div class="flex gap-4"><dt class="font-medium text-ink">Delegado de Protección de Datos:</dt><dd><a href="mailto:privacidad@tienda3d.cl" class="text-accent hover:underline">privacidad@tienda3d.cl</a></dd></div>
+            <div class="flex gap-4"><dt class="font-medium text-ink">Asunto:</dt><dd>"Cookies / Consentimiento"</dd></div>
+          </dl>
+        </section>
+      </article>
+    </div>
+  </section>
+</Layout>

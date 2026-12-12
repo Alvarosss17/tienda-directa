@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import TaglineReveal from '../components/TaglineReveal.astro';
+import Benefits from '../components/Benefits.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Proof from '../components/Proof.astro';
+import FAQ from '../components/FAQ.astro';
+import FinalCta from '../components/FinalCta.astro';
+
+const site = Astro.site;
+if (!site) throw new Error('Falta site en astro.config.mjs');
+---
+
+<Layout title="Impresión 3D en resina y filamento · Entrega 24 h · Envío gratis +$30.000 · Tienda3D" description="Piezas de impresión 3D en resina y filamento hechas en Chile. Envío en 24 h gratis desde $30.000. Devoluciones en 14 días, pago seguro.">
+  <Hero />
+  <TaglineReveal />
+  <Benefits />
+  <HowItWorks />
+  <Proof />
+  <FAQ />
+  <FinalCta />
+</Layout>

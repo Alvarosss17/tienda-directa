@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout title="¡Gracias por tu pedido! · Tienda3D" description="Tu pedido ha sido confirmado. Revisa tu email para los detalles y próximos pasos.">
+  <section class="section bg-bg min-h-[60vh] flex items-center" aria-labelledby="gracias-title">
+    <div class="container">
+      <div class="max-w-2xl mx-auto text-center reveal">
+        <div class="icon p-5 bg-green-50 text-green-600 rounded-full mx-auto mb-6" style="width: 80px; height: 80px;" id="status-icon">
+          <Icon name="checkCircle" size={40} class="font-bold" />
+        </div>
+        <h1 id="gracias-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance mb-4" id="status-title">
+          ¡Pedido confirmado!
+        </h1>
+        <p class="text-lg text-ink-muted text-pretty mb-8">
+          Tu orden <strong class="text-ink" id="orden-id">Cargando...</strong> ha sido registrada.
+        </p>
+
+        <div id="transfer-info" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-6 text-left mb-8">
+          <h3 class="font-semibold text-blue-800 mb-4 flex items-center gap-2">
+            <Icon name="bank" size={20} class="font-bold" />
+            Datos para transferencia bancaria
+          </h3>
+          <dl class="space-y-2 text-sm text-blue-700" id="transfer-details"></dl>
+          <p class="text-xs text-blue-600 mt-4">Incluye la referencia <strong id="ref-orden"></strong> en el asunto de la transferencia. Tu pedido se reserva 24 h.</p>
+        </div>
+
+        <div id="webpay-info" class="hidden bg-green-50 border border-green-200 rounded-xl p-6 text-left mb-8">
+          <h3 class="font-semibold text-green-800 mb-4 flex items-center gap-2">
+            <Icon name="creditCard" size={20} class="font-bold" />
+            Pago con Webpay confirmado
+          </h3>
+          <p class="text-green-700">Tu pago ha sido autorizado correctamente. Recibirás la boleta/factura por email.</p>
+        </div>
+
+        <div id="mach-info" class="hidden bg-purple-50 border border-purple-200 rounded-xl p-6 text-left mb-8">
+          <h3 class="font-semibold text-purple-800 mb-4 flex items-center gap-2">
+            <Icon name="smartphone" size={20} class="font-bold" />
+            Pago con MACH confirmado
+          </h3>
+          <p class="text-purple-700">Tu pago ha sido autorizado correctamente. Recibirás la boleta/factura por email.</p>
+        </div>
+
+        <div id="pending-info" class="hidden bg-yellow-50 border border-yellow-200 rounded-xl p-6 text-left mb-8">
+          <h3 class="font-semibold text-yellow-800 mb-4 flex items-center gap-2">
+            <Icon name="clock" size={20} class="font-bold" />
+            Pago pendiente
+          </h3>
+          <p class="text-yellow-700" id="pending-message">Validando tu pago...</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+          <a href="/catalogo" class="btn btn--primary btn--lg">
+            <Icon name="package" size={18} class="font-bold" /> Seguir comprando
+          </a>
+          <a href="/contacto" class="btn btn--outline btn--lg">
+            <Icon name="mail" size={18} class="font-bold" /> Contactar soporte
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center text-sm">
+          <div class="card card--raised p-5">
+            <Icon name="mail" size={24} class="text-accent font-bold mb-2" />
+            <p class="font-medium text-ink mb-1">Confirmación por email</p>
+            <p class="text-ink-muted">Recibirás los detalles en <strong id="email-display"></strong></p>
+          </div>
+          <div class="card card--raised p-5">
+            <Icon name="truck" size={24} class="text-accent font-bold mb-2" />
+            <p class="font-medium text-ink mb-1">Envío 24 h</p>
+            <p class="text-ink-muted">Preparamos y despachamos tu pieza</p>
+          </div>
+          <div class="card card--raised p-5">
+            <Icon name="rotateCcw" size={24} class="text-accent font-bold mb-2" />
+            <p class="font-medium text-ink mb-1">Garantía 14 días</p>
+            <p class="text-ink-muted">Reimpresión gratis si hay defecto</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const ordenId = params.get('orden');
+      const pago = params.get('pago');
+      const email = params.get('email');
+      const token = params.get('token');
+      const tokenWs = params.get('token_ws');
+      const tbkToken = params.get('TBK_TOKEN');
+      const machToken = params.get('token'); // MACH uses same param name
+
+      const ordenEl = document.getElementById('orden-id');
+      if (ordenEl) ordenEl.textContent = ordenId || '—';
+      const emailEl = document.getElementById('email-display');
+      if (emailEl) emailEl.textContent = email || 'tu email';
+
+      const statusIcon = document.getElementById('status-icon');
+      const statusTitle = document.getElementById('status-title');
+      const transferInfo = document.getElementById('transfer-info');
+      const transferDetails = document.getElementById('transfer-details');
+      const refOrden = document.getElementById('ref-orden');
+      const webpayInfo = document.getElementById('webpay-info');
+      const machInfo = document.getElementById('mach-info');
+      const pendingInfo = document.getElementById('pending-info');
+      const pendingMessage = document.getElementById('pending-message');
+
+      // Hide all initially
+      [transferInfo, webpayInfo, machInfo, pendingInfo].forEach(el => el?.classList.add('hidden'));
+
+      if (pago === 'transferencia' && transferInfo && transferDetails && refOrden && ordenId) {
+        transferInfo.classList.remove('hidden');
+        refOrden.textContent = ordenId;
+        transferDetails.innerHTML = `
+          <dt>Banco:</dt><dd>Banco Estado</dd>
+          <dt>Tipo de cuenta:</dt><dd>Cuenta Corriente</dd>
+          <dt>Número:</dt><dd>1234567890</dd>
+          <dt>RUT:</dt><dd>76.123.456-7</dd>
+          <dt>Titular:</dt><dd>Tienda3D SpA</dd>
+          <dt>Email:</dt><dd>pagos@tienda3d.cl</dd>
+          <dt>Referencia:</dt><dd>${ordenId}</dd>
+        `;
+        if (statusIcon) { statusIcon.className = 'icon p-5 bg-blue-50 text-blue-600 rounded-full mx-auto mb-6'; statusIcon.style.cssText = 'width: 80px; height: 80px;'; statusIcon.innerHTML = '<svg class="w-full h-full" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>'; }
+        if (statusTitle) statusTitle.textContent = '¡Pedido registrado!';
+      }
+
+      if (pago === 'webpay') {
+        // Check if coming from Webpay return (has token)
+        if (tokenWs || tbkToken) {
+          // Payment was processed, show result based on token validation
+          // The API endpoint /api/pago/webpay handles the commit and redirects here
+          if (webpayInfo) webpayInfo.classList.remove('hidden');
+          if (statusIcon) { statusIcon.className = 'icon p-5 bg-green-50 text-green-600 rounded-full mx-auto mb-6'; statusIcon.style.cssText = 'width: 80px; height: 80px;'; statusIcon.innerHTML = '<svg class="w-full h-full" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>'; }
+          if (statusTitle) statusTitle.textContent = '¡Pago confirmado!';
+        } else {
+          // Initial redirect from /api/pedido - token in URL params
+          if (token && pendingInfo && pendingMessage) {
+            pendingInfo.classList.remove('hidden');
+            pendingMessage.textContent = 'Redirigiendo a Webpay para completar el pago...';
+            // The page should auto-redirect via the checkout JS
+            // But if user lands here directly, show pending
+          }
+        }
+      }
+
+      if (pago === 'mach') {
+        if (machToken) {
+          if (machInfo) machInfo.classList.remove('hidden');
+          if (statusIcon) { statusIcon.className = 'icon p-5 bg-purple-50 text-purple-600 rounded-full mx-auto mb-6'; statusIcon.style.cssText = 'width: 80px; height: 80px;'; statusIcon.innerHTML = '<svg class="w-full h-full" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>'; }
+          if (statusTitle) statusTitle.textContent = '¡Pago confirmado!';
+        } else {
+          if (pendingInfo && pendingMessage) {
+            pendingInfo.classList.remove('hidden');
+            pendingMessage.textContent = 'Redirigiendo a MACH para completar el pago...';
+          }
+        }
+      }
+    });
+  </script>
+</Layout>

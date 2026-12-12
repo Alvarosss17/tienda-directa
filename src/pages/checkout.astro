@@ -1,0 +1,297 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout title="Checkout · Tienda3D" description="Finaliza tu pedido de piezas de impresión 3D. Pago seguro, envío gratis desde $30.000, entrega 24 h en Chile continental.">
+  <script type="module" src="/src/scripts/cart.js"></script>
+
+  <section class="section bg-bg" aria-labelledby="checkout-title">
+    <div class="container">
+      <header class="max-w-4xl mx-auto mb-12 reveal">
+        <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Checkout</p>
+        <h1 id="checkout-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink">
+          Finaliza tu<br />pedido
+        </h1>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 max-w-6xl mx-auto">
+        <div class="lg:col-span-2 reveal space-y-8">
+          <section aria-labelledby="items-title">
+            <h2 id="items-title" class="text-2xl font-semibold text-ink mb-6 flex items-center gap-2">
+              <Icon name="package" size={24} class="text-accent font-bold" />
+              Productos
+            </h2>
+            <div id="checkout-items" class="space-y-4">
+              <div class="text-center py-12 text-ink-muted">Cargando...</div>
+            </div>
+          </section>
+
+          <section aria-labelledby="datos-title">
+            <h2 id="datos-title" class="text-2xl font-semibold text-ink mb-6 flex items-center gap-2">
+              <Icon name="user" size={24} class="text-accent font-bold" />
+              Datos de envío
+            </h2>
+            <form id="checkout-form" class="space-y-6" novalidate>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label for="nombre" class="block text-sm font-medium text-ink mb-2">Nombre completo *</label>
+                  <input type="text" id="nombre" name="nombre" required autocomplete="name" class="w-full px-4 py-3 text-sm bg-surface-raised border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent" placeholder="Juan Pérez" />
+                </div>
+                <div>
+                  <label for="email" class="block text-sm font-medium text-ink mb-2">Email *</label>
+                  <input type="email" id="email" name="email" required autocomplete="email" class="w-full px-4 py-3 text-sm bg-surface-raised border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent" placeholder="juan@email.cl" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label for="telefono" class="block text-sm font-medium text-ink mb-2">Teléfono *</label>
+                  <input type="tel" id="telefono" name="telefono" required autocomplete="tel" class="w-full px-4 py-3 text-sm bg-surface-raised border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent" placeholder="+56 9 1234 5678" />
+                </div>
+                <div>
+                  <label for="region" class="block text-sm font-medium text-ink mb-2">Región *</label>
+                  <select id="region" name="region" required class="w-full px-4 py-3 text-sm bg-surface-raised border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent">
+                    <option value="">Selecciona región</option>
+                    <option value="metropolitana">Región Metropolitana</option>
+                    <option value="valparaiso">Valparaíso</option>
+                    <option value="biobio">Biobío</option>
+                    <option value="araucania">La Araucanía</option>
+                    <option value="los-rios">Los Ríos</option>
+                    <option value="los-lagos">Los Lagos</option>
+                    <option value="otra">Otra región</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="direccion" class="block text-sm font-medium text-ink mb-2">Dirección completa *</label>
+                <textarea id="direccion" name="direccion" rows={3} required autocomplete="street-address" class="w-full px-4 py-3 text-sm bg-surface-raised border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent resize-none" placeholder="Calle, número, depto, comuna"></textarea>
+              </div>
+              <div>
+                <label for="comentarios" class="block text-sm font-medium text-ink mb-2">Comentarios del pedido</label>
+                <textarea id="comentarios" name="comentarios" rows={3} autocomplete="off" class="w-full px-4 py-3 text-sm bg-surface-raised border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent resize-none" placeholder="Instrucciones de entrega, horario preferido, etc."></textarea>
+              </div>
+            </form>
+          </section>
+
+          <section aria-labelledby="pago-title">
+            <h2 id="pago-title" class="text-2xl font-semibold text-ink mb-6 flex items-center gap-2">
+              <Icon name="creditCard" size={24} class="text-accent font-bold" />
+              Método de pago
+            </h2>
+            <div class="space-y-3" role="radiogroup" aria-label="Método de pago">
+              <label class="flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300">
+                <input type="radio" name="pago" value="webpay" checked class="sr-only" />
+                <span class="icon p-3 bg-green-50 text-green-600 rounded-xl flex-shrink-0">
+                  <Icon name="creditCard" size={22} class="font-bold" />
+                </span>
+                <div class="flex-1">
+                  <h3 class="font-semibold text-ink">Webpay Plus (Tarjeta débito/crédito)</h3>
+                  <p class="text-sm text-ink-muted">Transbank, Visa, Mastercard, Amex. Redirección segura.</p>
+                </div>
+              </label>
+              <label class="flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300">
+                <input type="radio" name="pago" value="mach" class="sr-only" />
+                <span class="icon p-3 bg-purple-50 text-purple-600 rounded-xl flex-shrink-0">
+                  <Icon name="smartphone" size={22} class="font-bold" />
+                </span>
+                <div class="flex-1">
+                  <h3 class="font-semibold text-ink">MACH</h3>
+                  <p class="text-sm text-ink-muted">Paga con tu saldo MACH desde el celular.</p>
+                </div>
+              </label>
+              <label class="flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300">
+                <input type="radio" name="pago" value="transferencia" class="sr-only" />
+                <span class="icon p-3 bg-blue-50 text-blue-600 rounded-xl flex-shrink-0">
+                  <Icon name="bank" size={22} class="font-bold" />
+                </span>
+                <div class="flex-1">
+                  <h3 class="font-semibold text-ink">Transferencia bancaria</h3>
+                  <p class="text-sm text-ink-muted">Te enviaremos los datos al confirmar. Pedido reservado 24 h.</p>
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <section class="pt-8 border-t border-border" aria-labelledby="terminos-title">
+            <div class="flex items-start gap-3">
+              <input type="checkbox" id="terminos" name="terminos" required class="mt-1 w-5 h-5 text-accent border-border rounded focus:ring-accent" />
+              <label for="terminos" class="text-sm text-ink-muted">
+                Acepto los <a href="/condiciones" class="text-accent hover:underline">términos y condiciones</a> y la <a href="/privacidad" class="text-accent hover:underline">política de privacidad</a>. *
+              </label>
+            </div>
+            <div class="flex items-start gap-3 mt-3">
+              <input type="checkbox" id="marketing" name="marketing" class="mt-1 w-5 h-5 text-accent border-border rounded focus:ring-accent" />
+              <label for="marketing" class="text-sm text-ink-muted">
+                Quiero recibir ofertas y novedades por email.
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <aside class="reveal card card--raised p-6 sticky top-24 space-y-6" style="transition-delay: 300ms">
+          <h3 class="font-semibold text-ink">Resumen del pedido</h3>
+          <div id="checkout-summary" class="space-y-4">
+            <div class="text-center py-8 text-ink-muted">Cargando...</div>
+          </div>
+          <button id="btn-place-order" type="button" class="btn btn--action btn--lg w-full gap-3" disabled>
+            <Icon name="lock" size={18} class="font-bold" />
+            <span>Confirmar pedido</span>
+          </button>
+          <p class="text-xs text-ink-muted text-center">Envío gratis desde $30.000 · Pago 100% seguro</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { calcTotals, formatPrice } from '/src/lib/cart-calc.ts';
+    document.addEventListener('DOMContentLoaded', () => {
+      const itemsContainer = document.getElementById('checkout-items');
+      const summaryContainer = document.getElementById('checkout-summary');
+      const btnPlaceOrder = document.getElementById('btn-place-order');
+      const form = document.getElementById('checkout-form');
+      const terminosCheckbox = document.getElementById('terminos');
+
+      function render() {
+        const cart = window.getCart?.() || [];
+        const { subtotal, shipping, total, itemCount } = calcTotals(cart);
+
+        if (cart.length === 0) {
+          itemsContainer.innerHTML = `
+            <div class="text-center py-12 text-ink-muted">
+              <svg class="w-16 h-16 mx-auto mb-4 text-ink-muted/30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+              <p>Tu carrito está vacío</p>
+              <a href="/catalogo" class="btn btn--primary btn--sm mt-4 inline-block">Ver catálogo</a>
+            </div>
+          `;
+          summaryContainer.innerHTML = `
+            <div class="text-center py-8 text-ink-muted">Añade productos para ver el resumen</div>
+          `;
+          btnPlaceOrder.disabled = true;
+          return;
+        }
+
+        itemsContainer.innerHTML = cart.map(item => `
+          <div class="flex gap-4 p-4 bg-surface-raised rounded-xl">
+            <img src="${item.imagen || '/favicon.svg'}" alt="${item.nombre}" class="w-20 h-20 object-cover rounded-lg bg-accent-muted flex-shrink-0" loading="lazy">
+            <div class="flex-1 min-w-0">
+              <h4 class="font-semibold text-ink truncate">${item.nombre}</h4>
+              <p class="text-sm text-ink-muted">${formatPrice(item.precio)} c/u</p>
+              <div class="flex items-center gap-3 mt-2">
+                <span class="px-3 py-1 bg-bg rounded-lg font-medium text-ink">${item.cantidad}</span>
+                <button class="text-sm text-ink-muted hover:text-red-500 transition-colors" data-action="remove" data-id="${item.id}">Eliminar</button>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="font-semibold text-ink">${formatPrice(item.precio * item.cantidad)}</p>
+            </div>
+          </div>
+        `).join('');
+
+        summaryContainer.innerHTML = `
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between">
+              <span class="text-ink-muted">Subtotal (${itemCount} items)</span>
+              <span class="font-medium text-ink">${formatPrice(subtotal)}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-ink-muted">Envío</span>
+              <span class="font-medium text-ink">${shipping === 0 ? 'Gratis' : formatPrice(shipping)}</span>
+            </div>
+            <div class="flex justify-between text-lg pt-3 border-t border-border">
+              <span class="font-semibold text-ink">Total</span>
+              <span class="font-semibold text-ink">${formatPrice(total)}</span>
+            </div>
+            ${subtotal < 30000 ? `<p class="text-xs text-accent text-center">Añade $${formatPrice(30000 - subtotal)} más para envío gratis</p>` : ''}
+          </div>
+        `;
+
+        btnPlaceOrder.disabled = false;
+        btnPlaceOrder.textContent = `Pagar ${formatPrice(total)}`;
+      }
+
+      itemsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action="remove"]');
+        if (btn && window.removeFromCart) {
+          window.removeFromCart(btn.dataset.id);
+        }
+      });
+
+      function checkForm() {
+        const formData = new FormData(form);
+        const nombre = formData.get('nombre')?.trim();
+        const email = formData.get('email')?.trim();
+        const telefono = formData.get('telefono')?.trim();
+        const region = formData.get('region');
+        const direccion = formData.get('direccion')?.trim();
+        const terminos = terminosCheckbox?.checked;
+
+        btnPlaceOrder.disabled = !(nombre && email && telefono && region && direccion && terminos);
+      }
+
+      form?.addEventListener('input', checkForm);
+      form?.addEventListener('change', checkForm);
+      terminosCheckbox?.addEventListener('change', checkForm);
+
+      btnPlaceOrder?.addEventListener('click', async () => {
+        const cart = window.getCart?.() || [];
+        if (cart.length === 0) return;
+
+        const formData = new FormData(form);
+        const payload = {
+          items: cart,
+          cliente: {
+            nombre: formData.get('nombre'),
+            email: formData.get('email'),
+            telefono: formData.get('telefono'),
+            region: formData.get('region'),
+            direccion: formData.get('direccion'),
+            comentarios: formData.get('comentarios'),
+            marketing: formData.get('marketing') === 'on',
+          },
+          pago: formData.get('pago'),
+        };
+
+        btnPlaceOrder.disabled = true;
+        btnPlaceOrder.innerHTML = '<span class="animate-spin">⏳</span> Procesando...';
+
+        try {
+          const res = await fetch('/api/pedido', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+
+          if (data.success) {
+            localStorage.removeItem('tienda3d_cart');
+            window.dispatchEvent(new Event('cart:updated'));
+
+            const email = encodeURIComponent(formData.get('email') || '');
+            const pago = encodeURIComponent(formData.get('pago') || '');
+            const baseGracias = `/gracias?orden=${data.ordenId}&email=${email}&pago=${pago}`;
+
+            if (data.redirectUrl && (pago === 'webpay' || pago === 'mach')) {
+              // Redirect to payment gateway
+              window.location.href = data.redirectUrl;
+            } else {
+              // Transferencia or fallback
+              window.location.href = baseGracias;
+            }
+          } else {
+            alert(data.error || 'Error al procesar el pedido');
+            btnPlaceOrder.disabled = false;
+            const { total: errorTotal } = calcTotals(cart);
+            btnPlaceOrder.textContent = `Pagar ${formatPrice(errorTotal)}`;
+          }
+        } catch {
+          alert('Error de conexión. Intenta de nuevo.');
+          btnPlaceOrder.disabled = false;
+        }
+      });
+
+      render();
+      window.addEventListener('cart:updated', render);
+    });
+  </script>
+</Layout>

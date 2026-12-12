@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { getCollection } from 'astro:content';
+
+const PLACEHOLDERS: Record<string, string> = {
+  'miniatura-dragon': '/images/placeholders/miniature.svg',
+  'anillo-personalizado': '/images/placeholders/jewelry.svg',
+  'soporte-impresora': '/images/placeholders/printer-part.svg',
+  'organizador-escritorio': '/images/placeholders/organizer.svg',
+  'miniatura-guerrero': '/images/placeholders/miniature.svg',
+  'carcasa-electronica': '/images/placeholders/printer-part.svg',
+  'dados-resina': '/images/placeholders/dice.svg',
+  'repuesto-lavadora': '/images/placeholders/washer-part.svg',
+  'busto-coleccion': '/images/placeholders/bust.svg',
+  'gancho-pared': '/images/placeholders/hook.svg',
+  'prototipo-funcional': '/images/placeholders/prototype.svg',
+  'miniatura-mago': '/images/placeholders/miniature.svg',
+};
+
+const productos = await getCollection('productos');
+const categorias = ['resina', 'filamento'] as const;
+const categoriasLabel: Record<string, string> = {
+  resina: 'Resina',
+  filamento: 'Filamento',
+  destacado: 'Destacados',
+  oferta: 'Ofertas',
+};
+
+const filter = Astro.url.searchParams.get('categoria') as string;
+const sort = Astro.url.searchParams.get('sort') as string;
+let filtered = filter && filter !== 'todos'
+  ? productos.filter(p => {
+    if (filter === 'destacado') return p.data.destacado;
+    if (filter === 'oferta') return p.data.badge === 'Oferta';
+    return p.data.categoria === filter;
+  })
+  : productos;
+
+// Sorting
+if (sort === 'precio-asc') filtered.sort((a, b) => a.data.precio - b.data.precio);
+else if (sort === 'precio-desc') filtered.sort((a, b) => b.data.precio - a.data.precio);
+else if (sort === 'destacado') filtered.sort((a, b) => (b.data.destacado === a.data.destacado ? 0 : b.data.destacado ? 1 : -1));
+else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.data.orden ?? 999));
+---
+
+<Layout title="Catálogo · Tienda3D" description="Explora piezas de impresión 3D en resina y filamento: miniaturas, joyería, prototipos, organizadores. Envío gratis desde $30.000, entrega en 24 h.">
+  <section class="section bg-bg" aria-labelledby="catalogo-title">
+    <div class="container">
+      <header class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Catálogo</p>
+        <h1 id="catalogo-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink">
+          Todas nuestras<br />piezas impresas
+        </h1>
+        <p class="text-lg text-ink-muted text-pretty mt-4">
+          Miniaturas, joyería, prototipos, organizadores y repuestos. Hechos en Chile, envío 24 h.
+        </p>
+      </header>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-10 reveal">
+        <button onclick="setFilter('todos')" class={`btn ${filter === undefined || filter === 'todos' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === undefined || filter === 'todos' ? true : false} data-filter="todos">Todos</button>
+        <button onclick="setFilter('resina')" class={`btn ${filter === 'resina' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'resina'} data-filter="resina">Resina</button>
+        <button onclick="setFilter('filamento')" class={`btn ${filter === 'filamento' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'filamento'} data-filter="filamento">Filamento</button>
+        <button onclick="setFilter('destacado')" class={`btn ${filter === 'destacado' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'destacado'} data-filter="destacado">Destacados</button>
+        <button onclick="setFilter('oferta')" class={`btn ${filter === 'oferta' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'oferta'} data-filter="oferta">Ofertas</button>
+        <div class="text-sm text-ink-muted px-3 py-2 bg-surface-raised rounded-lg hidden sm:flex items-center gap-1">Ordenar por:</div>
+        <button onclick="setSort('orden')" class={`btn btn--outline btn--sm ${sort === 'orden' ? 'btn--primary' : ''}`} aria-pressed={sort === 'orden'} data-sort="orden">Recomendado</button>
+        <button onclick="setSort('precio-asc')" class={`btn btn--outline btn--sm ${sort === 'precio-asc' ? 'btn--primary' : ''}`} aria-pressed={sort === 'precio-asc'} data-sort="precio-asc">Precio: menor a mayor</button>
+        <button onclick="setSort('precio-desc')" class={`btn btn--outline btn--sm ${sort === 'precio-desc' ? 'btn--primary' : ''}`} aria-pressed={sort === 'precio-desc'} data-sort="precio-desc">Precio: mayor a menor</button>
+        <button onclick="setSort('destacado')" class={`btn btn--outline btn--sm ${sort === 'destacado' ? 'btn--primary' : ''}`} aria-pressed={sort === 'destacado'} data-sort="destacado">Más vendidos</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" role="list">
+        {filtered.map((producto, i) => {
+          const placeholder = PLACEHOLDERS[producto.data.slug] || '/images/placeholders/generic.svg';
+          const isAboveFold = i < 4; // First row on xl (4), first 2 rows on lg (3), first row on sm (2)
+          return (
+            <article class="card card--raised overflow-hidden reveal group" style={`transition-delay: ${i * 50}ms`} role="listitem" data-categoria={producto.data.categoria}>
+              <a href={`/producto/${producto.data.slug}`} class="block">
+                <div class="aspect-square bg-accent-muted relative overflow-hidden">
+                  <img src={placeholder} alt="" class="absolute inset-0 w-full h-full object-cover" loading={isAboveFold ? 'eager' : 'lazy'} fetchpriority={isAboveFold ? 'high' : undefined} decoding="async" />
+                  {producto.data.badge && (
+                    <span class="absolute top-3 left-3 px-2 py-1 text-xs font-semibold bg-accent text-white rounded">{producto.data.badge}</span>
+                  )}
+                  <span class="absolute bottom-3 right-3 px-2 py-1 text-xs font-medium bg-black/60 text-white rounded">
+                    {producto.data.categoria === 'resina' ? '💎 Resina' : '🧱 Filamento'}
+                  </span>
+                </div>
+                <div class="p-5">
+                  <h3 class="font-semibold text-ink mb-1 line-clamp-1 group-hover:text-accent transition-colors duration-300">{producto.data.nombre}</h3>
+                  <p class="text-sm text-ink-muted mb-3 line-clamp-2">{producto.data.descripcion}</p>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xl font-semibold text-ink">${producto.data.precio.toLocaleString('es-CL')}</span>
+                    <Icon name="arrowRight" size={16} class="text-ink-muted group-hover:text-accent transition-colors duration-300 font-bold" />
+                  </div>
+                </div>
+              </a>
+            </article>
+          );
+        })}
+      </div>
+
+      {filtered.length === 0 && (
+        <div class="text-center reveal">
+          <p class="text-ink-muted text-lg">No hay piezas en esta categoría</p>
+        </div>
+      )}
+
+      <div class="mt-12 text-center reveal">
+        <button class="btn btn--outline btn--lg" type="button">Ver más piezas</button>
+        <p class="text-sm text-ink-muted mt-3">{filtered.length} pieza{filtered.length !== 1 ? 's' : ''} disponible{filtered.length !== 1 ? 's' : ''}</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function setFilter(categoria) {
+      const url = new URL(window.location);
+      url.searchParams.set('categoria', categoria);
+      url.searchParams.delete('sort');
+      window.location.href = url.toString();
+    }
+    function setSort(s) {
+      const url = new URL(window.location);
+      url.searchParams.set('sort', s);
+      window.location.href = url.toString();
+    }
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => setFilter(btn.getAttribute('data-filter')));
+    });
+    document.querySelectorAll('[data-sort]').forEach(btn => {
+      btn.addEventListener('click', () => setSort(btn.getAttribute('data-sort')));
+    });
+  </script>
+</Layout>

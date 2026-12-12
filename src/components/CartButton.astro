@@ -1,0 +1,156 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div class="relative" id="cart-button">
+  <button
+    class="btn btn--outline btn--sm relative gap-2"
+    aria-label="Carrito de compras"
+    aria-expanded="false"
+    aria-controls="cart-dropdown"
+  >
+    <Icon name="shoppingBag" size={18} class="font-bold" />
+    <span class="hidden sm:inline">Carrito</span>
+    <span id="cart-count" class="absolute -top-1 -right-1 min-w-[18px] h-5 bg-accent text-white text-xs font-semibold rounded-full flex items-center justify-center px-1.5" aria-live="polite">0</span>
+  </button>
+
+  <div
+    id="cart-dropdown"
+    class="absolute right-0 top-full mt-2 w-80 md:w-96 bg-surface-raised border border-border rounded-2xl shadow-xl opacity-0 invisible transform translate-y-2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-50"
+    role="dialog"
+    aria-label="Carrito de compras"
+  >
+    <div class="p-4 border-b border-border flex items-center justify-between">
+      <h3 class="font-semibold text-ink">Carrito</h3>
+      <button class="text-ink-muted hover:text-ink" aria-label="Cerrar carrito" id="cart-close">
+        <Icon name="x" size={20} class="font-bold" />
+      </button>
+    </div>
+
+    <div id="cart-items" class="max-h-96 overflow-y-auto p-4 space-y-4">
+      <div id="cart-empty" class="text-center py-8 text-ink-muted">
+        <Icon name="shoppingBag" size={48} class="mx-auto mb-3 text-ink-muted/30" />
+        <p>Tu carrito está vacío</p>
+        <a href="/catalogo" class="btn btn--primary btn--sm mt-4 inline-block">Ver catálogo</a>
+      </div>
+    </div>
+
+    <div id="cart-footer" class="border-t border-border p-4 space-y-3 hidden">
+      <div class="flex justify-between text-sm">
+        <span class="text-ink-muted">Subtotal</span>
+        <span id="cart-subtotal" class="font-semibold text-ink">$0</span>
+      </div>
+      <div class="flex justify-between text-sm">
+        <span class="text-ink-muted">Envío</span>
+        <span id="cart-shipping" class="font-medium text-ink">Calculando...</span>
+      </div>
+      <div class="flex justify-between text-lg pt-2 border-t border-border">
+        <span class="font-semibold text-ink">Total</span>
+        <span id="cart-total" class="font-semibold text-ink">$0</span>
+      </div>
+      <a href="/checkout" class="btn btn--action btn--lg w-full text-center">Ir al checkout</a>
+      <p class="text-xs text-ink-muted text-center">Envío gratis desde $30.000</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const cartButton = document.getElementById('cart-button');
+  const cartDropdown = document.getElementById('cart-dropdown');
+  const cartClose = document.getElementById('cart-close');
+  const cartItems = document.getElementById('cart-items');
+  const cartEmpty = document.getElementById('cart-empty');
+  const cartFooter = document.getElementById('cart-footer');
+  const cartCount = document.getElementById('cart-count');
+  const cartSubtotal = document.getElementById('cart-subtotal');
+  const cartShipping = document.getElementById('cart-shipping');
+  const cartTotal = document.getElementById('cart-total');
+
+  let isOpen = false;
+
+  function toggleCart() {
+    isOpen = !isOpen;
+    cartDropdown.style.opacity = isOpen ? '1' : '0';
+    cartDropdown.style.visibility = isOpen ? 'visible' : 'hidden';
+    cartDropdown.style.transform = isOpen ? 'translateY(0)' : 'translateY(8px)';
+    cartButton.querySelector('button')?.setAttribute('aria-expanded', isOpen.toString());
+  }
+
+  cartButton?.querySelector('button')?.addEventListener('click', toggleCart);
+  cartClose?.addEventListener('click', toggleCart);
+
+  document.addEventListener('click', (e) => {
+    if (isOpen && !cartButton?.contains(e.target)) {
+      toggleCart();
+    }
+  });
+
+  function formatPrice(price) {
+    return '$' + price.toLocaleString('es-CL');
+  }
+
+  function renderCart() {
+    const cart = window.getCart?.() || [];
+    const count = cart.reduce((sum, item) => sum + item.cantidad, 0);
+    const subtotal = cart.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
+    const shipping = subtotal >= 30000 ? 0 : (subtotal > 0 ? 3900 : 0);
+    const total = subtotal + shipping;
+
+    cartCount.textContent = count > 99 ? '99+' : count.toString();
+    cartCount.style.display = count > 0 ? 'flex' : 'none';
+
+    if (cart.length === 0) {
+      cartEmpty.style.display = 'block';
+      cartFooter.classList.add('hidden');
+      return;
+    }
+
+    cartEmpty.style.display = 'none';
+    cartFooter.classList.remove('hidden');
+    cartSubtotal.textContent = formatPrice(subtotal);
+    cartShipping.textContent = shipping === 0 ? 'Gratis' : formatPrice(shipping);
+    cartTotal.textContent = formatPrice(total);
+
+    cartItems.innerHTML = cart.map(item => `
+      <div class="flex gap-3 p-3 bg-bg rounded-xl" data-cart-id="${item.id}">
+        <img src="${item.imagen || '/favicon.svg'}" alt="${item.nombre}" class="w-16 h-16 object-cover rounded-lg bg-accent-muted flex-shrink-0" loading="lazy">
+        <div class="flex-1 min-w-0">
+          <h4 class="font-medium text-ink truncate">${item.nombre}</h4>
+          <p class="text-sm text-ink-muted">${formatPrice(item.precio)} c/u</p>
+          <div class="flex items-center gap-2 mt-2">
+            <button class="btn btn--outline btn--sm px-2 py-1" data-action="decrement" aria-label="Disminuir">−</button>
+            <span class="font-semibold text-ink w-8 text-center">${item.cantidad}</span>
+            <button class="btn btn--outline btn--sm px-2 py-1" data-action="increment" aria-label="Aumentar">+</button>
+            <button class="btn btn--outline btn--sm ml-auto text-ink-muted hover:text-red-500" data-action="remove" aria-label="Eliminar">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    cartItems.querySelectorAll('[data-action="increment"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.closest('[data-cart-id]')?.dataset.cartId;
+        if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) + 1);
+      });
+    });
+
+    cartItems.querySelectorAll('[data-action="decrement"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.closest('[data-cart-id]')?.dataset.cartId;
+        if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) - 1);
+      });
+    });
+
+    cartItems.querySelectorAll('[data-action="remove"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.closest('[data-cart-id]')?.dataset.cartId;
+        if (id && window.removeFromCart) window.removeFromCart(id);
+      });
+    });
+  }
+
+  window.addEventListener('cart:updated', renderCart);
+  document.addEventListener('DOMContentLoaded', renderCart);
+</script>

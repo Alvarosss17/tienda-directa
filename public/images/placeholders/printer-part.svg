@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="Repuesto de impresora de ejemplo">
+  <defs>
+    <linearGradient id="printerBg" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8F0E8"/>
+      <stop offset="100%" stop-color="#D0E0D0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="200" height="200" fill="url(#printerBg)" rx="12"/>
+  <g transform="translate(100, 105) scale(0.6)" filter="url(#softShadow)">
+    <!-- Printer frame -->
+    <rect x="-50" y="-50" width="100" height="100" rx="6" fill="#C8D8C8" stroke="#A8C8A8" stroke-width="3"/>
+    <rect x="-42" y="-42" width="84" height="84" rx="4" fill="#D8E8D8"/>
+    <!-- Build plate -->
+    <rect x="-35" y="15" width="70" height="8" rx="2" fill="#888888"/>
+    <rect x="-35" y="15" width="70" height="4" fill="#999999"/>
+    <!-- Z-axis rods -->
+    <rect x="-48" y="-50" width="6" height="100" rx="2" fill="#A0A0A0"/>
+    <rect x="42" y="-50" width="6" height="100" rx="2" fill="#A0A0A0"/>
+    <!-- Extruder -->
+    <rect x="-15" y="-55" width="30" height="20" rx="3" fill="#708070"/>
+    <rect x="-8" y="-45" width="16" height="12" rx="2" fill="#506050"/>
+    <circle cx="0" cy="-39" r="5" fill="#405040"/>
+    <!-- Detail lines -->
+    <line x1="-30" y1="-20" x2="30" y2="-20" stroke="#A0B8A0" stroke-width="2"/>
+    <line x1="-20" y1="0" x2="20" y2="0" stroke="#A0B8A0" stroke-width="1.5"/>
+    <line x1="-25" y1="5" x2="25" y2="5" stroke="#A0B8A0" stroke-width="1"/>
+  </g>
+  <circle cx="170" cy="30" r="18" fill="#B8E8B8" opacity="0.4"/>
+</svg>

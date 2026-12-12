@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Tienda3D icon">
+  <rect width="180" height="180" fill="#1a1a1a" rx="36"/>
+  <path d="M90 30 L50 70 L90 110 L130 70 Z" fill="#4ade80" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="90" cy="90" r="20" fill="#ffffff"/>
+  <path d="M75 90 Q90 75 105 90 Q90 105 75 90" fill="#1a1a1a"/>
+</svg>

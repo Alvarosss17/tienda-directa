@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Envíos y devoluciones · Tienda3D" description="Política de envíos a todo Chile, plazos, costos, cambios y devoluciones según Ley del Consumidor">
+  <section class="section bg-bg" aria-labelledby="shipping-title">
+    <div class="container max-w-3xl">
+      <header class="text-center mb-16 reveal">
+        <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Política</p>
+        <h1 id="shipping-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink">
+          Envíos y devoluciones
+        </h1>
+        <p class="text-lg text-ink-muted text-pretty mt-4">Todo lo que necesitas saber sobre cómo llega tu pedido y qué pasa si algo no sale bien.</p>
+      </header>
+
+      <article class="prose prose-invert max-w-none reveal space-y-12" style="transition-delay: 100ms">
+        <section aria-labelledby="envio-chile">
+          <h2 id="envio-chile" class="text-2xl font-semibold text-ink mb-4">Envíos a todo Chile</h2>
+          <p class="text-ink-muted text-pretty">Despachamos a todo el territorio nacional: Chile continental, Isla de Pascua, Archipiélago Juan Fernández y bases antárticas.</p>
+
+          <h3 class="text-xl font-semibold text-ink mt-8 mb-3">Plazos de entrega</h3>
+          <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty">
+            <li><strong>Región Metropolitana (RM):</strong> 24 horas hábiles tras confirmación de pago.</li>
+            <li><strong>Chile continental (regiones I–X, XII, XIV, XVI):</strong> 2–5 días hábiles según zona.</li>
+            <li><strong>Regiones extremas (Aysén, Magallanes):</strong> 5–10 días hábiles, cotización aparte por peso/volumen.</li>
+            <li><strong>Isla de Pascua / Juan Fernández / Antártica:</strong> 7–15 días hábiles, cotización aparte (transporte aéreo/marítimo).</li>
+          </ul>
+          <p class="text-ink-muted text-pretty mt-4">Los plazos corren desde la <strong>confirmación de pago</strong> (inmediata en Webpay/MACH, hasta 24 h hábiles en transferencia). Recibirás email con número de seguimiento al despachar.</p>
+
+          <h3 class="text-xl font-semibold text-ink mt-8 mb-3">Costos</h3>
+          <div class="bg-surface-raised rounded-xl p-6 border border-border mt-4">
+            <table class="w-full text-left text-ink-muted">
+              <thead>
+                <tr class="border-b border-border">
+                  <th class="pb-3 font-semibold text-ink">Destino</th>
+                  <th class="pb-3 font-semibold text-ink text-right">Costo</th>
+                </tr>
+              </thead>
+              <tbody class="space-y-2">
+                <tr><td>Compras sobre $30.000 (Chile continental)</td><td class="text-right font-semibold text-accent">Gratis</td></tr>
+                <tr><td>Compras bajo $30.000 (Chile continental)</td><td class="text-right font-semibold">$3.900</td></tr>
+                <tr><td>Regiones extremas / Isla de Pascua</td><td class="text-right font-semibold">Por cotización</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-xl font-semibold text-ink mt-8 mb-3">Couriers</h3>
+          <p class="text-ink-muted text-pretty">Trabajamos con <strong>Chilexpress, Starken, Bluexpress y Correos de Chile</strong>. Asignamos el mejor según destino, peso y volumen. No es posible elegir courier; si necesitas uno específico, indícalo en notas del pedido y haremos lo posible.</p>
+
+          <h3 class="text-xl font-semibold text-ink mt-8 mb-3">Seguimiento y entrega</h3>
+          <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty">
+            <li>Email con link de tracking al despachar.</li>
+            <li>Dos intentos de entrega en la dirección registrada.</li>
+            <li>Si no hay nadie, el paquete va a la sucursal del courier más cercana (5 días para retirar).</li>
+            <li>Dirección errónea o incompleta: reenvío a cargo del cliente.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="recepcion">
+          <h2 id="recepcion" class="text-2xl font-semibold text-ink mb-4">Recepción y revisión</h2>
+          <p class="text-ink-muted text-pretty"><strong>Revisa el paquete frente al repartidor.</strong> Si la caja viene golpeada, mojada o con sellos rotos:</p>
+          <ol class="list-decimal list-inside space-y-2 text-ink-muted text-pretty mt-2">
+            <li>Recíbelo <strong>con reserva</strong> (escribe "recibido con embalaje dañado" en el comprobante del courier).</li>
+            <li>Toma fotos: caja exterior, etiqueta de envío, sellos, contenido.</li>
+            <li>Escríbenos en <strong>&lt; 24 horas</strong> a <a href="mailto:reclamos@tienda3d.cl" class="text-accent hover:underline">reclamos@tienda3d.cl</a> con fotos y número de orden.</li>
+          </ol>
+          <p class="text-ink-muted text-pretty mt-4">Sin reserva ni fotos en 24 h, el courier y nosotros no podemos responder por daños de transporte.</p>
+        </section>
+
+        <section aria-labelledby="retracto">
+          <h2 id="retracto" class="text-2xl font-semibold text-ink mb-4">Derecho a retracto (Ley 19.496, art. 3 bis)</h2>
+          <p class="text-ink-muted text-pretty">Aplica solo a <strong>productos de catálogo estándar</strong> (filamento, resina standard, miniaturas de stock):</p>
+          <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty mt-2">
+            <li>Plazo: <strong>10 días corridos</strong> desde la recepción.</li>
+            <li>Condición: producto <strong>sin usar, embalaje original sellado, etiquetas intactas</strong>.</li>
+            <li>Costos de devolución: <strong>a cargo del cliente</strong> (art. 3 bis letra b).</li>
+            <li>Reembolso: valor del producto (sin envío original) en <strong>10 días hábiles</strong> tras recibir y revisar la devolución en nuestro taller.</li>
+          </ul>
+
+          <div class="bg-surface-raised rounded-xl p-6 border border-border border-warning mt-6">
+            <h3 class="font-semibold text-ink mb-2 flex items-center gap-2">
+              <svg class="w-5 h-5 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+              No procede retracto
+            </h3>
+            <p class="text-ink-muted text-pretty">En <strong>piezas personalizadas, impresión bajo demanda, archivos STL del cliente y resinas especiales abiertas</strong> (art. 3 bis Ley 19.496: bienes confeccionados a especificaciones del consumidor o que por su naturaleza no pueden ser devueltos).</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="cambios">
+          <h2 id="cambios" class="text-2xl font-semibold text-ink mb-4">Cambios</h2>
+          <p class="text-ink-muted text-pretty">Si el producto de catálogo está sellado y sin usar, puedes cambiarlo por otro de igual o mayor valor pagando la diferencia. Costos de envío del cambio a cargo del cliente. Escríbenos a <a href="mailto:cambios@tienda3d.cl" class="text-accent hover:underline">cambios@tienda3d.cl</a> con tu número de orden.</p>
+        </section>
+
+        <section aria-labelledby="garantia">
+          <h2 id="garantia" class="text-2xl font-semibold text-ink mb-4">Garantía legal (6 meses, Ley 19.496)</h2>
+          <p class="text-ink-muted text-pretty">Todos los productos tienen <strong>garantía legal de 6 meses</strong> por defectos de fabricación. Tú eliges: reparación, cambio o devolución del precio.</p>
+
+          <h3 class="text-xl font-semibold text-ink mt-6 mb-3">Compromiso adicional: Reimpresión gratis en 14 días</h3>
+          <p class="text-ink-muted text-pretty">Si la pieza impresa tiene defectos de fabricación (capas separadas, warping severo, dimensiones fuera de tolerancia ±0.2 mm, huecos no solicitados):</p>
+          <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty mt-2">
+            <li>Notifícanos con fotos en <strong>&lt; 14 días</strong> desde la recepción.</li>
+            <li>Reimprimimos <strong>gratis</strong> y enviamos express a nuestro costo.</li>
+            <li>No cubre: mal uso, caída, solventes incompatibles, diseño del archivo del cliente, post-procesado del cliente.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="proceso-devolucion">
+          <h2 id="proceso-devolucion" class="text-2xl font-semibold text-ink mb-4">Cómo solicitar devolución o garantía</h2>
+          <ol class="list-decimal list-inside space-y-3 text-ink-muted text-pretty">
+            <li>Email a <a href="mailto:reclamos@tienda3d.cl" class="text-accent hover:underline">reclamos@tienda3d.cl</a> (asunto: "Devolución/Garantía - Orden #XXXX").</li>
+            <li>Incluye: número de orden, fotos claras del defecto/embalaje, descripción breve.</li>
+            <li>Respondemos en <strong>&lt; 2 horas hábiles</strong> con autorización y etiqueta de devolución (si corresponde).</li>
+            <li>Envías el producto a nuestro taller (dirección en la autorización).</li>
+            <li>Revisamos en <strong>48 horas hábiles</strong> y confirmamos reembolso, cambio o reimpresión.</li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="contacto-envio">
+          <h2 id="contacto-envio" class="text-2xl font-semibold text-ink mb-4">Contacto logística</h2>
+          <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty">
+            <li><strong>Seguimiento y entregas:</strong> <a href="mailto:logistica@tienda3d.cl" class="text-accent hover:underline">logistica@tienda3d.cl</a></li>
+            <li><strong>Reclamos por daño en transporte:</strong> <a href="mailto:reclamos@tienda3d.cl" class="text-accent hover:underline">reclamos@tienda3d.cl</a></li>
+            <li><strong>Cambios y retracto:</strong> <a href="mailto:cambios@tienda3d.cl" class="text-accent hover:underline">cambios@tienda3d.cl</a></li>
+            <li><strong>WhatsApp logística (solo mensajes):</strong> <a href="https://wa.me/569XXXXXXXX" class="text-accent hover:underline">+56 9 XXXX XXXX</a></li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+
+// Import keep for Astro to recognize phosphor icons are used
+---
+
+<section class="section bg-ink relative overflow-hidden" aria-labelledby="final-cta-title">
+  <div class="container relative z-10">
+    <div class="max-w-3xl mx-auto text-center">
+      <header class="mb-10 reveal">
+        <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Listo para imprimir</p>
+        <h2 id="final-cta-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-white mb-6">
+          Tu próxima pieza<br />llega mañana
+        </h2>
+        <p class="text-lg text-ink-muted text-pretty mb-8">
+          Envío gratis desde $30.000 · Garantía de calidad · Asesoría técnica real
+        </p>
+      </header>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 reveal">
+        <a href="/catalogo" class="btn btn--action btn--lg w-full sm:w-auto">
+          Ver catálogo y encargar
+          <Icon name="arrowRight" size={18} class="font-bold" />
+        </a>
+        <a href="/contacto" class="btn btn--outline btn--lg w-full sm:w-auto border-white/20 text-white hover:bg-white/10">
+          Consultar proyecto custom
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-8 text-sm text-white/60 reveal">
+        <div class="flex items-center gap-2">
+          <Icon name="truck" size={16} class="text-accent font-bold" />
+          <span>Entrega 24 h</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <Icon name="shieldCheck" size={16} class="text-accent font-bold" />
+          <span>Garantía de impresión</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <Icon name="rotateCcw" size={16} class="text-accent font-bold" />
+          <span>Cambios 14 días</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>

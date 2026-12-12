@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+
+const faqs = [
+  {
+    q: '¿Qué diferencia hay entre resina y filamento?',
+    a: 'Resina (SLA/DLP): detalle extremo, superficies lisas, ideal para miniaturas, joyería, dental. Filamento (FDM): piezas funcionales, mayor resistencia mecánica, tamaños grandes, ideal para organizadores, carcasas, repuestos.',
+  },
+  {
+    q: '¿Cuánto tarda el envío?',
+    a: 'Entrega en 24 h hábiles en Santiago y ciudades principales. Pedidos antes de las 14:00 se imprimen y envían el mismo día. Regiones extremas: 48-72 h. El curado UV y retiro de soportes está incluido en el tiempo.',
+  },
+  {
+    q: '¿Cuánto cuesta el envío?',
+    a: 'Gratis en pedidos superiores a $30.000. Para pedidos inferiores: $3.900 Región Metropolitana, $5.900 resto de Chile continental, $8.900 regiones extremas. Empaque anti-choque incluido.',
+  },
+  {
+    q: '¿Puedo subir mi propio archivo STL?',
+    a: 'Sí. En "Personalizado" subes tu STL, elegimos material y orientación óptima, te cotizamos en minutos. Revisamos gratis: grosores mínimos, soportes, orientación, escalado. Si no es imprimible, te avisamos antes.',
+  },
+  {
+    q: '¿Qué materiales tienen disponibles?',
+    a: 'Resina: Standard gris/blanco/negro, Tough (resistente), Flexible, Castable (joyería), Dental. Filamento: PLA, PLA+, PETG, ASA (exterior), TPU (flexible), ABS. Cada ficha de producto indica el material.',
+  },
+  {
+    q: '¿Cómo funciona la garantía si la pieza tiene defectos?',
+    a: 'Revisamos cada pieza antes de enviar. Si llega con defecto de impresión (líneas, burbujas, warping, soportes mal retirados), reimprimimos gratis y enviamos express. 14 días para reportarlo. Foto y listo.',
+  },
+  {
+    q: '¿Puedo pedir piezas para uso exterior o mecánico?',
+    a: 'Sí. Para exterior usamos ASA (resistente a UV) o PETG. Para carga mecánica: PETG, ABS, Nylon, o resina Tough. En cada producto indicamos la aplicación recomendada. ¿Dudas? Pregúntanos por chat.',
+  },
+  {
+    q: '¿Ofrecen factura con IVA desglosado?',
+    a: 'Sí. Recibes la factura automática en tu email al confirmar el pedido, con IVA desglosado y lista para contabilidad. También emitimos boleta si lo prefieres.',
+  },
+];
+---
+
+<section id="preguntas" class="section bg-surface" aria-labelledby="preguntas-title">
+  <div class="container">
+    <header class="text-center max-w-2xl mx-auto mb-12 reveal">
+      <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Preguntas frecuentes</p>
+      <h2 id="preguntas-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance">
+        Todo lo que necesitas<br />saber antes de encargar
+      </h2>
+    </header>
+    <div class="max-w-3xl mx-auto">
+      <dl class="space-y-3" role="list">
+        {faqs.map((faq, i) => (
+          <div class="reveal card card--raised overflow-hidden" style={`transition-delay: ${i * 80}ms`}>
+            <details class="group" open={i === 0}>
+              <summary class="flex items-center justify-between p-6 cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+                <dt class="font-medium text-ink text-pretty pr-8">{faq.q}</dt>
+                <Icon name="chevronDown" size={20} class="text-ink-muted transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180 flex-shrink-0 font-bold" />
+              </summary>
+              <dd class="px-6 pb-6 text-sm text-ink-muted text-pretty border-t border-border">
+                {faq.a}
+              </dd>
+            </details>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

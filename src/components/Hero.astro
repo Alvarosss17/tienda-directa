@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+
+const proofItems = [
+  { icon: 'truck', label: 'Entrega 24 h', desc: 'Logística propia' },
+  { icon: 'shieldCheck', label: 'Pago seguro', desc: 'Cifrado SSL' },
+  { icon: 'creditCard', label: 'Tarjeta · MACH · Webpay', desc: 'Métodos de pago' },
+];
+---
+
+<section class="relative pt-20 pb-28 md:pt-32 md:pb-40 overflow-hidden" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="text-sm font-medium text-accent uppercase tracking-wider mb-6 animate-fade-in-up" style="animation-delay: 100ms;">
+        Envío gratis desde $30.000
+      </p>
+      <h1 id="hero-title" class="text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.1] text-center hero-gradient-text mb-6 max-w-[680px] mx-auto animate-fade-in-up" style="animation-delay: 200ms;">
+        Impresión 3D en resina<br />y filamento<br /><span class="text-accent">lista para usar</span>
+      </h1>
+      <p class="text-lg md:text-xl text-ink-muted text-pretty max-w-[680px] mx-auto mb-10 animate-fade-in-up" style="animation-delay: 300ms;">
+        Piezas impresas. Entrega en 24 h, envío gratis desde $30.000 y garantía de calidad.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14 animate-fade-in-up" style="animation-delay: 400ms;">
+        <a href="/catalogo" class="btn btn--primary btn--lg">
+          Ver catálogo y comprar
+          <Icon name="arrowRight" size={18} class="font-bold" />
+        </a>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-8 text-sm text-ink-muted animate-fade-in-up" style="animation-delay: 500ms;">
+        {proofItems.map((item) => (
+          <div class="flex items-center gap-2">
+            <span class="icon p-1.5 bg-accent-muted text-accent rounded-lg">
+              <Icon name={item.icon} size={16} class="font-bold" />
+            </span>
+            <span class="font-medium text-ink">{item.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-20 relative animate-fade-in-up" style="animation-delay: 600ms;">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <article class="card card--raised overflow-hidden">
+          <div class="aspect-[4/3] bg-accent-muted flex items-center justify-center">
+            <span class="text-6xl">💎</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-semibold text-ink mb-2">Resina</h3>
+            <p class="text-sm text-ink-muted text-pretty">Miniaturas, joyería, dental, prototipos de alta detalle. Curado UV incluido.</p>
+          </div>
+        </article>
+        <article class="card card--raised overflow-hidden">
+          <div class="aspect-[4/3] bg-accent-muted flex items-center justify-center">
+            <span class="text-6xl">🧱</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-semibold text-ink mb-2">Filamento</h3>
+            <p class="text-sm text-ink-muted text-pretty">Piezas funcionales, organizadores, repuestos, carcasas. PLA, PETG, ASA.</p>
+          </div>
+        </article>
+        <article class="card card--raised overflow-hidden">
+          <div class="aspect-[4/3] bg-accent-muted flex items-center justify-center">
+            <span class="text-6xl">🎨</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-semibold text-ink mb-2">Personalizado</h3>
+            <p class="text-sm text-ink-muted text-pretty">Subes tu STL, elegimos material y acabado. Cotización en minutos.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

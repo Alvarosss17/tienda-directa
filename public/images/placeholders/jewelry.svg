@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="Joya de ejemplo">
+  <defs>
+    <linearGradient id="jewelryBg" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5E6"/>
+      <stop offset="100%" stop-color="#FFE8CC"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="200" height="200" fill="url(#jewelryBg)" rx="12"/>
+  <g transform="translate(100, 100) scale(0.7)" filter="url(#softShadow)">
+    <!-- Ring band -->
+    <circle cx="0" cy="0" r="42" stroke="#D4A574" stroke-width="14" fill="none"/>
+    <circle cx="0" cy="0" r="42" stroke="#F0D8B8" stroke-width="4" fill="none"/>
+    <!-- Gem setting -->
+    <circle cx="0" cy="-38" r="18" fill="#E8D5FF"/>
+    <polygon points="0,-56 -8,-36 8,-36" fill="#D8C0F0"/>
+    <circle cx="0" cy="-38" r="8" fill="#C8A8E8"/>
+    <!-- Side accent stones -->
+    <circle cx="-30" cy="10" r="5" fill="#E8D5FF"/>
+    <circle cx="30" cy="10" r="5" fill="#E8D5FF"/>
+    <circle cx="-25" cy="-15" r="3.5" fill="#E8D5FF"/>
+    <circle cx="25" cy="-15" r="3.5" fill="#E8D5FF"/>
+    <!-- Band detail -->
+    <path d="M-42 0 Q-30 -8 -15 0 Q0 8 15 0 Q30 -8 42 0" stroke="#C8A060" stroke-width="2" fill="none"/>
+  </g>
+  <circle cx="170" cy="30" r="18" fill="#FFD8A8" opacity="0.4"/>
+</svg>
