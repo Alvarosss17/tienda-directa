@@ -11,6 +11,25 @@ import type { CartItem } from '../../lib/cart-calc';
 const SHIPPING_FREE_THRESHOLD = 30000;
 const SHIPPING_COST = 3900;
 const VALID_REGIONS = ['arica-parinacota', 'tarapaca', 'antofagasta', 'atacama', 'coquimbo', 'valparaiso', 'metropolitana', 'ohiggins', 'maule', 'nuble', 'biobio', 'araucania', 'los-rios', 'los-lagos', 'aysen', 'magallanes'];
+
+const CITIES_BY_REGION: Record<string, string[]> = {
+  'arica-parinacota': ['arica', 'camarones', 'general-lagos', 'putre'],
+  'tarapaca': ['iquique', 'alto-hospicio', 'camina', 'colchane', 'huara', 'pica', 'pozo-almonte'],
+  'antofagasta': ['antofagasta', 'mejillones', 'sierra-gorda', 'taltal', 'calama', 'ollague', 'san-pedro-de-acatama', 'tocopilla', 'maria-elena'],
+  'atacama': ['copiapo', 'caldera', 'tierra-amarilla', 'chanaral', 'diego-de-almagro', 'vallenar', 'freirina', 'huasco', 'alto-del-carmen'],
+  'coquimbo': ['la-serena', 'coquimbo', 'ovalle', 'illapel', 'salamanca', 'los-vilos', 'andacollo', 'la-higuera', 'paiguano', 'vicuna', 'monte-patria', 'punitaqui', 'rio-hurtado', 'canela'],
+  'valparaiso': ['valparaiso', 'vina-del-mar', 'concon', 'quilpue', 'villa-alemana', 'limache', 'olmue', 'san-antonio', 'algarrobo', 'cartagena', 'el-quisco', 'el-tabo', 'casablanca', 'santo-domingo', 'san-felipe', 'los-andes', 'la-calera', 'la-ligua', 'petorca', 'cabildo', 'papudo', 'zapallar', 'quillota', 'hijuelas', 'la-cruz', 'nogales', 'quintero', 'puchuncavi', 'rapa-nui', 'juan-fernandez'],
+  'metropolitana': ['santiago', 'puente-alto', 'maipu', 'las-condes', 'providencia', 'nunoa', 'la-florida', 'penalolen', 'san-bernardo', 'pudahuel', 'renca', 'quinta-normal', 'cerro-navia', 'lo-prado', 'estacion-central', 'cerrillos', 'pedro-aguirre-cerda', 'san-miguel', 'la-cisterna', 'el-bosque', 'la-granja', 'macul', 'san-joaquin', 'la-reina', 'vitacura', 'lo-barnechea', 'huechuraba', 'conchali', 'recoleta', 'independencia', 'quilicura', 'colina', 'lampa', 'tiltil', 'san-jose-de-maipo', 'pirque', 'buin', 'calera-de-tango', 'talagante', 'penaflor', 'isla-de-maipo', 'maria-pinto', 'curacavi', 'alhue', 'melipilla', 'padre-hurtado'],
+  'ohiggins': ['rancagua', 'machali', 'requinoa', 'graneros', 'codegua', 'coinco', 'coltauco', 'doniihue', 'malloa', 'mostazal', 'olivar', 'quinta-de-tilcoco', 'san-vicente-de-tagua-tagua', 'pichidegua', 'chimbarongo', 'san-fernando', 'nancagua', 'placilla', 'santa-cruz', 'lolol', 'palmilla', 'peralillo', 'pumanque', 'chepica'],
+  'maule': ['talca', 'curico', 'linares', 'maule', 'san-clemente', 'pelarco', 'pencahue', 'rio-claro', 'san-rafael', 'curepto', 'constitucion', 'empedrado', 'retiro', 'parral', 'villa-alegre', 'longavi', 'colbung', 'san-javier'],
+  'nuble': ['chillan', 'chillan-viejo', 'bulnes', 'cobquecura', 'coelemu', 'ninhue', 'porozal', 'quillon', 'quirihue', 'san-carlos', 'san-fabian', 'san-ignacio', 'treguaco', 'yungay', 'coihueco', 'el-carmen', 'pinto', 'san-nicolas'],
+  'biobio': ['concepcion', 'talcahuano', 'los-angeles', 'san-pedro-de-la-paz', 'hualpen', 'chiguayante', 'tome', 'penco', 'florida', 'hualqui', 'coronel', 'lota', 'lebu', 'arauco', 'curanilahue', 'los-alamos', 'canete', 'contulmo', 'tirua', 'alto-biobio', 'antuco', 'quilleco', 'santa-barbara', 'quilaco', 'mulchen', 'nacimiento', 'negrete', 'san-rosendo', 'laja', 'yumbel', 'cabrero'],
+  'araucania': ['temuco', 'padre-las-casas', 'villarrica', 'pucon', 'angol', 'collipulli', 'lautaro', 'nueva-imperial', 'carahue', 'saavedra', 'teodoro-schmidt', 'freire', 'pitrufquen', 'gorbea', 'loncoche', 'cunco', 'melipeuco', 'curarrehue', 'galvarino', 'perquenco'],
+  'los-rios': ['valdivia', 'la-union', 'rio-bueno', 'paillaco', 'los-lagos', 'futrono', 'lago-ranco', 'mariquina', 'mafil', 'corral', 'panguipulli'],
+  'los-lagos': ['puerto-montt', 'osorno', 'puerto-varas', 'castro', 'ancud', 'quellon', 'chonchi', 'dalcahue', 'puqueldon', 'curaco-de-velez', 'quinchao', 'calbuco', 'cochamo', 'maullin', 'fresia', 'frutillar', 'llanquihue', 'puerto-octay', 'purranque', 'rio-negro', 'san-juan-de-la-costa', 'san-pablo', 'hualaihue', 'palena', 'chaiten', 'futaleufu'],
+  'aysen': ['coyhaique', 'puerto-aysen', 'cochrane', 'chile-chico', 'rio-ibanez', 'lago-verde', 'villa-ohiggins', 'tortel', 'guaitcas', 'cisnes'],
+  'magallanes': ['punta-arenas', 'puerto-natales', 'porvenir', 'primavera', 'timaukel', 'san-gregorio', 'laguna-blanca', 'rio-verde', 'cabo-de-hornos', 'antartica'],
+};
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^\+56\s?9\s?\d{8}$/;
 
@@ -112,6 +131,9 @@ export const POST: APIRoute = async ({ request }) => {
     if (!EMAIL_REGEX.test(cliente?.email || '')) return new Response(JSON.stringify({ success: false, error: 'Email inválido' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
     if (!PHONE_REGEX.test(cliente?.telefono || '')) return new Response(JSON.stringify({ success: false, error: 'Teléfono inválido (formato +56 9 XXXX XXXX)' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
     if (!VALID_REGIONS.includes(cliente?.region)) return new Response(JSON.stringify({ success: false, error: 'Región inválida' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
+    if (!cliente?.ciudad?.trim()) return new Response(JSON.stringify({ success: false, error: 'Ciudad requerida' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
+    const ciudadKey = cliente.ciudad.trim().toLowerCase().replace(/\s+/g, '-').replace(/[áéíóúñ]/g, (c) => ({ á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ñ: 'n' }[c]));
+    if (!CITIES_BY_REGION[cliente.region]?.includes(ciudadKey)) return new Response(JSON.stringify({ success: false, error: 'Ciudad inválida para la región seleccionada' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
     if (!cliente?.direccion?.trim()) return new Response(JSON.stringify({ success: false, error: 'Dirección requerida' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
     if (!['webpay', 'mach', 'transferencia'].includes(pago)) return new Response(JSON.stringify({ success: false, error: 'Método de pago inválido' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
 

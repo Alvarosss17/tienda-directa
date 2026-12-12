@@ -67,6 +67,12 @@ import Icon from '../components/Icon.astro';
                     <option value="aysen">Aysén del General Carlos Ibáñez del Campo</option>
                     <option value="magallanes">Magallanes y de la Antártica Chilena</option>
                   </select>
+                  <div id="ciudad-container" class="mt-2 hidden">
+                    <label for="ciudad" class="caption-1 text-ink mb-1">Ciudad / Comuna *</label>
+                    <select id="ciudad" name="ciudad" required class="input">
+                      <option value="">Selecciona ciudad</option>
+                    </select>
+                  </div>
                 </div>
               </div>
               <div>
@@ -269,6 +275,7 @@ import Icon from '../components/Icon.astro';
             email: formData.get('email'),
             telefono: formData.get('telefono'),
             region: formData.get('region'),
+            ciudad: formData.get('ciudad'),
             direccion: formData.get('direccion'),
             comentarios: formData.get('comentarios'),
             marketing: formData.get('marketing') === 'on',
@@ -334,6 +341,56 @@ import Icon from '../components/Icon.astro';
           }
         });
       });
+
+      // Selector de ciudad/comuna dependiente de región
+      const CITIES_BY_REGION = {
+        'arica-parinacota': ['Arica', 'Camarones', 'General Lagos', 'Putre'],
+        tarapaca: ['Iquique', 'Alto Hospicio', 'Camiña', 'Colchane', 'Huara', 'Pica', 'Pozo Almonte'],
+        antofagasta: ['Antofagasta', 'Mejillones', 'Sierra Gorda', 'Taltal', 'Calama', 'Ollagüe', 'San Pedro de Atacama', 'Tocopilla', 'María Elena'],
+        atacama: ['Copiapó', 'Caldera', 'Tierra Amarilla', 'Chañaral', 'Diego de Almagro', 'Vallenar', 'Freirina', 'Huasco', 'Alto del Carmen'],
+        coquimbo: ['La Serena', 'Coquimbo', 'Ovalle', 'Illapel', 'Salamanca', 'Los Vilos', 'Andacollo', 'La Higuera', 'Paiguano', 'Vicuña', 'Monte Patria', 'Punitaqui', 'Río Hurtado', 'Canela'],
+        valparaiso: ['Valparaíso', 'Viña del Mar', 'Concón', 'Quilpué', 'Villa Alemana', 'Limache', 'Olmué', 'San Antonio', 'Algarrobo', 'Cartagena', 'El Quisco', 'El Tabo', 'Casablanca', 'Santo Domingo', 'San Felipe', 'Los Andes', 'La Calera', 'La Ligua', 'Petorca', 'Cabildo', 'Papudo', 'Zapallar', 'Quillota', 'Hijuelas', 'La Cruz', 'Nogales', 'Quintero', 'Puchuncaví', 'Rapa Nui', 'Juan Fernández'],
+        metropolitana: ['Santiago', 'Puente Alto', 'Maipú', 'Las Condes', 'Providencia', 'Ñuñoa', 'La Florida', 'Peñalolén', 'San Bernardo', 'Pudahuel', 'Renca', 'Quinta Normal', 'Cerro Navia', 'Lo Prado', 'Estación Central', 'Cerrillos', 'Pedro Aguirre Cerda', 'San Miguel', 'La Cisterna', 'El Bosque', 'La Granja', 'Macul', 'San Joaquín', 'La Reina', 'Vitacura', 'Lo Barnechea', 'Huechuraba', 'Conchalí', 'Recoleta', 'Independencia', 'Quilicura', 'Colina', 'Lampa', 'Tiltil', 'San José de Maipo', 'Pirque', 'Buin', 'Calera de Tango', 'Talagante', 'Peñaflor', 'Isla de Maipo', 'María Pinto', 'Curacaví', 'Alhué', 'Melipilla', 'Padre Hurtado'],
+        ohiggins: ['Rancagua', 'Machalí', 'Requínoa', 'Graneros', 'Codegua', 'Coinco', 'Coltauco', 'Doñihue', 'Malloa', 'Mostazal', 'Olivar', 'Quinta de Tilcoco', 'San Vicente de Tagua Tagua', 'Pichidegua', 'Chimbarongo', 'San Fernando', 'Nancagua', 'Placilla', 'Santa Cruz', 'Lolol', 'Palmilla', 'Peralillo', 'Pumanque', 'Chépica'],
+        maule: ['Talca', 'Curicó', 'Linares', 'Maule', 'San Clemente', 'Pelarco', 'Pencahue', 'Río Claro', 'San Rafael', 'Curepto', 'Constitución', 'Empedrado', 'Retiro', 'Parral', 'Villa Alegre', 'Longaví', 'Colbún', 'San Javier'],
+        nuble: ['Chillán', 'Chillán Viejo', 'Bulnes', 'Cobquecura', 'Coelemu', 'Ninhue', 'Porozal', 'Quillón', 'Quirihue', 'San Carlos', 'San Fabián', 'San Ignacio', 'Treguaco', 'Yungay', 'Coihueco', 'El Carmen', 'Pinto', 'San Nicolás'],
+        biobio: ['Concepción', 'Talcahuano', 'Los Ángeles', 'San Pedro de la Paz', 'Hualpén', 'Chiguayante', 'Tomé', 'Penco', 'Florida', 'Hualqui', 'Coronel', 'Lota', 'Lebu', 'Arauco', 'Curanilahue', 'Los Álamos', 'Cañete', 'Contulmo', 'Tirúa', 'Alto Biobío', 'Antuco', 'Quilleco', 'Santa Bárbara', 'Quilaco', 'Mulchén', 'Nacimiento', 'Negrete', 'San Rosendo', 'Laja', 'Yumbel', 'Cabrero'],
+        araucania: ['Temuco', 'Padre Las Casas', 'Villarrica', 'Pucón', 'Angol', 'Collipulli', 'Lautaro', 'Nueva Imperial', 'Carahue', 'Saavedra', 'Teodoro Schmidt', 'Freire', 'Pitrufquén', 'Gorbea', 'Loncoche', 'Cunco', 'Melipeuco', 'Curarrehue', 'Galvarino', 'Perquenco'],
+        'los-rios': ['Valdivia', 'La Unión', 'Río Bueno', 'Paillaco', 'Los Lagos', 'Futrono', 'Lago Ranco', 'Mariquina', 'Máfil', 'Corral', 'Panguipulli'],
+        'los-lagos': ['Puerto Montt', 'Osorno', 'Puerto Varas', 'Castro', 'Ancud', 'Quellón', 'Chonchi', 'Dalcahue', 'Puqueldón', 'Curaco de Vélez', 'Quinchao', 'Calbuco', 'Cochamó', 'Maullín', 'Fresia', 'Frutillar', 'Llanquihue', 'Puerto Octay', 'Purranque', 'Río Negro', 'San Juan de la Costa', 'San Pablo', 'Hualaihué', 'Palena', 'Chaitén', 'Futaleufú'],
+        aysen: ['Coyhaique', 'Puerto Aysén', 'Cochrane', 'Chile Chico', 'Río Ibáñez', 'Lago Verde', 'Villa O\'Higgins', 'Tortel', 'Guaitecas', 'Cisnes'],
+        magallanes: ['Punta Arenas', 'Puerto Natales', 'Porvenir', 'Primavera', 'Timaukel', 'San Gregorio', 'Laguna Blanca', 'Río Verde', 'Cabo de Hornos', 'Antártica'],
+      };
+
+      const regionSelect = document.getElementById('region');
+      const ciudadSelect = document.getElementById('ciudad');
+      const ciudadContainer = document.getElementById('ciudad-container');
+
+      function populateCiudades(regionKey) {
+        ciudadSelect.innerHTML = '<option value="">Selecciona ciudad</option>';
+        if (!regionKey || !CITIES_BY_REGION[regionKey]) {
+          ciudadContainer.classList.add('hidden');
+          ciudadSelect.required = false;
+          return;
+        }
+        CITIES_BY_REGION[regionKey].forEach((ciudad) => {
+          const opt = document.createElement('option');
+          opt.value = ciudad.toLowerCase().replace(/\s+/g, '-').replace(/[áéíóúñ]/g, (c) => ({ á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ñ: 'n' }[c]));
+          opt.textContent = ciudad;
+          ciudadSelect.appendChild(opt);
+        });
+        ciudadContainer.classList.remove('hidden');
+        ciudadSelect.required = true;
+      }
+
+      regionSelect.addEventListener('change', (e) => {
+        populateCiudades(e.target.value);
+      });
+
+      // Inicializar si ya hay una región seleccionada (recarga de página)
+      if (regionSelect.value) {
+        populateCiudades(regionSelect.value);
+      }
     });
   </script>
 
