@@ -24,8 +24,8 @@
   --color-warning-muted: #fffbeb;
 
   /* Dark theme */
-  --color-bg-dark: #0a0a0a;
-  --color-surface-dark: #171717;
+  --color-bg-dark: #000000;
+  --color-surface-dark: #181818;
   --color-surface-raised-dark: #1f1f1f;
   --color-border-dark: #262626;
   --color-ink-dark: #fafafa;
@@ -482,6 +482,7 @@
   .icon {
     display: inline-flex;
     flex-shrink: 0;
+    border-radius: var(--radius-md);
   }
 
   .input {
