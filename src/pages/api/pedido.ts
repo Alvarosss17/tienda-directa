@@ -10,7 +10,7 @@ import type { CartItem } from '../../lib/cart-calc';
 
 const SHIPPING_FREE_THRESHOLD = 30000;
 const SHIPPING_COST = 3900;
-const VALID_REGIONS = ['metropolitana', 'valparaiso', 'biobio', 'araucania', 'los-rios', 'los-lagos', 'otra'];
+const VALID_REGIONS = ['arica-parinacota', 'tarapaca', 'antofagasta', 'atacama', 'coquimbo', 'valparaiso', 'metropolitana', 'ohiggins', 'maule', 'nuble', 'biobio', 'araucania', 'los-rios', 'los-lagos', 'aysen', 'magallanes'];
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^\+56\s?9\s?\d{8}$/;
 
