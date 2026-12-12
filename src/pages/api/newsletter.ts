@@ -58,7 +58,7 @@ export const POST: APIRoute = async ({ request }) => {
     const token = makeToken();
     await saveSubscription(email.toLowerCase(), token);
 
-    const emailSent = await sendNewsletterConfirmationEmail(email, token);
+    const emailSent = await sendNewsletterConfirmationEmail({ email, token });
     if (!emailSent) {
       return new Response(JSON.stringify({ error: 'No se pudo enviar el correo de confirmación. Intenta de nuevo más tarde.' }), {
         status: 500,
