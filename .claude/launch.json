@@ -2,11 +2,8 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "tienda-directa",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["astro", "dev"],
-      "port": 4323,
-      "url": "http://localhost:4323"
+      "name": "tienda-dev",
+      "url": "http://localhost:4321"
     }
   ]
 }
