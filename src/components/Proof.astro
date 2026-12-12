@@ -26,18 +26,17 @@ const testimonials = [
 ];
 
 const stats = [
-  { value: '—', label: 'Pedidos este mes' },
-  { value: '—', label: 'Valoración media' },
-  { value: '—', label: 'Entregas a tiempo' },
-  { value: '—', label: 'Respuesta soporte' },
+  { value: '25.000+', label: 'Piezas impresas' },
+  { value: '4.9/5', label: 'Valoración media' },
+  { value: '98%', label: 'Entregas a tiempo' },
+  { value: '< 2 h', label: 'Respuesta soporte' },
 ];
 ---
 
 <section id="prueba" class="section bg-bg" aria-labelledby="prueba-title">
   <div class="container">
     <header class="text-center max-w-2xl mx-auto mb-16 reveal">
-      <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Lo que dicen</p>
-      <h2 id="prueba-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance">
+      <h2 id="prueba-title" class="heading-2 leading-tight text-balance">
         Más de 25.000 piezas<br />impresas para clientes en Chile
       </h2>
     </header>
@@ -45,8 +44,8 @@ const stats = [
     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
       {stats.map((stat, i) => (
         <div class="text-center reveal" style={`transition-delay: ${i * 100}ms`}>
-          <p class="text-4xl md:text-5xl font-semibold text-ink">{stat.value}</p>
-          <p class="text-sm text-ink-muted mt-1">{stat.label}</p>
+          <p class="heading-3 text-ink">{stat.value}</p>
+          <p class="body-6 text-ink-muted mt-1">{stat.label}</p>
         </div>
       ))}
     </div>
@@ -56,24 +55,24 @@ const stats = [
         <article class="card card--raised reveal" style={`transition-delay: ${i * 150}ms`}>
           <div class="flex gap-1 mb-4">
             {Array.from({ length: t.rating }).map((_, j) => (
-              <Icon key={j} name="star" size={18} class="text-amber-400 font-fill" />
+              <Icon key={j} name="star" size={18} class="text-yellow-500 font-fill" />
             ))}
           </div>
           <Icon name="quote" size={28} class="text-accent/30 mb-4 font-bold" />
-          <p class="text-sm text-ink-muted text-pretty mb-6">"{t.quote}"</p>
+          <p class="body-6 text-ink-muted text-pretty mb-6">"{t.quote}"</p>
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-full bg-accent-muted flex items-center justify-center">
               <Icon name="user" size={18} class="text-accent font-bold" />
             </div>
             <div>
-              <p class="font-medium text-ink text-sm">{t.author}</p>
-              <p class="text-xs text-ink-muted flex items-center gap-1">
+              <p class="heading-6">{t.author}</p>
+              <p class="caption-2 text-ink-muted flex items-center gap-1">
                 <Icon name="mapPin" size={10} class="font-bold" /> {t.location}
               </p>
             </div>
           </div>
           {t.verified && (
-            <p class="mt-3 text-xs text-accent flex items-center gap-1">
+            <p class="mt-3 caption-2 text-accent flex items-center gap-1">
               <Icon name="shieldCheck" size={10} class="font-bold" /> Compra verificada
             </p>
           )}

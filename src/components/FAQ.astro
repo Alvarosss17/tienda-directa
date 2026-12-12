@@ -40,8 +40,7 @@ const faqs = [
 <section id="preguntas" class="section bg-surface" aria-labelledby="preguntas-title">
   <div class="container">
     <header class="text-center max-w-2xl mx-auto mb-12 reveal">
-      <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Preguntas frecuentes</p>
-      <h2 id="preguntas-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance">
+      <h2 id="preguntas-title" class="heading-2 leading-tight text-balance">
         Todo lo que necesitas<br />saber antes de encargar
       </h2>
     </header>
@@ -51,10 +50,10 @@ const faqs = [
           <div class="reveal card card--raised overflow-hidden" style={`transition-delay: ${i * 80}ms`}>
             <details class="group" open={i === 0}>
               <summary class="flex items-center justify-between p-6 cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
-                <dt class="font-medium text-ink text-pretty pr-8">{faq.q}</dt>
+                <dt class="heading-5 text-pretty pr-8">{faq.q}</dt>
                 <Icon name="chevronDown" size={20} class="text-ink-muted transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180 flex-shrink-0 font-bold" />
               </summary>
-              <dd class="px-6 pb-6 text-sm text-ink-muted text-pretty border-t border-border">
+              <dd class="px-6 pb-6 body-6 text-ink text-pretty border-t border-border">
                 {faq.a}
               </dd>
             </details>

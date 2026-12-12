@@ -26,8 +26,7 @@ const steps = [
 <section id="como-funciona" class="section bg-surface" aria-labelledby="como-funciona-title">
   <div class="container">
     <header class="text-center max-w-2xl mx-auto mb-16 reveal">
-      <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Así de fácil</p>
-      <h2 id="como-funciona-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance">
+      <h2 id="como-funciona-title" class="heading-2 leading-tight text-balance">
         Tu pieza en 3 pasos,<br />sin complicaciones
       </h2>
     </header>
@@ -41,8 +40,8 @@ const steps = [
             <div class="icon p-3 bg-accent-muted text-accent rounded-xl mb-4 mx-auto">
               <Icon name={step.icon} size={28} class="font-bold" />
             </div>
-            <h3 class="text-xl font-semibold text-ink mb-3">{step.title}</h3>
-            <p class="text-sm text-ink-muted text-pretty">{step.desc}</p>
+            <h3 class="heading-4">{step.title}</h3>
+            <p class="body-6 text-ink-muted text-pretty">{step.desc}</p>
           </div>
         </article>
       ))}

@@ -28,10 +28,16 @@ export interface MachCommitResponse {
   installmentsNumber?: number;
 }
 
-const MACH_ENV = import.meta.env.MACH_ENV || 'integration';
-const MACH_CLIENT_ID = import.meta.env.MACH_CLIENT_ID || '';
-const MACH_CLIENT_SECRET = import.meta.env.MACH_CLIENT_SECRET || '';
-const MACH_MERCHANT_ID = import.meta.env.MACH_MERCHANT_ID || '';
+const MACH_ENV = import.meta.env.MACH_ENV;
+const MACH_CLIENT_ID = import.meta.env.MACH_CLIENT_ID;
+const MACH_CLIENT_SECRET = import.meta.env.MACH_CLIENT_SECRET;
+const MACH_MERCHANT_ID = import.meta.env.MACH_MERCHANT_ID;
+
+function requireCredentials() {
+  if (!MACH_CLIENT_ID || !MACH_CLIENT_SECRET || !MACH_MERCHANT_ID) {
+    throw new Error('Missing MACH_CLIENT_ID, MACH_CLIENT_SECRET, or MACH_MERCHANT_ID environment variables');
+  }
+}
 
 const BASE_URL = MACH_ENV === 'production'
   ? 'https://api.mach.cl'
@@ -45,6 +51,7 @@ const REFUND_URL = `${BASE_URL}/v1/payments/refund`;
 let accessTokenCache: { token: string; expiresAt: number } | null = null;
 
 async function getAccessToken(): Promise<string> {
+  requireCredentials();
   if (accessTokenCache && Date.now() < accessTokenCache.expiresAt) {
     return accessTokenCache.token;
   }

@@ -1,34 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="Prototipo funcional de ejemplo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="Prototipo funcional impreso en filamento">
   <defs>
-    <linearGradient id="prototypeBg" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F0F0E8"/>
-      <stop offset="100%" stop-color="#E0E0D0"/>
+    <linearGradient id="protoBg" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
     </linearGradient>
     <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.1"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.12"/>
     </filter>
   </defs>
-  <rect width="200" height="200" fill="url(#prototypeBg)" rx="12"/>
-  <g transform="translate(100, 105) scale(0.6)" filter="url(#softShadow)">
-    <!-- Main body -->
-    <rect x="-45" y="-30" width="90" height="60" rx="6" fill="#C8C8B8" stroke="#A8A898" stroke-width="2"/>
-    <rect x="-38" y="-23" width="76" height="46" rx="4" fill="#D8D8C8"/>
-    <!-- Screen/Display -->
-    <rect x="-28" y="-18" width="56" height="28" rx="3" fill="#404050"/>
-    <rect x="-24" y="-14" width="48" height="20" rx="2" fill="#505060"/>
-    <rect x="-10" y="-10" width="20" height="12" rx="2" fill="#60A0E0" opacity="0.3"/>
-    <!-- Buttons -->
-    <circle cx="-30" cy="18" r="6" fill="#808090"/>
-    <circle cx="0" cy="18" r="6" fill="#808090"/>
-    <circle cx="30" cy="18" r="6" fill="#808090"/>
-    <!-- Ports -->
-    <rect x="-45" y="5" width="8" height="12" rx="1" fill="#9090A0"/>
-    <rect x="37" y="5" width="8" height="12" rx="1" fill="#9090A0"/>
-    <!-- Mounting holes -->
-    <circle cx="-38" cy="-38" r="3.5" fill="#A0A090"/>
-    <circle cx="38" cy="-38" r="3.5" fill="#A0A090"/>
-    <circle cx="-38" cy="28" r="3.5" fill="#A0A090"/>
-    <circle cx="38" cy="28" r="3.5" fill="#A0A090"/>
+  <rect width="200" height="200" fill="url(#protoBg)" rx="16"/>
+  <g transform="translate(100, 100) scale(0.6)" filter="url(#softShadow)">
+    <rect x="-45" y="-45" width="90" height="90" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+    <rect x="-35" y="-35" width="70" height="70" rx="6" fill="#fef3c7"/>
+    <path d="M-20 0 L20 0" stroke="#d97706" stroke-width="3" stroke-dasharray="8 4"/>
+    <path d="M0 -20 L0 20" stroke="#d97706" stroke-width="3" stroke-dasharray="8 4"/>
+    <circle cx="0" cy="0" r="18" stroke="#d97706" stroke-width="3" fill="none"/>
+    <rect x="-12" y="-12" width="24" height="24" rx="3" fill="#fde68a"/>
+    <path d="M-6 -6 L6 6 M-6 6 L6 -6" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
   </g>
-  <circle cx="170" cy="30" r="18" fill="#E0E0C8" opacity="0.4"/>
+  <circle cx="170" cy="30" r="20" fill="#d97706" opacity="0.15"/>
 </svg>

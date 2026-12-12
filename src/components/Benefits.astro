@@ -28,8 +28,7 @@ const benefits = [
 <section id="beneficios" class="section bg-bg" aria-labelledby="beneficios-title">
   <div class="container">
     <header class="text-center max-w-2xl mx-auto mb-16 reveal">
-      <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Por qué elegirnos</p>
-      <h2 id="beneficios-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance">
+      <h2 id="beneficios-title" class="heading-2 leading-tight text-balance">
         Cuatro razones para imprimir<br />con total tranquilidad
       </h2>
     </header>
@@ -39,8 +38,8 @@ const benefits = [
           <div class="icon p-3 bg-accent-muted text-accent rounded-xl mb-4">
             <Icon name={benefit.icon} size={26} class="font-bold" />
           </div>
-          <h3 class="text-lg font-semibold text-ink mb-2">{benefit.title}</h3>
-          <p class="text-sm text-ink-muted text-pretty">{benefit.desc}</p>
+          <h3 class="heading-5">{benefit.title}</h3>
+          <p class="body-6 text-ink-muted text-pretty">{benefit.desc}</p>
         </article>
       ))}
     </div>

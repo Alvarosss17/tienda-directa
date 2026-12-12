@@ -1,0 +1,660 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { sql } from '@vercel/postgres';
+import { initTable } from '../../lib/orders';
+
+export const prerender = false;
+
+await initTable();
+
+const url = new URL(Astro.request.url);
+const page = parseInt(url.searchParams.get('page') || '1');
+const status = url.searchParams.get('estado') || '';
+const email = url.searchParams.get('email') || '';
+const limit = 20;
+const offset = (page - 1) * limit;
+
+let where = '1=1';
+const params: any[] = [];
+
+if (status) {
+  params.push(status);
+  where += ` AND estado = $${params.length}`;
+}
+if (email) {
+  params.push(`%${email}%`);
+  where += ` AND cliente->>'email' ILIKE $${params.length}`;
+}
+
+const ordersResult = await sql.query(
+  `SELECT * FROM orders WHERE ${where} ORDER BY created_at DESC LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
+  [...params, limit, offset]
+);
+
+const countResult = await sql.query(
+  `SELECT COUNT(*) as total FROM orders WHERE ${where}`,
+  params
+);
+
+const statsResult = await sql.query(`
+  SELECT
+    COUNT(*) as total,
+    COUNT(CASE WHEN estado = 'pendiente' THEN 1 END) as pendiente,
+    COUNT(CASE WHEN estado = 'pagado' THEN 1 END) as pagado,
+    COUNT(CASE WHEN estado = 'enviado' THEN 1 END) as enviado,
+    COUNT(CASE WHEN estado = 'entregado' THEN 1 END) as entregado,
+    COUNT(CASE WHEN estado = 'cancelado' THEN 1 END) as cancelado,
+    COALESCE(SUM(total)::int, 0) as revenue_total,
+    COALESCE(SUM(CASE WHEN estado IN ('pagado', 'enviado', 'entregado') THEN total ELSE 0 END)::int, 0) as revenue_confirmed
+`);
+
+const stats = statsResult.rows[0];
+const total = parseInt(countResult.rows[0]?.total || '0');
+const totalPages = Math.ceil(total / limit);
+
+function rowToOrder(row: any) {
+  return {
+    ordenId: row.orden_id,
+    fecha: row.fecha,
+    items: row.items,
+    cliente: row.cliente,
+    pago: row.pago,
+    subtotal: row.subtotal,
+    shipping: row.shipping,
+    total: row.total,
+    estado: row.estado,
+    token: row.token,
+    tokenWs: row.token_ws,
+    createdAt: row.created_at,
+  };
+}
+
+const orders = ordersResult.rows.map(rowToOrder);
+const estados = ['pendiente', 'pagado', 'enviado', 'entregado', 'cancelado'] as const;
+
+const estadoLabels: Record<string, string> = {
+  pendiente: 'Pendiente',
+  pagado: 'Pagado',
+  enviado: 'Enviado',
+  entregado: 'Entregado',
+  cancelado: 'Cancelado',
+};
+
+const estadoBadgeColors: Record<string, string> = {
+  pendiente: 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400',
+  pagado: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400',
+  enviado: 'bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-400',
+  entregado: 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300',
+  cancelado: 'bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-400',
+};
+
+const pagoLabels: Record<string, string> = {
+  webpay: 'Webpay',
+  mach: 'MACH',
+  transferencia: 'Transferencia',
+};
+---
+
+<Layout title="Admin · Órdenes · Tienda3D" description="Panel de administración de órdenes">
+  <style>
+    .admin-stat-card {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--spacing-500);
+      background: var(--color-surface-raised);
+      transition: border-color 0.2s;
+    }
+    .admin-stat-card:hover {
+      border-color: var(--color-accent);
+    }
+    .admin-stat-value {
+      font-size: var(--spacing-400);
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+    .admin-stat-label {
+      font-size: var(--spacing-75);
+      color: var(--color-ink-muted);
+      margin-top: var(--spacing-25);
+    }
+    .admin-table-container {
+      overflow-x: auto;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-raised);
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    .admin-table th {
+      padding: var(--spacing-75) var(--spacing-100);
+      text-align: left;
+      font-size: var(--spacing-50);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-ink-muted);
+      background: var(--color-surface-raised);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .admin-table td {
+      padding: var(--spacing-75) var(--spacing-100);
+      font-size: var(--spacing-75);
+      color: var(--color-ink);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .admin-table tr:hover {
+      background: color-mix(in oklab, var(--color-accent) 5%, transparent);
+    }
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--spacing-25) var(--spacing-50);
+      border-radius: var(--radius-full);
+      font-size: var(--spacing-50);
+      font-weight: 600;
+    }
+    .admin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-25);
+      padding: var(--spacing-25) var(--spacing-50);
+      font-size: var(--spacing-75);
+      font-weight: 600;
+      border-radius: var(--radius-lg);
+      border: none;
+      cursor: pointer;
+      transition: all 150ms;
+      text-decoration: none;
+    }
+    .admin-btn-primary {
+      background-color: var(--color-accent);
+      color: white;
+    }
+    .admin-btn-primary:hover {
+      background-color: var(--color-accent-hover);
+    }
+    .admin-btn-ghost {
+      background: transparent;
+      color: var(--color-ink-muted);
+    }
+    .admin-btn-ghost:hover {
+      color: var(--color-ink);
+      background: var(--color-surface-raised);
+    }
+    .admin-input {
+      width: 100%;
+      padding: var(--spacing-25) var(--spacing-75);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: var(--color-bg);
+      color: var(--color-ink);
+      font-size: var(--spacing-75);
+    }
+    .admin-input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      ring: 2px solid var(--color-accent);
+    }
+    .admin-select {
+      width: 100%;
+      padding: var(--spacing-25) var(--spacing-75);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: var(--color-bg);
+      color: var(--color-ink);
+      font-size: var(--spacing-75);
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right var(--spacing-100) center;
+    }
+    .admin-select:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+    .admin-pagination {
+      padding: var(--spacing-25) var(--spacing-50);
+      font-size: var(--spacing-75);
+      font-weight: 600;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      color: var(--color-ink);
+    }
+    .admin-pagination:hover {
+      background: var(--color-surface-raised);
+    }
+    .admin-pagination-active {
+      background-color: var(--color-accent);
+      color: white;
+      border-color: var(--color-accent);
+    }
+    .admin-empty {
+      padding: var(--spacing-600) 0;
+      text-align: center;
+    }
+    .admin-detail-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-75);
+      padding-bottom: var(--spacing-75);
+      border-bottom: 1px solid var(--color-border);
+    }
+    @media (min-width: 768px) {
+      .admin-detail-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .admin-detail-label {
+      font-size: var(--spacing-75);
+      color: var(--color-ink-muted);
+    }
+    .admin-detail-value {
+      font-size: var(--spacing-75);
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+    .admin-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: color-mix(in oklab, black 50%);
+      backdrop-filter: blur(sm);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-100);
+    }
+    .admin-modal-content {
+      background: var(--color-surface-raised);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--spacing-200) var(--spacing-200) var(--spacing-600) color-mix(in oklab, black 20%);
+      max-width: 48rem;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .admin-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-200);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .admin-modal-body {
+      padding: var(--spacing-200);
+    }
+    .admin-table-items {
+      width: 100%;
+      font-size: var(--spacing-75);
+    }
+    .admin-table-items th {
+      padding: var(--spacing-50);
+      text-align: left;
+      font-weight: 600;
+      color: var(--color-ink-muted);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .admin-table-items td {
+      padding: var(--spacing-75) var(--spacing-50);
+      color: var(--color-ink);
+      border-bottom: 1px solid var(--color-border/50);
+    }
+    .admin-table-items tr:last-child td {
+      border-bottom: none;
+    }
+    .admin-detail-table th {
+      padding: var(--spacing-75) var(--spacing-50);
+      text-align: left;
+      font-size: var(--spacing-75);
+      color: var(--color-ink-muted);
+    }
+    .admin-detail-table td {
+      padding: var(--spacing-75) var(--spacing-50);
+      font-size: var(--spacing-75);
+      font-weight: 600;
+      color: var(--color-ink);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .admin-detail-table tr:last-child td {
+      border-bottom: none;
+    }
+    .admin-detail-value.total {
+      font-size: var(--spacing-100);
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+  </style>
+
+  <script>
+    function openModal(order) {
+      const modal = document.getElementById('order-modal');
+      const body = document.getElementById('modal-body');
+      if (!modal || !body) return;
+
+      const itemsHtml = order.items.map(item => `
+        <tr>
+          <td>${item.nombre}</td>
+          <td style="text-align:center">x${item.cantidad}</td>
+          <td style="text-align:right">${item.precio.toLocaleString('es-CL')}</td>
+          <td style="text-align:right">${(item.precio * item.cantidad).toLocaleString('es-CL')}</td>
+        </tr>
+      `).join('');
+
+      body.innerHTML = `
+        <div class="admin-detail-table">
+          <div>
+            <h3 style="font-size: var(--spacing-75); font-weight: 600; color: var(--color-ink); margin-bottom: var(--spacing-50);">Información de la orden</h3>
+            <div class="admin-detail-row">
+              <dt class="admin-detail-label">ID de orden</dt>
+              <dd class="admin-detail-value font-mono">${order.ordenId}</dd>
+            </div>
+            <div class="admin-detail-row">
+              <dt class="admin-detail-label">Fecha</dt>
+              <dd class="admin-detail-value">${new Date(order.fecha).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</dd>
+            </div>
+            <div class="admin-detail-row">
+              <dt class="admin-detail-label">Estado</dt>
+              <dd class="admin-detail-value">
+                <span class="admin-badge ${estadoBadgeColors[order.estado]}">${estadoLabels[order.estado]}</span>
+              </dd>
+            </div>
+            <div class="admin-detail-row">
+              <dt class="admin-detail-label">Método de pago</dt>
+              <dd class="admin-detail-value capitalize">${order.pago}</dd>
+            </div>
+            <div class="admin-detail-row">
+              <dt class="admin-detail-label">Subtotal</dt>
+              <dd class="admin-detail-value">${order.subtotal.toLocaleString('es-CL')}</dd>
+            </div>
+            <div class="admin-detail-row">
+              <dt class="admin-detail-label">Envío</dt>
+              <dd class="admin-detail-value">${order.shipping.toLocaleString('es-CL')}</dd>
+            </div>
+            <div class="admin-detail-row">
+              <dt class="admin-detail-label">Total</dt>
+              <dd class="admin-detail-value total">${order.total.toLocaleString('es-CL')}</dd>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size: var(--spacing-75); font-weight: 600; color: var(--color-ink); margin-bottom: var(--spacing-50);">Cliente</h3>
+            <div class="admin-detail-row">
+              <dt class="admin-detail-label">Nombre</dt>
+              <dd class="admin-detail-value">${order.cliente.nombre}</dd>
+            </div>
+            <div class="admin-detail-row">
+              <dt class="admin-detail-label">Email</dt>
+              <dd class="admin-detail-value"><a href="mailto:${order.cliente.email}" style="color: var(--color-accent); text-decoration: underline;">${order.cliente.email}</a></dd>
+            </div>
+            <div class="admin-detail-row">
+              <dt class="admin-detail-label">Teléfono</dt>
+              <dd class="admin-detail-value"><a href="tel:${order.cliente.telefono}" style="color: var(--color-accent); text-decoration: underline;">${order.cliente.telefono}</a></dd>
+            </div>
+            <div class="admin-detail-row">
+              <dt class="admin-detail-label">Región</dt>
+              <dd class="admin-detail-value">${order.cliente.region}</dd>
+            </div>
+            <div class="admin-detail-row">
+              <dt class="admin-detail-label">Dirección</dt>
+              <dd class="admin-detail-value">${order.cliente.direccion}</dd>
+            </div>
+            ${order.cliente.comentarios ? `<div class="admin-detail-row"><dt class="admin-detail-label">Comentarios</dt><dd class="admin-detail-value">${order.cliente.comentarios}</dd></div>` : ''}
+            <div class="admin-detail-row">
+              <dt class="admin-detail-label">Marketing</dt>
+              <dd class="admin-detail-value">${order.cliente.marketing ? 'Sí' : 'No'}</dd>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size: var(--spacing-75); font-weight: 600; color: var(--color-ink); margin: var(--spacing-400) 0 var(--spacing-50);">Items (${order.items.length})</h3>
+        <div style="overflow-x:auto;">
+          <table class="admin-table-items">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th style="text-align:center">Cant.</th>
+                <th style="text-align:right">Precio unit.</th>
+                <th style="text-align:right">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${order.items.map(item => `
+                <tr>
+                  <td>${item.nombre}</td>
+                  <td style="text-align:center">x${item.cantidad}</td>
+                  <td style="text-align:right">${item.precio.toLocaleString('es-CL')}</td>
+                  <td style="text-align:right">${(item.precio * item.cantidad).toLocaleString('es-CL')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3" style="text-align:right"><strong>Total</strong></td>
+                <td style="text-align:right" class="admin-detail-value total">${order.total.toLocaleString('es-CL')}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        ${order.token ? `
+        <div style="margin-top: var(--spacing-300); padding: var(--spacing-100); background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-lg);">
+          <h4 style="font-size: var(--spacing-75); font-weight: 600; color: var(--color-ink); margin-bottom: var(--spacing-25);">Información de pago</h4>
+          <dl class="grid grid-cols-2 gap-2 text-sm">
+            <dt class="admin-detail-label">Token Webpay</dt>
+            <dd class="admin-detail-value font-mono" style="font-size: var(--spacing-50);">${order.tokenWs || 'N/A'}</dd>
+            <dt class="admin-detail-label">Token transacción</dt>
+            <dd class="admin-detail-value font-mono" style="font-size: var(--spacing-50);">${order.token}</dd>
+          </dl>
+        </div>
+        ` : ''}
+      `;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('order-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    async function updateOrderStatus(ordenId, newStatus) {
+      if (!confirm(`¿Cambiar estado a "${estadoLabels[newStatus]}"?`)) return;
+
+      try {
+        const res = await fetch('/api/admin/ordenes', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ordenId, estado: newStatus }),
+        });
+        if (res.ok) {
+          location.reload();
+        } else {
+          alert('Error al actualizar estado');
+        }
+      } catch (e) {
+        console.error(e);
+        alert('Error de conexión');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('order-modal');
+        if (modal && !modal.classList.contains('hidden')) closeModal();
+      }
+    });
+
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+    window.updateOrderStatus = updateOrderStatus;
+  </script>
+
+  <section class="section bg-bg" aria-labelledby="admin-title">
+    <div class="container">
+      <header class="mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+          <div>
+            <h1 id="admin-title" style="font-size: var(--spacing-500); font-weight: 600; color: var(--color-ink);">Panel de órdenes</h1>
+            <p style="font-size: var(--spacing-75); color: var(--color-ink-muted); margin-top: var(--spacing-25);">Gestiona y supervisa todas las órdenes de la tienda</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span style="padding: var(--spacing-25) var(--spacing-75); font-size: var(--spacing-75); font-weight: 600; background: color-mix(in oklab, var(--color-accent) 10%); color: var(--color-accent); border-radius: var(--radius-full);">
+              {total} órdenes totales
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+          <article class="admin-stat-card">
+            <div class="admin-stat-label">Total órdenes</div>
+            <div class="admin-stat-value">{total}</div>
+          </article>
+          <article class="admin-stat-card">
+            <div class="admin-stat-label">Pendientes</div>
+            <div class="admin-stat-value" style="color: var(--color-amber-600);">{stats?.pendiente || 0}</div>
+          </article>
+          <article class="admin-stat-card">
+            <div class="admin-stat-label">Pagadas</div>
+            <div class="admin-stat-value" style="color: var(--color-emerald-600);">{stats?.pagado || 0}</div>
+          </article>
+          <article class="admin-stat-card">
+            <div class="admin-stat-label">Enviadas / Entregadas</div>
+            <div class="admin-stat-value" style="color: var(--color-sky-600);">${(parseInt(stats?.enviado || '0') + parseInt(stats?.entregado || '0'))}</div>
+          </article>
+          <article class="admin-stat-card">
+            <div class="admin-stat-label">Ingresos confirmados</div>
+            <div class="admin-stat-value">${(parseInt(stats?.revenue_confirmed || '0')).toLocaleString('es-CL')}</div>
+          </article>
+        </div>
+      </header>
+
+      <form method="GET" class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-8 p-4 border border-border rounded-xl" style="background: var(--color-surface-raised);">
+        <div class="sm:col-span-2">
+          <label for="email" style="display:block; font-size: var(--spacing-75); font-weight: 600; color: var(--color-ink-muted); margin-bottom: var(--spacing-25);">Buscar por email</label>
+          <input type="email" name="email" id="email" value={email} placeholder="cliente@ejemplo.com" class="admin-input" />
+        </div>
+        <div>
+          <label for="estado" style="display:block; font-size: var(--spacing-75); font-weight: 600; color: var(--color-ink-muted); margin-bottom: var(--spacing-25);">Filtrar por estado</label>
+          <select name="estado" id="estado" class="admin-select">
+            <option value="">Todos los estados</option>
+            {estados.map(e => (
+              <option value={e} selected={status === e}>{estadoLabels[e]}</option>
+            ))}
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button type="submit" class="admin-btn admin-btn-primary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+            Filtrar
+          </button>
+        </div>
+      </form>
+
+      {orders.length === 0 ? (
+        <div class="admin-empty">
+          <svg class="mx-auto h-16 w-16" style="color: color-mix(in oklab, var(--color-ink) 30%);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+          </svg>
+          <h3 style="font-size: var(--spacing-75); font-weight: 600; color: var(--color-ink); margin-top: var(--spacing-50); mb-1;">No hay órdenes</h3>
+          <p style="font-size: var(--spacing-75); color: var(--color-ink-muted);">No se encontraron órdenes con los filtros actuales</p>
+        </div>
+      ) : (
+        <>
+          <div class="admin-table-container">
+            <table class="admin-table" role="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Fecha</th>
+                  <th>Cliente</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Pago</th>
+                  <th>Estado</th>
+                  <th style="text-align:right; padding-right: var(--spacing-100);">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {orders.map(order => (
+                  <tr style="transition: background-color 150ms;">
+                    <td style="font-family: var(--font-geist-mono); font-size: var(--spacing-75); color: var(--color-ink);">{order.ordenId}</td>
+                    <td style="font-size: var(--spacing-75); color: var(--color-ink-muted);">{new Date(order.fecha).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</td>
+                    <td>
+                      <div style="font-weight: 600; color: var(--color-ink);">{order.cliente.nombre}</div>
+                      <div style="font-size: var(--spacing-50); color: var(--color-ink-muted);">{order.cliente.email}</div>
+                      <div style="font-size: var(--spacing-50); color: color-mix(in oklab, var(--color-ink) 60%);">{order.cliente.region} · {order.cliente.direccion.slice(0, 30)}{order.cliente.direccion.length > 30 ? '…' : ''}</div>
+                    </td>
+                    <td style="font-size: var(--spacing-75); color: var(--color-ink-muted);">
+                      {order.items.length} item{order.items.length !== 1 ? 's' : ''}
+                      <div style="font-size: var(--spacing-50); color: color-mix(in oklab, var(--color-ink) 60%); margin-top: var(--spacing-25);">
+                        {order.items.slice(0, 2).map(i => `${i.nombre} (x${i.cantidad})`).join(', ')}
+                        {order.items.length > 2 && ` +${order.items.length - 2} más`}
+                      </div>
+                    </td>
+                    <td style="font-weight: 600; color: var(--color-ink);">${order.total.toLocaleString('es-CL')}</td>
+                    <td>
+                      <span class="admin-badge" style="background: var(--color-surface-raised); border: 1px solid var(--color-border); color: var(--color-ink); capitalize;">{pagoLabels[order.pago]}</span>
+                    </td>
+                    <td>
+                      <span class="admin-badge {estadoBadgeColors[order.estado]}">{estadoLabels[order.estado]}</span>
+                    </td>
+                    <td style="text-align:right;">
+                      <div class="flex items-center justify-end gap-2">
+                        <button type="button" class="admin-btn admin-btn-ghost" onclick={ () => openModal(order) } aria-label={`Ver detalles de ${order.ordenId}`}>
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </button>
+                        <select class="admin-select" style="width: auto; font-size: var(--spacing-50); padding: var(--spacing-25) var(--spacing-50);" value={order.estado} onchange={ (e: Event) => updateOrderStatus(order.ordenId, (e.target as HTMLSelectElement).value) } aria-label={`Cambiar estado de ${order.ordenId}`}>
+                          {estados.map(e => (
+                            <option value={e} selected={order.estado === e}>{estadoLabels[e]}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {totalPages > 1 && (
+            <nav class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3" aria-label="Paginación">
+              <div class="flex items-center gap-2">
+                {page > 1 && (
+                  <a href={`/admin/ordenes?page=${page - 1}${status ? `&estado=${status}` : ''}${email ? `&email=${email}` : ''}`} class="admin-pagination">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    Anterior
+                  </a>
+                )}
+                <span style="padding: var(--spacing-25) var(--spacing-50); font-size: var(--spacing-75); color: var(--color-ink-muted);">Página {page} de {totalPages}</span>
+                {page < totalPages && (
+                  <a href={`/admin/ordenes?page=${page + 1}${status ? `&estado=${status}` : ''}${email ? `&email=${email}` : ''}`} class="admin-pagination">
+                    Siguiente
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </a>
+                )}
+              </div>
+            </nav>
+          )}
+        </>
+      )}
+    </div>
+  </section>
+
+  <div id="order-modal" class="admin-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h2 id="modal-title" style="font-size: var(--spacing-75); font-weight: 600; color: var(--color-ink);">Detalle de la orden</h2>
+        <button type="button" class="admin-btn admin-btn-ghost" style="padding: var(--spacing-25);" onclick={closeModal} aria-label="Cerrar modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="admin-modal-body" id="modal-body"></div>
+    </div>
+  </div>
+</Layout>

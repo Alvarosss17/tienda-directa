@@ -38,9 +38,9 @@ export interface WebpayInitResponse {
   url: string;
 }
 
-const WEBPAY_ENV = import.meta.env.WEBPAY_ENV || 'integration'; // 'integration' | 'production'
-const WEBPAY_COMMERCE_CODE = import.meta.env.WEBPAY_COMMERCE_CODE || '597055555532'; // Test code
-const WEBPAY_API_KEY = import.meta.env.WEBPAY_API_KEY || '579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C'; // Test key
+const WEBPAY_ENV = import.meta.env.WEBPAY_ENV;
+const WEBPAY_COMMERCE_CODE = import.meta.env.WEBPAY_COMMERCE_CODE;
+const WEBPAY_API_KEY = import.meta.env.WEBPAY_API_KEY;
 
 const BASE_URL = WEBPAY_ENV === 'production'
   ? 'https://webpay3g.transbank.cl'
@@ -50,11 +50,20 @@ const RS_BASE_URL = WEBPAY_ENV === 'production'
   ? 'https://webpay3g.transbank.cl/rswebpaytransaction/api/webpay/v1.2/transactions'
   : 'https://webpay3gint.transbank.cl/rswebpaytransaction/api/webpay/v1.2/transactions';
 
-const HEADERS = {
-  'Content-Type': 'application/json',
-  'Tbk-Api-Key-Id': WEBPAY_COMMERCE_CODE,
-  'Tbk-Api-Key-Secret': WEBPAY_API_KEY,
-};
+function requireCredentials() {
+  if (!WEBPAY_COMMERCE_CODE || !WEBPAY_API_KEY) {
+    throw new Error('Missing WEBPAY_COMMERCE_CODE or WEBPAY_API_KEY environment variables');
+  }
+}
+
+function getHeaders() {
+  requireCredentials();
+  return {
+    'Content-Type': 'application/json',
+    'Tbk-Api-Key-Id': WEBPAY_COMMERCE_CODE!,
+    'Tbk-Api-Key-Secret': WEBPAY_API_KEY!,
+  };
+}
 
 export async function initWebpayTransaction(params: WebpayInitRequest): Promise<WebpayInitResponse> {
   const url = `${RS_BASE_URL}`;
@@ -68,7 +77,7 @@ export async function initWebpayTransaction(params: WebpayInitRequest): Promise<
 
   const res = await fetch(url, {
     method: 'POST',
-    headers: HEADERS,
+    headers: getHeaders(),
     body: JSON.stringify(body),
   });
 
@@ -86,7 +95,7 @@ export async function commitWebpayTransaction(token: string): Promise<WebpayComm
 
   const res = await fetch(url, {
     method: 'PUT',
-    headers: HEADERS,
+    headers: getHeaders(),
   });
 
   if (!res.ok) {
@@ -103,7 +112,7 @@ export async function refundWebpayTransaction(token: string, amount: number): Pr
 
   const res = await fetch(url, {
     method: 'POST',
-    headers: HEADERS,
+    headers: getHeaders(),
     body: JSON.stringify(body),
   });
 
@@ -124,7 +133,7 @@ export async function captureWebpayTransaction(token: string, amount: number, bu
 
   const res = await fetch(url, {
     method: 'PUT',
-    headers: HEADERS,
+    headers: getHeaders(),
     body: JSON.stringify(body),
   });
 
@@ -142,7 +151,7 @@ export async function nullifyWebpayTransaction(token: string, amount: number): P
 
   const res = await fetch(url, {
     method: 'POST',
-    headers: HEADERS,
+    headers: getHeaders(),
     body: JSON.stringify(body),
   });
 

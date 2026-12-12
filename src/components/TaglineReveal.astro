@@ -4,8 +4,35 @@ import Icon from './Icon.astro';
 
 <section class="section bg-surface" aria-labelledby="tagline-title">
   <div class="container">
-    <h2 id="tagline-title" class="text-5xl md:text-6xl font-semibold text-center text-ink max-w-full mx-auto whitespace-nowrap">
-      Impresión 3D rápida y local para makers en Chile
+    <h2 id="tagline-title" class="heading-2 text-center text-ink max-w-full mx-auto">
+      <span class="tagline-word">Impresión</span>
+      <span class="tagline-word">3D</span>
+      <span class="tagline-word">rápida</span>
+      <span class="tagline-word">y</span>
+      <span class="tagline-word">local</span>
+      <span class="tagline-word">para</span>
+      <span class="tagline-word">makers</span>
+      <span class="tagline-word">en</span>
+      <span class="tagline-word">Chile</span>
     </h2>
   </div>
 </section>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const words = entry.target.querySelectorAll('.tagline-word');
+        words.forEach((word, i) => {
+          setTimeout(() => word.classList.add('visible'), i * 150);
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const tagline = document.getElementById('tagline-title');
+    if (tagline) observer.observe(tagline);
+  });
+</script>

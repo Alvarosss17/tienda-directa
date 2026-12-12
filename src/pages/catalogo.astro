@@ -48,11 +48,11 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
   <section class="section bg-bg" aria-labelledby="catalogo-title">
     <div class="container">
       <header class="text-center max-w-3xl mx-auto mb-12 reveal">
-        <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Catálogo</p>
-        <h1 id="catalogo-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink">
+        <p class="caption-1 text-accent uppercase tracking-wider mb-3">Catálogo</p>
+        <h1 id="catalogo-title" class="heading-2 text-balance text-ink">
           Todas nuestras<br />piezas impresas
         </h1>
-        <p class="text-lg text-ink-muted text-pretty mt-4">
+        <p class="body-3 text-ink-muted text-pretty mt-4">
           Miniaturas, joyería, prototipos, organizadores y repuestos. Hechos en Chile, envío 24 h.
         </p>
       </header>
@@ -63,7 +63,7 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
         <button onclick="setFilter('filamento')" class={`btn ${filter === 'filamento' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'filamento'} data-filter="filamento">Filamento</button>
         <button onclick="setFilter('destacado')" class={`btn ${filter === 'destacado' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'destacado'} data-filter="destacado">Destacados</button>
         <button onclick="setFilter('oferta')" class={`btn ${filter === 'oferta' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'oferta'} data-filter="oferta">Ofertas</button>
-        <div class="text-sm text-ink-muted px-3 py-2 bg-surface-raised rounded-lg hidden sm:flex items-center gap-1">Ordenar por:</div>
+        <div class="caption-2 text-ink-muted px-3 py-2 bg-surface-raised rounded-lg hidden sm:flex items-center gap-1">Ordenar por:</div>
         <button onclick="setSort('orden')" class={`btn btn--outline btn--sm ${sort === 'orden' ? 'btn--primary' : ''}`} aria-pressed={sort === 'orden'} data-sort="orden">Recomendado</button>
         <button onclick="setSort('precio-asc')" class={`btn btn--outline btn--sm ${sort === 'precio-asc' ? 'btn--primary' : ''}`} aria-pressed={sort === 'precio-asc'} data-sort="precio-asc">Precio: menor a mayor</button>
         <button onclick="setSort('precio-desc')" class={`btn btn--outline btn--sm ${sort === 'precio-desc' ? 'btn--primary' : ''}`} aria-pressed={sort === 'precio-desc'} data-sort="precio-desc">Precio: mayor a menor</button>
@@ -80,17 +80,17 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
                 <div class="aspect-square bg-accent-muted relative overflow-hidden">
                   <img src={placeholder} alt="" class="absolute inset-0 w-full h-full object-cover" loading={isAboveFold ? 'eager' : 'lazy'} fetchpriority={isAboveFold ? 'high' : undefined} decoding="async" />
                   {producto.data.badge && (
-                    <span class="absolute top-3 left-3 px-2 py-1 text-xs font-semibold bg-accent text-white rounded">{producto.data.badge}</span>
+                    <span class="badge badge--primary absolute top-3 left-3">{producto.data.badge}</span>
                   )}
-                  <span class="absolute bottom-3 right-3 px-2 py-1 text-xs font-medium bg-black/60 text-white rounded">
+                  <span class="caption-2 absolute bottom-3 right-3 px-2 py-1 font-medium bg-black/60 text-white rounded">
                     {producto.data.categoria === 'resina' ? '💎 Resina' : '🧱 Filamento'}
                   </span>
                 </div>
                 <div class="p-5">
-                  <h3 class="font-semibold text-ink mb-1 line-clamp-1 group-hover:text-accent transition-colors duration-300">{producto.data.nombre}</h3>
-                  <p class="text-sm text-ink-muted mb-3 line-clamp-2">{producto.data.descripcion}</p>
+                  <h3 class="heading-6 text-ink mb-1 line-clamp-1 group-hover:text-accent transition-colors duration-300">{producto.data.nombre}</h3>
+                  <p class="body-6 text-ink-muted mb-3 line-clamp-2">{producto.data.descripcion}</p>
                   <div class="flex items-center justify-between">
-                    <span class="text-xl font-semibold text-ink">${producto.data.precio.toLocaleString('es-CL')}</span>
+                    <span class="heading-5 text-ink">${producto.data.precio.toLocaleString('es-CL')}</span>
                     <Icon name="arrowRight" size={16} class="text-ink-muted group-hover:text-accent transition-colors duration-300 font-bold" />
                   </div>
                 </div>
@@ -102,13 +102,13 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
 
       {filtered.length === 0 && (
         <div class="text-center reveal">
-          <p class="text-ink-muted text-lg">No hay piezas en esta categoría</p>
+          <p class="body-6 text-ink-muted">No hay piezas en esta categoría</p>
         </div>
       )}
 
       <div class="mt-12 text-center reveal">
         <button class="btn btn--outline btn--lg" type="button">Ver más piezas</button>
-        <p class="text-sm text-ink-muted mt-3">{filtered.length} pieza{filtered.length !== 1 ? 's' : ''} disponible{filtered.length !== 1 ? 's' : ''}</p>
+        <p class="caption-2 text-ink-muted mt-3">{filtered.length} pieza{filtered.length !== 1 ? 's' : ''} disponible{filtered.length !== 1 ? 's' : ''}</p>
       </div>
     </div>
   </section>

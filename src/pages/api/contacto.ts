@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { sendContactNotificationEmail } from '../../lib/email';
 
+export const prerender = false;
+
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT_MAX = 5;
 const RATE_LIMIT_WINDOW = 60 * 1000;

@@ -1,9 +1,11 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+
+export const prerender = false;
 import { initWebpayTransaction, getWebpayFormUrl } from '../../lib/payment/webpay';
 import { initMachPayment, getMachPaymentUrl } from '../../lib/payment/mach';
 import { sendOrderConfirmationEmail } from '../../lib/email';
-import { saveOrder } from '../../lib/orders';
+import { saveOrder, getOrdersByEmail, updateOrderStatus, updateOrderPayment } from '../../lib/orders';
 import type { CartItem } from '../../lib/cart-calc';
 
 const SHIPPING_FREE_THRESHOLD = 30000;
@@ -25,6 +27,21 @@ function redactPII(cliente: any) {
     marketing: cliente.marketing,
   };
 }
+
+export const GET: APIRoute = async ({ url }) => {
+  const email = url.searchParams.get('email');
+  if (!email) {
+    return new Response(JSON.stringify({ error: 'Email requerido' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+  const orders = await getOrdersByEmail(email);
+  return new Response(JSON.stringify({ orders }), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' },
+  });
+};
 
 export const POST: APIRoute = async ({ request }) => {
   try {
@@ -69,7 +86,7 @@ export const POST: APIRoute = async ({ request }) => {
     const shipping = subtotal >= SHIPPING_FREE_THRESHOLD ? 0 : SHIPPING_COST;
     const total = subtotal + shipping;
 
-    const ordenId = 'ORD-' + Date.now().toString(36).toUpperCase() + '-' + crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().padStart(4, '0');
+    const ordenId = 'ORD-' + crypto.randomUUID().replace(/-/g, '').slice(0, 16).toUpperCase();
     const fecha = new Date().toISOString();
 
     const order = {
@@ -84,6 +101,27 @@ export const POST: APIRoute = async ({ request }) => {
       estado: 'pendiente' as const,
     };
 
+    // Idempotency key from cart + cliente + pago
+    const idempotencyKey = await crypto.subtle.digest('SHA-256',
+      new TextEncoder().encode(JSON.stringify({ items, cliente, pago }))
+    ).then(buf => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32));
+
+    // Check for existing order with same idempotency key
+    const existing = await getOrdersByEmail(cliente.email);
+    const duplicate = existing.find(o => o.token === idempotencyKey);
+    if (duplicate) {
+      console.log('Duplicate order detected, returning existing:', duplicate.ordenId);
+      return new Response(JSON.stringify({
+        success: true,
+        ordenId: duplicate.ordenId,
+        redirectUrl: duplicate.pago === 'webpay' || duplicate.pago === 'mach' ? null : null,
+        message: 'Pedido ya procesado',
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
+
+    // Save order to DB BEFORE initiating payment
+    await saveOrder(order);
+
     console.log('Nuevo pedido:', {
       ordenId,
       items: items.map(i => ({ id: i.id, cantidad: i.cantidad })),
@@ -95,24 +133,11 @@ export const POST: APIRoute = async ({ request }) => {
       fecha,
     });
 
-    // Save order to storage
-    saveOrder(order).catch(err => console.error('Order save failed:', err));
-
-    // Send confirmation email (async, don't block response)
-    const cartItems: CartItem[] = items.map(i => ({ id: i.id, nombre: i.nombre, precio: i.precio, cantidad: i.cantidad, imagen: i.imagen }));
-    sendOrderConfirmationEmail({
-      ordenId,
-      email: cliente.email,
-      nombre: cliente.nombre,
-      items: cartItems,
-      subtotal,
-      shipping,
-      total,
-      pago,
-    }).catch(err => console.error('Email send failed:', err));
-
     const returnUrl = `${BASE_URL}/gracias?orden=${ordenId}&email=${encodeURIComponent(cliente.email)}&pago=${pago}`;
     const finalUrl = `${BASE_URL}/checkout`;
+
+    let paymentToken: string | undefined;
+    let redirectUrl: string | null = null;
 
     if (pago === 'webpay') {
       try {
@@ -123,15 +148,12 @@ export const POST: APIRoute = async ({ request }) => {
           returnUrl,
           finalUrl,
         });
-        return new Response(JSON.stringify({
-          success: true,
-          ordenId,
-          redirectUrl: url,
-          token,
-          message: 'Redirigiendo a Webpay...',
-        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        paymentToken = token;
+        redirectUrl = url;
+        await updateOrderPayment(ordenId, token, token);
       } catch (err) {
         console.error('Webpay init error:', err);
+        await updateOrderStatus(ordenId, 'cancelado');
         return new Response(JSON.stringify({
           success: false,
           error: 'Error al iniciar pago Webpay. Intenta con otro método.',
@@ -150,20 +172,45 @@ export const POST: APIRoute = async ({ request }) => {
           phone: cliente.telefono,
           documentNumber: cliente.telefono.replace(/\D/g, '').slice(-8),
         });
-        return new Response(JSON.stringify({
-          success: true,
-          ordenId,
-          redirectUrl: url,
-          token,
-          message: 'Redirigiendo a MACH...',
-        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        paymentToken = token;
+        redirectUrl = url;
+        await updateOrderPayment(ordenId, token);
       } catch (err) {
         console.error('MACH init error:', err);
+        await updateOrderStatus(ordenId, 'cancelado');
         return new Response(JSON.stringify({
           success: false,
           error: 'Error al iniciar pago MACH. Intenta con otro método.',
         }), { status: 500, headers: { 'Content-Type': 'application/json' } });
       }
+    }
+
+    // Store idempotency key if we got a payment token
+    if (paymentToken) {
+      await updateOrderPayment(ordenId, paymentToken);
+    }
+
+    // Send confirmation email (async)
+    const cartItems: CartItem[] = items.map(i => ({ id: i.id, nombre: i.nombre, precio: i.precio, cantidad: i.cantidad, imagen: i.imagen }));
+    sendOrderConfirmationEmail({
+      ordenId,
+      email: cliente.email,
+      nombre: cliente.nombre,
+      items: cartItems,
+      subtotal,
+      shipping,
+      total,
+      pago,
+    }).catch(err => console.error('Email send failed:', err));
+
+    if (redirectUrl) {
+      return new Response(JSON.stringify({
+        success: true,
+        ordenId,
+        redirectUrl,
+        token: paymentToken,
+        message: pago === 'webpay' ? 'Redirigiendo a Webpay...' : 'Redirigiendo a MACH...',
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
 
     return new Response(JSON.stringify({

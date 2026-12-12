@@ -164,18 +164,18 @@ const PLACEHOLDERS: Record<string, string> = {
 
         <div class="reveal space-y-6" style="transition-delay: 150ms">
           <header>
-            <p class="text-sm font-medium text-accent uppercase tracking-wider mb-2">{categoria === 'resina' ? '💎 Resina' : '🧱 Filamento'} · {material}</p>
-            <h1 id="producto-title" class="text-3xl md:text-4xl font-semibold leading-tight text-balance">{nombre}</h1>
-            <p class="text-lg text-ink-muted text-pretty mt-3">{descripcion}</p>
+            <p class="caption-1 text-accent uppercase tracking-wider mb-2">{categoria === 'resina' ? '💎 Resina' : '🧱 Filamento'} · {material}</p>
+            <h1 id="producto-title" class="heading-4 text-balance">{nombre}</h1>
+            <p class="body-3 text-ink-muted text-pretty mt-3">{descripcion}</p>
           </header>
 
           <div class="flex items-baseline gap-4 pt-4 border-t border-border">
-            <span class="text-3xl font-semibold text-ink">${formatPrice(precio)}</span>
-            <span class="text-sm text-ink-muted">IVA incluido</span>
+            <span class="heading-4 text-ink">${formatPrice(precio)}</span>
+            <span class="caption-2 text-ink-muted">IVA incluido</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
-            <label for="cantidad" class="font-medium text-ink">Cantidad:</label>
+            <label for="cantidad" class="caption-1 text-ink">Cantidad:</label>
             <div class="flex items-center border border-border rounded-lg overflow-hidden">
               <button
                 type="button"
@@ -218,20 +218,20 @@ const PLACEHOLDERS: Record<string, string> = {
             Añadir al carrito
           </button>
 
-          <p class="text-sm text-ink-muted text-center sm:text-left">
+          <p class="caption-2 text-ink-muted text-center sm:text-left">
             <Icon name="truck" size={14} class="text-accent font-bold inline mr-1" /> Envío gratis desde $30.000 · Entrega 24 h en Santiago
           </p>
 
           <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-border">
-            <div class="flex items-center gap-2 text-sm text-ink-muted">
+            <div class="flex items-center gap-2 caption-2 text-ink-muted">
               <Icon name="rotateCcw" size={16} class="text-accent font-bold" />
               <span>14 días para cambios</span>
             </div>
-            <div class="flex items-center gap-2 text-sm text-ink-muted">
+            <div class="flex items-center gap-2 caption-2 text-ink-muted">
               <Icon name="shieldCheck" size={16} class="text-accent font-bold" />
               <span>Garantía de impresión</span>
             </div>
-            <div class="flex items-center gap-2 text-sm text-ink-muted">
+            <div class="flex items-center gap-2 caption-2 text-ink-muted">
               <Icon name="creditCard" size={16} class="text-accent font-bold" />
               <span>Pago seguro</span>
             </div>
@@ -242,22 +242,22 @@ const PLACEHOLDERS: Record<string, string> = {
       <div class="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div class="lg:col-span-2 reveal space-y-8">
           <section aria-labelledby="specs-title">
-            <h2 id="specs-title" class="text-2xl font-semibold text-ink mb-4">Especificaciones</h2>
-            <dl class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <h2 id="specs-title" class="heading-4 text-ink mb-4">Especificaciones</h2>
+            <dl class="grid grid-cols-1 md:grid-cols-2 gap-4 caption-2">
               {specs?.map((spec: { label: string; value: string }) => (
                 <>
                   <dt class="text-ink-muted">{spec.label}</dt>
-                  <dd class="font-medium text-ink">{spec.value}</dd>
+                  <dd class="body-5 text-ink">{spec.value}</dd>
                 </>
               ))}
             </dl>
           </section>
 
           <section aria-labelledby="incluye-title">
-            <h2 id="incluye-title" class="text-2xl font-semibold text-ink mb-4">Qué incluye</h2>
+            <h2 id="incluye-title" class="heading-4 text-ink mb-4">Qué incluye</h2>
             <ul class="space-y-3" role="list">
               {incluye?.map((item: string) => (
-                <li class="flex items-start gap-3 text-sm text-ink-muted">
+                <li class="flex items-start gap-3 body-6 text-ink-muted">
                   <Icon name="check" size={18} class="text-accent font-bold flex-shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
@@ -316,8 +316,8 @@ const PLACEHOLDERS: Record<string, string> = {
     <section class="section bg-bg" aria-labelledby="related-title">
       <div class="container">
         <header class="text-center max-w-2xl mx-auto mb-10 reveal">
-          <h2 id="related-title" class="text-3xl font-semibold leading-tight text-balance">También te puede interesar</h2>
-          <p class="text-lg text-ink-muted text-pretty mt-3">Más piezas en {categoria === 'resina' ? 'resina' : 'filamento'}</p>
+          <h2 id="related-title" class="heading-3 leading-tight text-balance">También te puede interesar</h2>
+          <p class="body-3 text-ink-muted text-pretty mt-3">Más piezas en {categoria === 'resina' ? 'resina' : 'filamento'}</p>
         </header>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" role="list">
           {relatedProducts.map((p, i) => {
@@ -336,10 +336,10 @@ const PLACEHOLDERS: Record<string, string> = {
                     </span>
                   </div>
                   <div class="p-5">
-                    <h3 class="font-semibold text-ink mb-1 line-clamp-1 group-hover:text-accent transition-colors duration-300">{p.data.nombre}</h3>
-                    <p class="text-sm text-ink-muted mb-3 line-clamp-2">{p.data.descripcion}</p>
+                    <h3 class="heading-6 text-ink mb-1 line-clamp-1 group-hover:text-accent transition-colors duration-300">{p.data.nombre}</h3>
+                    <p class="body-6 text-ink-muted mb-3 line-clamp-2">{p.data.descripcion}</p>
                     <div class="flex items-center justify-between">
-                      <span class="text-xl font-semibold text-ink">${p.data.precio.toLocaleString('es-CL')}</span>
+                      <span class="heading-5 text-ink">${p.data.precio.toLocaleString('es-CL')}</span>
                       <Icon name="arrowRight" size={16} class="text-ink-muted group-hover:text-accent transition-colors duration-300 font-bold" />
                     </div>
                   </div>
@@ -352,11 +352,14 @@ const PLACEHOLDERS: Record<string, string> = {
     </section>
   )}
 
-  <script is:inline>
+  <script type="module">
+    import { addToCart } from '/src/scripts/cart.js';
+
     document.addEventListener('DOMContentLoaded', () => {
       const qtyInput = document.getElementById('cantidad');
       const decrementBtn = document.querySelector('[data-action="decrement"]');
       const incrementBtn = document.querySelector('[data-action="increment"]');
+      const addBtn = document.querySelector('[data-add-to-cart]');
 
       decrementBtn?.addEventListener('click', () => {
         const val = parseInt(qtyInput.value) - 1;
@@ -368,18 +371,13 @@ const PLACEHOLDERS: Record<string, string> = {
         qtyInput.value = Math.min(99, val).toString();
       });
 
-      const addBtn = document.querySelector('[data-add-to-cart]');
       addBtn?.addEventListener('click', () => {
         const qty = parseInt(qtyInput.value);
         const slug = addBtn.getAttribute('data-slug');
         const nombre = addBtn.getAttribute('data-nombre');
         const precio = parseInt(addBtn.getAttribute('data-precio') || '0');
         const imagen = addBtn.getAttribute('data-imagen');
-        if (window.addToCart) {
-          window.addToCart({ slug, nombre, precio, imagen, cantidad: qty });
-        } else {
-          console.warn('addToCart not ready yet, cart.js may still be loading');
-        }
+        addToCart({ slug, nombre, precio, imagen, cantidad: qty });
       });
     });
   </script>

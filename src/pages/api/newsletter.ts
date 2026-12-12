@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { sendNewsletterConfirmationEmail } from '../../lib/email';
 
+export const prerender = false;
+
 export const POST: APIRoute = async ({ request }) => {
   try {
     const formData = await request.formData();

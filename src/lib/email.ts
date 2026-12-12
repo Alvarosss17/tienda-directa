@@ -3,15 +3,19 @@ import type { CartItem } from './cart-calc';
 
 const SMTP_HOST = import.meta.env.SMTP_HOST || 'smtp.gmail.com';
 const SMTP_PORT = parseInt(import.meta.env.SMTP_PORT || '587');
-const SMTP_USER = import.meta.env.SMTP_USER || '';
-const SMTP_PASS = import.meta.env.SMTP_PASS || '';
+const SMTP_USER = import.meta.env.SMTP_USER;
+const SMTP_PASS = import.meta.env.SMTP_PASS;
 const EMAIL_FROM = import.meta.env.EMAIL_FROM || 'Tienda3D <noreply@tienda3d.cl>';
 const EMAIL_BCC = import.meta.env.EMAIL_BCC || '';
 
 let transporter: nodemailer.Transporter | null = null;
 
 function getTransporter() {
-  if (!transporter && SMTP_USER && SMTP_PASS) {
+  if (!transporter) {
+    if (!SMTP_USER || !SMTP_PASS) {
+      console.warn('Email not configured: missing SMTP credentials (will skip sending)');
+      return null;
+    }
     transporter = nodemailer.createTransport({
       host: SMTP_HOST,
       port: SMTP_PORT,

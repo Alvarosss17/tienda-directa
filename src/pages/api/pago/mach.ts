@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 import { commitMachPayment } from '../../../lib/payment/mach';
 import { updateOrderPayment, updateOrderStatus } from '../../../lib/orders';
 
+export const prerender = false;
+
 export const GET: APIRoute = async ({ url }) => {
   const token = url.searchParams.get('token');
   const ordenId = url.searchParams.get('orden') || '';

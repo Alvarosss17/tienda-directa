@@ -1,32 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="Repuesto de impresora de ejemplo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="Pieza funcional impresa en filamento">
   <defs>
     <linearGradient id="printerBg" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#E8F0E8"/>
-      <stop offset="100%" stop-color="#D0E0D0"/>
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
     </linearGradient>
     <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.1"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.12"/>
     </filter>
   </defs>
-  <rect width="200" height="200" fill="url(#printerBg)" rx="12"/>
+  <rect width="200" height="200" fill="url(#printerBg)" rx="16"/>
   <g transform="translate(100, 105) scale(0.6)" filter="url(#softShadow)">
-    <!-- Printer frame -->
-    <rect x="-50" y="-50" width="100" height="100" rx="6" fill="#C8D8C8" stroke="#A8C8A8" stroke-width="3"/>
-    <rect x="-42" y="-42" width="84" height="84" rx="4" fill="#D8E8D8"/>
-    <!-- Build plate -->
-    <rect x="-35" y="15" width="70" height="8" rx="2" fill="#888888"/>
-    <rect x="-35" y="15" width="70" height="4" fill="#999999"/>
-    <!-- Z-axis rods -->
-    <rect x="-48" y="-50" width="6" height="100" rx="2" fill="#A0A0A0"/>
-    <rect x="42" y="-50" width="6" height="100" rx="2" fill="#A0A0A0"/>
-    <!-- Extruder -->
-    <rect x="-15" y="-55" width="30" height="20" rx="3" fill="#708070"/>
-    <rect x="-8" y="-45" width="16" height="12" rx="2" fill="#506050"/>
-    <circle cx="0" cy="-39" r="5" fill="#405040"/>
-    <!-- Detail lines -->
-    <line x1="-30" y1="-20" x2="30" y2="-20" stroke="#A0B8A0" stroke-width="2"/>
-    <line x1="-20" y1="0" x2="20" y2="0" stroke="#A0B8A0" stroke-width="1.5"/>
-    <line x1="-25" y1="5" x2="25" y2="5" stroke="#A0B8A0" stroke-width="1"/>
+    <rect x="-52" y="-52" width="104" height="104" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="3"/>
+    <rect x="-44" y="-44" width="88" height="88" rx="6" fill="#bbf7d0"/>
+    <rect x="-36" y="12" width="72" height="10" rx="3" fill="#4ade80"/>
+    <rect x="-36" y="12" width="72" height="5" fill="#22c55e"/>
+    <rect x="-50" y="-52" width="8" height="104" rx="3" fill="#86efac"/>
+    <rect x="42" y="-52" width="8" height="104" rx="3" fill="#86efac"/>
+    <rect x="-18" y="-58" width="36" height="22" rx="4" fill="#16a34a"/>
+    <rect x="-10" y="-48" width="20" height="14" rx="3" fill="#15803d"/>
+    <circle cx="0" cy="-42" r="6" fill="#166534"/>
+    <line x1="-32" y1="-22" x2="32" y2="-22" stroke="#86efac" stroke-width="2"/>
+    <line x1="-22" y1="-2" x2="22" y2="-2" stroke="#86efac" stroke-width="1.5"/>
+    <line x1="-26" y1="12" x2="26" y2="12" stroke="#86efac" stroke-width="1"/>
   </g>
-  <circle cx="170" cy="30" r="18" fill="#B8E8B8" opacity="0.4"/>
+  <circle cx="170" cy="30" r="20" fill="#d97706" opacity="0.15"/>
 </svg>

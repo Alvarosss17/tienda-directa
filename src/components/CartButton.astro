@@ -21,35 +21,35 @@ import Icon from './Icon.astro';
     aria-label="Carrito de compras"
   >
     <div class="p-4 border-b border-border flex items-center justify-between">
-      <h3 class="font-semibold text-ink">Carrito</h3>
+      <h3 class="heading-5">Carrito</h3>
       <button class="text-ink-muted hover:text-ink" aria-label="Cerrar carrito" id="cart-close">
         <Icon name="x" size={20} class="font-bold" />
       </button>
     </div>
 
     <div id="cart-items" class="max-h-96 overflow-y-auto p-4 space-y-4">
-      <div id="cart-empty" class="text-center py-8 text-ink-muted">
-        <Icon name="shoppingBag" size={48} class="mx-auto mb-3 text-ink-muted/30" />
-        <p>Tu carrito está vacío</p>
+      <div id="cart-empty" class="text-center py-8 text-ink">
+        <Icon name="shoppingBag" size={48} class="mx-auto mb-3 text-ink/30" />
+        <p class="body-6">Tu carrito está vacío</p>
         <a href="/catalogo" class="btn btn--primary btn--sm mt-4 inline-block">Ver catálogo</a>
       </div>
     </div>
 
     <div id="cart-footer" class="border-t border-border p-4 space-y-3 hidden">
-      <div class="flex justify-between text-sm">
+      <div class="flex justify-between caption-1">
         <span class="text-ink-muted">Subtotal</span>
-        <span id="cart-subtotal" class="font-semibold text-ink">$0</span>
+        <span id="cart-subtotal" class="heading-6 text-ink">$0</span>
       </div>
-      <div class="flex justify-between text-sm">
+      <div class="flex justify-between caption-1">
         <span class="text-ink-muted">Envío</span>
-        <span id="cart-shipping" class="font-medium text-ink">Calculando...</span>
+        <span id="cart-shipping" class="heading-6 text-ink">Calculando...</span>
       </div>
-      <div class="flex justify-between text-lg pt-2 border-t border-border">
-        <span class="font-semibold text-ink">Total</span>
-        <span id="cart-total" class="font-semibold text-ink">$0</span>
+      <div class="flex justify-between pt-2 border-t border-border">
+        <span class="heading-5 text-ink">Total</span>
+        <span id="cart-total" class="heading-5 text-ink">$0</span>
       </div>
-      <a href="/checkout" class="btn btn--action btn--lg w-full text-center">Ir al checkout</a>
-      <p class="text-xs text-ink-muted text-center">Envío gratis desde $30.000</p>
+      <a href="/checkout" class="btn btn--action btn--lg w-full text-center button-lg">Ir al checkout</a>
+      <p class="caption-2 text-ink-muted text-center">Envío gratis desde $30.000</p>
     </div>
   </div>
 </div>
@@ -115,13 +115,13 @@ import Icon from './Icon.astro';
       <div class="flex gap-3 p-3 bg-bg rounded-xl" data-cart-id="${item.id}">
         <img src="${item.imagen || '/favicon.svg'}" alt="${item.nombre}" class="w-16 h-16 object-cover rounded-lg bg-accent-muted flex-shrink-0" loading="lazy">
         <div class="flex-1 min-w-0">
-          <h4 class="font-medium text-ink truncate">${item.nombre}</h4>
-          <p class="text-sm text-ink-muted">${formatPrice(item.precio)} c/u</p>
+          <h4 class="heading-6 truncate">${item.nombre}</h4>
+          <p class="caption-2 text-ink-muted">${formatPrice(item.precio)} c/u</p>
           <div class="flex items-center gap-2 mt-2">
-            <button class="btn btn--outline btn--sm px-2 py-1" data-action="decrement" aria-label="Disminuir">−</button>
-            <span class="font-semibold text-ink w-8 text-center">${item.cantidad}</span>
-            <button class="btn btn--outline btn--sm px-2 py-1" data-action="increment" aria-label="Aumentar">+</button>
-            <button class="btn btn--outline btn--sm ml-auto text-ink-muted hover:text-red-500" data-action="remove" aria-label="Eliminar">
+            <button class="btn btn--outline btn--sm px-2 py-1 button-sm" data-action="decrement" aria-label="Disminuir">−</button>
+            <span class="heading-6 text-ink w-8 text-center">${item.cantidad}</span>
+            <button class="btn btn--outline btn--sm px-2 py-1 button-sm" data-action="increment" aria-label="Aumentar">+</button>
+            <button class="btn btn--outline btn--sm ml-auto text-ink-muted hover:text-red-500 button-sm" data-action="remove" aria-label="Eliminar">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
           </div>

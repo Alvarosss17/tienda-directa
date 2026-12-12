@@ -1,4 +1,5 @@
 import type { CartItem } from './cart-calc';
+import { sql } from '@vercel/postgres';
 
 export interface Order {
   ordenId: string;
@@ -22,56 +23,114 @@ export interface Order {
   tokenWs?: string;
 }
 
-const ORDERS_FILE = 'data/orders.json';
-
-async function readOrders(): Promise<Order[]> {
+export async function initTable() {
   try {
-    const fs = await import('node:fs/promises');
-    const content = await fs.readFile(ORDERS_FILE, 'utf-8');
-    return JSON.parse(content);
-  } catch {
-    return [];
+    await sql`
+      CREATE TABLE IF NOT EXISTS orders (
+        orden_id TEXT PRIMARY KEY,
+        fecha TEXT NOT NULL,
+        items JSONB NOT NULL,
+        cliente JSONB NOT NULL,
+        pago TEXT NOT NULL,
+        subtotal INTEGER NOT NULL,
+        shipping INTEGER NOT NULL,
+        total INTEGER NOT NULL,
+        estado TEXT DEFAULT 'pendiente',
+        token TEXT,
+        token_ws TEXT,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+      )
+    `;
+
+    // Check if estado column exists before adding (more reliable than catching error)
+    const check = await sql`
+      SELECT column_name FROM information_schema.columns
+      WHERE table_name = 'orders' AND column_name = 'estado'
+    `;
+
+    if (check.rows.length === 0) {
+      console.log('Adding estado column...');
+      await sql`ALTER TABLE orders ADD COLUMN estado TEXT DEFAULT 'pendiente'`;
+      console.log('Added estado column successfully');
+    } else {
+      console.log('Estado column already exists, skipping');
+    }
+  } catch (e) {
+    console.error('Orders table init error:', e);
   }
 }
 
-async function writeOrders(orders: Order[]): Promise<void> {
-  const fs = await import('node:fs/promises');
-  await fs.mkdir('data', { recursive: true });
-  await fs.writeFile(ORDERS_FILE, JSON.stringify(orders, null, 2));
+let initPromise: Promise<void> | null = null;
+
+export function ensureTableInitialized(): Promise<void> {
+  if (!initPromise) {
+    initPromise = initTable();
+  }
+  return initPromise;
+}
+
+function rowToOrder(row: any): Order {
+  return {
+    ordenId: row.orden_id,
+    fecha: row.fecha,
+    items: row.items,
+    cliente: row.cliente,
+    pago: row.pago,
+    subtotal: row.subtotal,
+    shipping: row.shipping,
+    total: row.total,
+    estado: row.estado,
+    token: row.token,
+    tokenWs: row.token_ws,
+  };
 }
 
 export async function saveOrder(order: Order): Promise<void> {
-  const orders = await readOrders();
-  orders.unshift(order);
-  await writeOrders(orders);
+  await ensureTableInitialized();
+  await sql`
+    INSERT INTO orders (orden_id, fecha, items, cliente, pago, subtotal, shipping, total, estado, token, token_ws)
+    VALUES (${order.ordenId}, ${order.fecha}, ${JSON.stringify(order.items)}::jsonb, ${JSON.stringify(order.cliente)}::jsonb, ${order.pago}, ${order.subtotal}, ${order.shipping}, ${order.total}, ${order.estado}, ${order.token ?? null}, ${order.tokenWs ?? null})
+    ON CONFLICT (orden_id) DO UPDATE SET
+      fecha = EXCLUDED.fecha,
+      items = EXCLUDED.items,
+      cliente = EXCLUDED.cliente,
+      pago = EXCLUDED.pago,
+      subtotal = EXCLUDED.subtotal,
+      shipping = EXCLUDED.shipping,
+      total = EXCLUDED.total,
+      estado = EXCLUDED.estado,
+      token = EXCLUDED.token,
+      token_ws = EXCLUDED.token_ws
+  `;
 }
 
 export async function getOrder(ordenId: string): Promise<Order | null> {
-  const orders = await readOrders();
-  return orders.find(o => o.ordenId === ordenId) || null;
+  await ensureTableInitialized();
+  const result = await sql`SELECT * FROM orders WHERE orden_id = ${ordenId}`;
+  return result.rows[0] ? rowToOrder(result.rows[0]) : null;
 }
 
 export async function getOrdersByEmail(email: string): Promise<Order[]> {
-  const orders = await readOrders();
-  return orders.filter(o => o.cliente.email === email);
+  await ensureTableInitialized();
+  const result = await sql`SELECT * FROM orders WHERE cliente->>'email' = ${email} ORDER BY created_at DESC`;
+  return result.rows.map(rowToOrder);
 }
 
+const VALID_ESTADOS = ['pendiente', 'pagado', 'enviado', 'entregado', 'cancelado'];
+
 export async function updateOrderStatus(ordenId: string, estado: Order['estado']): Promise<void> {
-  const orders = await readOrders();
-  const idx = orders.findIndex(o => o.ordenId === ordenId);
-  if (idx >= 0) {
-    orders[idx].estado = estado;
-    await writeOrders(orders);
+  if (!VALID_ESTADOS.includes(estado)) {
+    throw new Error(`Invalid estado: ${estado}`);
   }
+  await ensureTableInitialized();
+  await sql`UPDATE orders SET estado = ${estado} WHERE orden_id = ${ordenId}`;
 }
 
 export async function updateOrderPayment(ordenId: string, token: string, tokenWs?: string): Promise<void> {
-  const orders = await readOrders();
-  const idx = orders.findIndex(o => o.ordenId === ordenId);
-  if (idx >= 0) {
-    orders[idx].token = token;
-    if (tokenWs) orders[idx].tokenWs = tokenWs;
-    orders[idx].estado = 'pagado';
-    await writeOrders(orders);
-  }
+  await ensureTableInitialized();
+  await sql`
+    UPDATE orders
+    SET estado = 'pagado', token = ${token}, token_ws = ${tokenWs ?? null}
+    WHERE orden_id = ${ordenId}
+  `;
 }
