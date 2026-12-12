@@ -6,6 +6,39 @@ const IS_PRODUCTION = import.meta.env.PROD === 'true' || import.meta.env.NODE_EN
 const CSRF_SECRET = import.meta.env.CSRF_SECRET || (!IS_PRODUCTION ? 'dev-secret-change-in-production' : undefined);
 const CSRF_COOKIE = 'csrf_token';
 
+// Rate limiting de intentos fallidos de auth admin (por IP)
+const ADMIN_FAIL_WINDOW_MS = 15 * 60 * 1000; // 15 min
+const ADMIN_FAIL_MAX = 5;
+const adminFailMap = new Map<string, { count: number; resetAt: number }>();
+
+function checkAdminFailLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = adminFailMap.get(ip);
+  if (!entry || now > entry.resetAt) {
+    adminFailMap.set(ip, { count: 1, resetAt: now + ADMIN_FAIL_WINDOW_MS });
+    return true;
+  }
+  if (entry.count >= ADMIN_FAIL_MAX) return false;
+  entry.count++;
+  return true;
+}
+
+function recordAdminFail(ip: string): void {
+  const now = Date.now();
+  const entry = adminFailMap.get(ip);
+  if (!entry || now > entry.resetAt) {
+    adminFailMap.set(ip, { count: 1, resetAt: now + ADMIN_FAIL_WINDOW_MS });
+  } else {
+    entry.count++;
+  }
+}
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get('x-forwarded-for');
+  if (forwarded) return forwarded.split(',')[0].trim();
+  return 'unknown';
+}
+
 function makeNonce(): string {
   const buf = crypto.getRandomValues(new Uint8Array(16));
   return Array.from(buf, b => b.toString(16).padStart(2, '0')).join('');
@@ -72,7 +105,15 @@ export const onRequest: APIMiddleware = async (context, next) => {
 
   // Protect admin routes
   if (ADMIN_PATHS.some(path => url.pathname.startsWith(path))) {
+    const ip = getClientIp(request);
+    if (!checkAdminFailLimit(ip)) {
+      return new Response('Demasiados intentos. Intenta de nuevo más tarde.', {
+        status: 429,
+        headers: { 'Content-Type': 'text/plain', 'Retry-After': '900' },
+      });
+    }
     if (!checkAdminAuth(request)) {
+      recordAdminFail(ip);
       return new Response('Unauthorized', {
         status: 401,
         headers: {

@@ -63,7 +63,7 @@ export const GET: APIRoute = async ({ url }) => {
   } catch (err) {
     console.error('MACH commit error:', err);
     return new Response(
-      `<html><body><h1>⚠️ Error procesando pago</h1><p>${err instanceof Error ? err.message : 'Error desconocido'}</p><a href="/checkout">Volver al checkout</a></body></html>`,
+      `<html><body><h1>⚠️ Error procesando pago</h1><p>Error procesando el pago. Intenta de nuevo más tarde.</p><a href="/checkout">Volver al checkout</a></body></html>`,
       { status: 500, headers: { 'Content-Type': 'text/html' } }
     );
   }

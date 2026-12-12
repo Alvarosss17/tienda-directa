@@ -187,12 +187,15 @@ export async function sendContactNotificationEmail(params: {
   }
 }
 
-export async function sendNewsletterConfirmationEmail(email: string): Promise<boolean> {
+export async function sendNewsletterConfirmationEmail(params: { email: string; token: string }): Promise<boolean> {
   const tx = getTransporter();
   if (!tx) {
     console.warn('Email not configured: missing SMTP credentials');
     return false;
   }
+
+  const BASE_URL = import.meta.env.PUBLIC_SITE_URL || 'http://localhost:4321';
+  const confirmUrl = `${BASE_URL}/api/newsletter?token=${encodeURIComponent(params.token)}`;
 
   const html = `
     <!DOCTYPE html>
@@ -203,9 +206,10 @@ export async function sendNewsletterConfirmationEmail(email: string): Promise<bo
         <h1 style="margin: 0; font-size: 28px;">¡Gracias por suscribirte!</h1>
       </div>
       <div style="background: #f9fafb; padding: 32px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 12px 12px;">
-        <p>Te has suscrito correctamente al newsletter de Tienda3D.</p>
-        <p>Recibirás novedades, ofertas exclusivas y consejos de impresión 3D.</p>
-        <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;">
+        <p>Te has suscrito al newsletter de Tienda3D. Confirma tu correo para activar la suscripción.</p>
+        <p style="margin: 24px 0;">
+          <a href="${confirmUrl}" style="background: #111827; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600;">Confirmar suscripción</a>
+        </p>
         <p style="font-size: 14px; color: #6b7280;">Si no solicitaste esto, ignora este mensaje.</p>
       </div>
     </body>
@@ -215,11 +219,11 @@ export async function sendNewsletterConfirmationEmail(email: string): Promise<bo
   try {
     await tx.sendMail({
       from: EMAIL_FROM,
-      to: email,
-      subject: '¡Bienvenido al newsletter de Tienda3D!',
+      to: params.email,
+      subject: 'Confirma tu suscripción al newsletter de Tienda3D',
       html,
     });
-    console.log('Newsletter confirmation email sent to', email);
+    console.log('Newsletter confirmation email sent to', params.email);
     return true;
   } catch (error) {
     console.error('Failed to send newsletter confirmation email:', error);
