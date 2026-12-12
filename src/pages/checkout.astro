@@ -50,13 +50,22 @@ import Icon from '../components/Icon.astro';
                   <label for="region" class="caption-1 text-ink mb-1">Región *</label>
                   <select id="region" name="region" required class="input">
                     <option value="">Selecciona región</option>
-                    <option value="metropolitana">Región Metropolitana</option>
+                    <option value="arica-parinacota">Arica y Parinacota</option>
+                    <option value="tarapaca">Tarapacá</option>
+                    <option value="antofagasta">Antofagasta</option>
+                    <option value="atacama">Atacama</option>
+                    <option value="coquimbo">Coquimbo</option>
                     <option value="valparaiso">Valparaíso</option>
+                    <option value="metropolitana">Región Metropolitana de Santiago</option>
+                    <option value="ohiggins">Libertador General Bernardo O'Higgins</option>
+                    <option value="maule">Maule</option>
+                    <option value="nuble">Ñuble</option>
                     <option value="biobio">Biobío</option>
                     <option value="araucania">La Araucanía</option>
                     <option value="los-rios">Los Ríos</option>
                     <option value="los-lagos">Los Lagos</option>
-                    <option value="otra">Otra región</option>
+                    <option value="aysen">Aysén del General Carlos Ibáñez del Campo</option>
+                    <option value="magallanes">Magallanes y de la Antártica Chilena</option>
                   </select>
                 </div>
               </div>
@@ -77,30 +86,39 @@ import Icon from '../components/Icon.astro';
               Método de pago
             </h2>
             <div class="space-y-3" role="radiogroup" aria-label="Método de pago">
-              <label class="flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300">
+              <label class="pago-option flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300 pago--selected">
                 <input type="radio" name="pago" value="webpay" checked class="sr-only" />
                 <span class="icon p-3 bg-green-100 text-green-700 rounded-xl flex-shrink-0">
                   <Icon name="creditCard" size={22} class="font-bold" />
+                </span>
+                <span class="pay-check p-2 text-green-600 flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                 </span>
                 <div class="flex-1">
                   <h3 class="heading-6 text-ink">Webpay Plus (Tarjeta débito/crédito)</h3>
                   <p class="body-6 text-ink-muted">Transbank, Visa, Mastercard, Amex. Redirección segura.</p>
                 </div>
               </label>
-              <label class="flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300">
+              <label class="pago-option flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300">
                 <input type="radio" name="pago" value="mach" class="sr-only" />
                 <span class="icon p-3 bg-purple-100 text-purple-700 rounded-xl flex-shrink-0">
                   <Icon name="smartphone" size={22} class="font-bold" />
+                </span>
+                <span class="pay-check p-2 text-purple-600 flex-shrink-0 opacity-0 pointer-events-none transition-opacity duration-300">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                 </span>
                 <div class="flex-1">
                   <h3 class="heading-6 text-ink">MACH</h3>
                   <p class="body-6 text-ink-muted">Paga con tu saldo MACH desde el celular.</p>
                 </div>
               </label>
-              <label class="flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300">
+              <label class="pago-option flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300">
                 <input type="radio" name="pago" value="transferencia" class="sr-only" />
                 <span class="icon p-3 bg-blue-100 text-blue-700 rounded-xl flex-shrink-0">
                   <Icon name="bank" size={22} class="font-bold" />
+                </span>
+                <span class="pay-check p-2 text-blue-600 flex-shrink-0 opacity-0 pointer-events-none transition-opacity duration-300">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                 </span>
                 <div class="flex-1">
                   <h3 class="heading-6 text-ink">Transferencia bancaria</h3>
@@ -300,6 +318,34 @@ import Icon from '../components/Icon.astro';
 
       render();
       window.addEventListener('cart:updated', render);
+
+      // Resaltar método de pago seleccionado con palomilla
+      document.querySelectorAll('.pago-option input[name="pago"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          document.querySelectorAll('.pago-option').forEach((label) => {
+            label.classList.remove('pago--selected');
+            const check = label.querySelector('.pay-check');
+            if (check) check.classList.add('opacity-0');
+          });
+          if (radio.checked) {
+            radio.closest('.pago-option').classList.add('pago--selected');
+            const check = radio.closest('.pago-option').querySelector('.pay-check');
+            if (check) check.classList.remove('opacity-0');
+          }
+        });
+      });
     });
   </script>
+
+  <style>
+    .pago--selected {
+      border: 2px solid;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .pago--selected .pay-check {
+      opacity: 1;
+    }
+  </style>
 </Layout>
