@@ -176,9 +176,9 @@ export const onRequest: APIMiddleware = async (context, next) => {
     [
       "default-src 'self'",
       "script-src 'self' https://www.googletagmanager.com/",
-      "style-src 'self' https://fonts.googleapis.com/",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/",
       "img-src 'self' data: https:",
-      "font-src 'self' https://fonts.gstatic.com/",
+      "font-src 'self' https://fonts.gstatic.com/ data:",
       "connect-src 'self'",
       "frame-ancestors 'none'",
       "base-uri 'self'",
