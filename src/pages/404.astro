@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout title="Página no encontrada · Tienda3D" description="La página que buscas no existe. Vuelve al catálogo o contáctanos.">
+  <section class="section bg-bg" aria-labelledby="not-found-title">
+    <div class="container">
+      <div class="max-w-[680px] mx-auto text-center reveal">
+        <p class="caption-1 text-accent uppercase tracking-wider mb-3">404</p>
+        <h1 id="not-found-title" class="heading-2 text-balance text-ink">
+          Página no encontrada
+        </h1>
+        <p class="body-3 text-ink-muted text-pretty mb-10">
+          La página que buscas no existe o se movió.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="/" class="btn btn--primary btn--lg">
+            Ir al catálogo
+            <Icon name="arrowRight" size={18} class="font-bold" />
+          </a>
+          <a href="/contacto" class="btn btn--outline btn--lg whitespace-nowrap">Contactarnos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

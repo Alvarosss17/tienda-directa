@@ -11,6 +11,7 @@ import Icon from '../components/Icon.astro';
         <h1 id="checkout-title" class="heading-2 text-balance text-ink">
           Finaliza tu<br />pedido
         </h1>
+        <div id="checkout-error" class="mt-4 hidden p-4 rounded-lg bg-error-muted border border-error text-error caption-1"></div>
       </header>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 max-w-6xl mx-auto">
@@ -173,7 +174,14 @@ import Icon from '../components/Icon.astro';
       const btnPlaceOrder = document.getElementById('btn-place-order');
       const form = document.getElementById('checkout-form');
       const terminosCheckbox = document.getElementById('terminos');
+      const errorEl = document.getElementById('checkout-error');
       let isSubmitting = false;
+
+      function showError(message) {
+        errorEl.textContent = message;
+        errorEl.classList.remove('hidden');
+        setTimeout(() => errorEl.classList.add('hidden'), 5000);
+      }
 
       function render() {
         const cart = window.getCart?.() || [];
@@ -310,14 +318,14 @@ import Icon from '../components/Icon.astro';
               window.location.href = baseGracias;
             }
           } else {
-            alert(data.error || 'Error al procesar el pedido');
+            showError(data.error || 'Error al procesar el pedido');
             btnPlaceOrder.disabled = false;
             isSubmitting = false;
             const { total: errorTotal } = calcTotals(cart);
             btnPlaceOrder.textContent = `Pagar ${formatPrice(errorTotal)}`;
           }
         } catch {
-          alert('Error de conexión. Intenta de nuevo.');
+          showError('Error de conexión. Intenta de nuevo.');
           btnPlaceOrder.disabled = false;
           isSubmitting = false;
         }
