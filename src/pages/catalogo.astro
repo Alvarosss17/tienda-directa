@@ -29,6 +29,7 @@ const categoriasLabel: Record<string, string> = {
 
 const filter = Astro.url.searchParams.get('categoria') as string;
 const sort = Astro.url.searchParams.get('sort') as string;
+const hasParams = filter || sort;
 let filtered = filter && filter !== 'todos'
   ? productos.filter(p => {
     if (filter === 'destacado') return p.data.destacado;
@@ -44,7 +45,36 @@ else if (sort === 'destacado') filtered.sort((a, b) => (b.data.destacado === a.d
 else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.data.orden ?? 999));
 ---
 
-<Layout title="Catálogo · Tienda3D" description="Explora piezas de impresión 3D en resina y filamento: miniaturas, joyería, prototipos, organizadores. Envío gratis desde $30.000, entrega en 24 h.">
+<Layout title="Catálogo · Tienda3D" description="Explora piezas de impresión 3D en resina y filamento: miniaturas, joyería, prototipos, organizadores. Envío gratis desde $30.000, entrega en 24 h." noindex={hasParams}>
+  <slot name="head">
+    {hasParams && (
+      <link rel="canonical" href={new URL('/catalogo', Astro.site).toString()} />
+    )}
+    {!hasParams && (
+      <script type="application/ld+json" set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Catálogo Tienda3D',
+        description: 'Piezas de impresión 3D en resina y filamento: miniaturas, joyería, prototipos, organizadores, repuestos.',
+        numberOfItems: filtered.length,
+        itemListElement: filtered.map((producto, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'Product',
+            name: producto.data.nombre,
+            url: new URL(`/producto/${producto.data.slug}`, Astro.site).toString(),
+            image: PLACEHOLDERS[producto.data.slug] || '/images/placeholders/generic.svg',
+            description: producto.data.descripcion,
+            sku: producto.data.slug,
+            brand: { '@type': 'Brand', name: 'Tienda3D' },
+            category: producto.data.categoria === 'resina' ? 'Resina 3D' : 'Filamento 3D',
+            offers: { '@type': 'Offer', priceCurrency: 'CLP', price: producto.data.precio, availability: 'https://schema.org/InStock' }
+          }
+        }))
+      })} />
+    )}
+  </slot>
   <section class="section bg-bg" aria-labelledby="catalogo-title">
     <div class="container">
       <header class="text-center max-w-3xl mx-auto mb-12 reveal">

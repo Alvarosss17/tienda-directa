@@ -5,3 +5,4 @@ Sitemap: https://tienda-directa.midudev.workers.dev/sitemap-index.xml
 
 Disallow: /api/
 Disallow: /checkout/
+Disallow: /carrito/

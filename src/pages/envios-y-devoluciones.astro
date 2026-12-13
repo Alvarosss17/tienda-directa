@@ -3,6 +3,30 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Envíos y devoluciones · Tienda3D" description="Política de envíos a todo Chile, plazos, costos, cambios y devoluciones según Ley del Consumidor">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Envíos y devoluciones',
+    description: 'Política de envíos a todo Chile, plazos, costos, cambios y devoluciones según Ley del Consumidor',
+    author: { '@type': 'Organization', name: 'Tienda3D', url: 'https://tienda-directa-pink.vercel.app' },
+    publisher: { '@type': 'Organization', name: 'Tienda3D', logo: { '@type': 'ImageObject', url: 'https://tienda-directa-pink.vercel.app/favicon.svg' } },
+    datePublished: '2024-01-01',
+    dateModified: '2024-12-13',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://tienda-directa-pink.vercel.app/envios-y-devoluciones' }
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: '¿Cuáles son los plazos de entrega?', acceptedAnswer: { '@type': 'Answer', text: 'Región Metropolitana (RM): 24 horas hábiles tras confirmación de pago. Chile continental: 2–5 días hábiles. Regiones extremas (Aysén, Magallanes): 5–10 días hábiles, cotización aparte. Isla de Pascua / Juan Fernández / Antártica: 7–15 días hábiles, cotización aparte.' } },
+      { '@type': 'Question', name: '¿Desde qué monto el envío es gratis?', acceptedAnswer: { '@type': 'Answer', text: 'Envío gratis en compras sobre $30.000 (Chile continental). Bajo ese monto, el costo es $3.900. Para regiones extremas, el envío gratis no aplica; se cotiza por peso/volumen al momento del checkout.' } },
+      { '@type': 'Question', name: '¿Qué couriers utilizan?', acceptedAnswer: { '@type': 'Answer', text: 'Trabajamos con Chilexpress, Starken, Bluexpress y Correos de Chile. Asignamos el mejor según destino, peso y volumen. No es posible elegir courier; si necesitas uno específico, indícalo en notas del pedido.' } },
+      { '@type': 'Question', name: '¿Cómo funciona el derecho a retracto?', acceptedAnswer: { '@type': 'Answer', text: 'Aplica solo a productos de catálogo estándar (filamento, resina standard, miniaturas de stock): 10 días corridos desde la recepción. Producto sin usar, embalaje original sellado, etiquetas intactas. Costos de devolución a cargo del cliente. Reembolso en 10 días hábiles tras recibir y revisar la devolución. No procede retracto en piezas personalizadas, impresión bajo demanda, archivos STL del cliente y resinas especiales abiertas (art. 3 bis Ley 19.496).' } },
+      { '@type': 'Question', name: '¿Cómo solicito una devolución o garantía?', acceptedAnswer: { '@type': 'Answer', text: '1. Email a reclamos@tienda3d.cl (asunto: "Devolución/Garantía - Orden #XXXX"). 2. Incluye: número de orden, fotos claras del defecto/embalaje, descripción breve. 3. Respondemos en <2 horas hábiles con autorización y etiqueta de devolución. 4. Envías el producto a nuestro taller. 5. Revisamos en 48 horas hábiles y confirmamos reembolso, cambio o reimpresión.' } },
+      { '@type': 'Question', name: '¿Qué cubre la garantía de reimpresión en 14 días?', acceptedAnswer: { '@type': 'Answer', text: 'Si la pieza impresa tiene defectos de fabricación (capas separadas, warping severo, dimensiones fuera de tolerancia ±0.2 mm, huecos no solicitados): notifícanos con fotos en <14 días desde la recepción. Reimprimimos gratis y enviamos express a nuestro costo. No cubre: mal uso, caída, solventes incompatibles, diseño del archivo del cliente, post-procesado del cliente.' } },
+      { '@type': 'Question', name: '¿Qué hago si el paquete llega dañado?', acceptedAnswer: { '@type': 'Answer', text: '1. Recíbelo con reserva (escribe "recibido con embalaje dañado" en el comprobante del courier). 2. Toma fotos: caja exterior, etiqueta de envío, sellos, contenido. 3. Escríbenos en <24 horas a reclamos@tienda3d.cl con fotos y número de orden. Sin reserva ni fotos en 24 h, el courier y nosotros no podemos responder por daños de transporte.' } }
+    ]
+  })} />
   <section class="section bg-bg" aria-labelledby="shipping-title">
     <div class="container max-w-3xl">
       <header class="text-center mb-16 reveal">

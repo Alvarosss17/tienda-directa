@@ -14,6 +14,21 @@ if (!site) throw new Error('Falta site en astro.config.mjs');
 ---
 
 <Layout title="Impresión 3D en resina y filamento · Entrega 24 h · Envío gratis +$30.000 · Tienda3D" description="Piezas de impresión 3D en resina y filamento hechas en Chile. Envío en 24 h gratis desde $30.000. Devoluciones en 14 días, pago seguro.">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Store',
+    name: 'Tienda3D',
+    url: 'https://tienda-directa-pink.vercel.app',
+    logo: 'https://tienda-directa-pink.vercel.app/favicon.svg',
+    description: 'Impresión 3D en resina y filamento hecha en Chile. Entrega en 24 h, envío gratis desde $30.000, garantía de calidad.',
+    address: { '@type': 'PostalAddress', addressCountry: 'CL', addressLocality: 'Santiago', addressRegion: 'Región Metropolitana' },
+    geo: { '@type': 'GeoCoordinates', latitude: -33.4489, longitude: -70.6693 },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Piezas impresas en 3D', category: ['Resina', 'Filamento', 'Personalizado'] },
+    priceRange: '$$',
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday'], opens: '09:00', closes: '18:00' }],
+    contactPoint: { '@type': 'ContactPoint', telephone: '+56-9-XXXX-XXXX', contactType: 'customer service', availableLanguage: ['Spanish'], areaServed: 'CL' },
+    sameAs: ['https://facebook.com/tienda3d', 'https://instagram.com/tienda3d', 'https://twitter.com/tienda3d']
+  })} />
   <Hero />
   <TaglineReveal />
   <ProblemSolution />

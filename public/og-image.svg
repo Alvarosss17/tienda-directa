@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#d97706"/>
+  <text x="600" y="280" font-family="system-ui, sans-serif" font-size="48" font-weight="600" fill="white" text-anchor="middle">Tienda3D</text>
+  <text x="600" y="350" font-family="system-ui, sans-serif" font-size="24" fill="white" text-anchor="middle" opacity="0.9">Impresión 3D en resina y filamento · Hecho en Chile</text>
+  <text x="600" y="430" font-family="system-ui, sans-serif" font-size="20" fill="white" text-anchor="middle" opacity="0.8">Entrega 24h · Envío gratis +$30.000</text>
+</svg>
