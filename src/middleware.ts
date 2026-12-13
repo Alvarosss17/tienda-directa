@@ -130,7 +130,8 @@ export const onRequest: APIMiddleware = async (context, next) => {
     // Skip CSRF for webhooks/payment callbacks (they come from external providers)
     const isPaymentCallback = url.pathname.startsWith('/api/pago/');
     const isCron = url.pathname.startsWith('/api/cron/');
-    if (!isPaymentCallback && !isCron) {
+    const isNewsletter = url.pathname === '/api/newsletter';
+    if (!isPaymentCallback && !isCron && !isNewsletter) {
       const cookieHeader = request.headers.get('Cookie') || '';
       const submittedToken = cookieHeader.match(new RegExp(`${CSRF_COOKIE}=([^;]+)`))?.[1];
 
