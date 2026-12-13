@@ -128,6 +128,7 @@ const social = [
       try {
         const res = await fetch('/api/newsletter', {
           method: 'POST',
+          credentials: 'include',
           headers: { 'X-CSRF-Token': getCsrfToken() },
           body: formData,
         });

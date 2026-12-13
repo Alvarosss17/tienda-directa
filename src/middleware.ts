@@ -164,7 +164,7 @@ export const onRequest: APIMiddleware = async (context, next) => {
     const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(token));
     const sigHex = Array.from(new Uint8Array(signature)).map(b => b.toString(16).padStart(2, '0')).join('');
     const fullToken = `${token}.${sigHex}`;
-    response.headers.append('Set-Cookie', `${CSRF_COOKIE}=${fullToken}; Path=/; SameSite=Strict; Secure; HttpOnly`);
+    response.headers.append('Set-Cookie', `${CSRF_COOKIE}=${fullToken}; Path=/; SameSite=Strict; Secure`);
   }
 
   response.headers.set('X-Content-Type-Options', 'nosniff');
