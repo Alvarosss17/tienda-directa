@@ -94,8 +94,8 @@ import Icon from '../components/Icon.astro';
             <div class="space-y-3" role="radiogroup" aria-label="Método de pago">
               <label class="pago-option flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300 pago--selected">
                 <input type="radio" name="pago" value="webpay" checked class="sr-only" />
-                <span class="icon p-3 bg-green-100 text-green-700 rounded-xl flex-shrink-0">
-                  <Icon name="creditCard" size={22} class="font-bold" />
+                <span class="pay-icon flex-shrink-0">
+                  <img src="/icons/payment/webpay-plus.svg" alt="Webpay Plus" class="w-10 h-10 object-contain" />
                 </span>
                 <span class="pay-check p-2 text-green-600 flex-shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
@@ -107,8 +107,8 @@ import Icon from '../components/Icon.astro';
               </label>
               <label class="pago-option flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300">
                 <input type="radio" name="pago" value="mach" class="sr-only" />
-                <span class="icon p-3 bg-purple-100 text-purple-700 rounded-xl flex-shrink-0">
-                  <Icon name="smartphone" size={22} class="font-bold" />
+                <span class="pay-icon flex-shrink-0">
+                  <img src="/icons/payment/mach.svg" alt="MACH" class="w-10 h-10 object-contain" />
                 </span>
                 <span class="pay-check p-2 text-purple-600 flex-shrink-0 opacity-0 pointer-events-none transition-opacity duration-300">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
@@ -403,6 +403,19 @@ import Icon from '../components/Icon.astro';
     }
     .pago--selected .pay-check {
       opacity: 1;
+    }
+    .pay-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.04);
+    }
+    .pay-icon img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
     }
   </style>
 </Layout>
