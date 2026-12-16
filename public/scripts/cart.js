@@ -12,12 +12,10 @@ function load() {
 }
 
 function save(cart) {
-  const promise = Promise.resolve().then(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-    window.dispatchEvent(new Event('cart:updated'));
-  });
-  savePromise = promise;
-  return promise;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  window.dispatchEvent(new Event('cart:updated'));
+  savePromise = Promise.resolve();
+  return savePromise;
 }
 
 export function getCart() {

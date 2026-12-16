@@ -11,7 +11,7 @@ import Icon from './Icon.astro';
   >
     <Icon name="shoppingBag" size={20} class="font-bold" />
     <span class="hidden sm:inline">Carrito</span>
-    <span id="cart-count" class="absolute -top-1 -right-1 min-w-[18px] h-5 bg-accent text-white text-xs font-semibold rounded-full flex items-center justify-center px-1.5" aria-live="polite">0</span>
+    <span id="cart-count" class="absolute top-[-7px] right-[-7px] z-20 min-w-[20px] h-6 bg-accent text-white text-[10px] font-bold rounded-full flex items-center justify-center px-1.5 shadow-lg border border-white/20" aria-live="polite">0</span>
   </button>
 
   <div
@@ -132,21 +132,21 @@ import Icon from './Icon.astro';
     cartItems.querySelectorAll('[data-action="increment"]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.closest('[data-cart-id]')?.dataset.cartId;
-        if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) + 1);
+        if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) + 1).then(() => renderCart());
       });
     });
 
     cartItems.querySelectorAll('[data-action="decrement"]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.closest('[data-cart-id]')?.dataset.cartId;
-        if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) - 1);
+        if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) - 1).then(() => renderCart());
       });
     });
 
     cartItems.querySelectorAll('[data-action="remove"]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.closest('[data-cart-id]')?.dataset.cartId;
-        if (id && window.removeFromCart) window.removeFromCart(id);
+        if (id && window.removeFromCart) window.removeFromCart(id).then(() => renderCart());
       });
     });
   }
