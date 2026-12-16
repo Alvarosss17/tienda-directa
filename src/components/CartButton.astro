@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 ---
 
-<div class="relative" id="cart-button">
+<div class="relative overflow-visible" id="cart-button">
   <button
     class="btn btn--outline btn--md min-w-[170px] justify-center relative gap-2"
     aria-label="Carrito de compras"
@@ -132,21 +132,24 @@ import Icon from './Icon.astro';
     cartItems.querySelectorAll('[data-action="increment"]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.closest('[data-cart-id]')?.dataset.cartId;
-        if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) + 1).then(() => renderCart());
+        if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) + 1);
+        renderCart();
       });
     });
 
     cartItems.querySelectorAll('[data-action="decrement"]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.closest('[data-cart-id]')?.dataset.cartId;
-        if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) - 1).then(() => renderCart());
+        if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) - 1);
+        renderCart();
       });
     });
 
     cartItems.querySelectorAll('[data-action="remove"]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.closest('[data-cart-id]')?.dataset.cartId;
-        if (id && window.removeFromCart) window.removeFromCart(id).then(() => renderCart());
+        if (id && window.removeFromCart) window.removeFromCart(id);
+        renderCart();
       });
     });
   }
