@@ -9,7 +9,7 @@ export default defineConfig({
   site: 'https://tienda-directa-pink.vercel.app',
   output: 'server',
   adapter: vercel({
-    functionRuntime: 'nodejs22.x',
+    runtime: 'nodejs22.x',
   }),
   integrations: [sitemap()],
   fonts: [
