@@ -8,9 +8,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://tienda-directa-pink.vercel.app',
   output: 'server',
-  adapter: vercel({
-    runtime: 'nodejs22.x',
-  }),
+  adapter: vercel(),
   integrations: [sitemap()],
   fonts: [
     {

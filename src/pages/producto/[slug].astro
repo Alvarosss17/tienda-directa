@@ -15,11 +15,13 @@ interface Props {
   producto?: any;
 }
 
-const { params } = Astro.props;
-const { slug } = params;
-
 // In server mode, getStaticPaths is ignored, so we need to fetch the product dynamically
-const producto = Astro.props.producto || (await getEntry('productos', slug));
+const slug = Astro.params?.slug || Astro.props?.params?.slug;
+const producto = Astro.props?.producto || (slug ? await getEntry('productos', slug) : null);
+
+if (!producto) {
+  return Astro.redirect('/404');
+}
 
 if (!producto) {
   return Astro.redirect('/404');
