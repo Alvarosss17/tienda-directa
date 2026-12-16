@@ -10,8 +10,13 @@ function load() {
 }
 
 function save(cart) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-  window.dispatchEvent(new Event('cart:updated'));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    window.dispatchEvent(new Event('cart:updated'));
+  } catch {
+    // localStorage no disponible (modo privado, cuota excedida):
+    // el carrito funciona en sesión pero no persiste entre recargas.
+  }
 }
 
 export function getCart() {

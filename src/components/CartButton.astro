@@ -156,6 +156,8 @@ import Icon from './Icon.astro';
   }
 
   window.addEventListener('cart:updated', renderCart);
-  window.addEventListener('storage', renderCart);
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'tienda3d_cart') renderCart();
+  });
   document.addEventListener('DOMContentLoaded', renderCart);
 </script>
