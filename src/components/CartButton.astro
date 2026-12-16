@@ -4,15 +4,16 @@ import Icon from './Icon.astro';
 
 <div class="relative overflow-visible" id="cart-button">
   <button
-    class="btn btn--outline btn--md min-w-[170px] justify-center relative gap-2"
+    class="btn btn--outline btn--md min-w-[170px] justify-center relative gap-2 overflow-visible"
     aria-label="Carrito de compras"
     aria-expanded="false"
     aria-controls="cart-dropdown"
+    style="overflow: visible;"
   >
     <Icon name="shoppingBag" size={20} class="font-bold" />
     <span class="hidden sm:inline">Carrito</span>
+    <span id="cart-count" class="cart-badge btn-badge" aria-live="polite">0</span>
   </button>
-  <span id="cart-count" class="cart-badge" aria-live="polite">0</span>
 
   <div
     id="cart-dropdown"
@@ -155,5 +156,6 @@ import Icon from './Icon.astro';
   }
 
   window.addEventListener('cart:updated', renderCart);
+  window.addEventListener('storage', renderCart);
   document.addEventListener('DOMContentLoaded', renderCart);
 </script>
