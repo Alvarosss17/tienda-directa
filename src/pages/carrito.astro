@@ -49,13 +49,12 @@ import Icon from '../components/Icon.astro';
   </section>
 
   <script type="module">
-    import { loadCart, updateQuantity, removeFromCart, formatPrice, calcTotals } from '/src/lib/cart-client.ts';
     document.addEventListener('DOMContentLoaded', () => {
       const itemsContainer = document.getElementById('cart-items');
       const summaryContainer = document.getElementById('cart-summary');
       const btnGoCheckout = document.getElementById('btn-go-checkout');
 
-      function createItemElement(item: { id: string; nombre: string; precio: number; imagen?: string; cantidad: number }): HTMLElement {
+      function createItemElement(item) {
         const div = document.createElement('div');
         div.className = 'flex gap-4 p-4 bg-surface-raised rounded-xl';
 
@@ -76,7 +75,7 @@ import Icon from '../components/Icon.astro';
 
         const priceP = document.createElement('p');
         priceP.className = 'body-6 text-ink-muted';
-        priceP.textContent = `${formatPrice(item.precio)} c/u`;
+        priceP.textContent = `${window.formatPrice(item.precio)} c/u`;
         content.appendChild(priceP);
 
         const controls = document.createElement('div');
@@ -117,7 +116,7 @@ import Icon from '../components/Icon.astro';
         priceDiv.className = 'text-right';
         const totalP = document.createElement('p');
         totalP.className = 'heading-5 text-ink';
-        totalP.textContent = formatPrice(item.precio * item.cantidad);
+        totalP.textContent = window.formatPrice(item.precio * item.cantidad);
         priceDiv.appendChild(totalP);
         div.appendChild(priceDiv);
 
@@ -125,8 +124,8 @@ import Icon from '../components/Icon.astro';
       }
 
       function render() {
-        const cart = loadCart();
-        const { subtotal, shipping, total, itemCount } = calcTotals(cart);
+        const cart = window.getCart();
+        const { subtotal, shipping, total, itemCount } = window.calcTotals(cart);
 
         if (cart.length === 0) {
           itemsContainer.innerHTML = `
@@ -155,17 +154,17 @@ import Icon from '../components/Icon.astro';
           <div class="space-y-3">
             <div class="flex justify-between">
               <span class="caption-2 text-ink-muted">Subtotal (${itemCount} items)</span>
-              <span class="body-4 text-ink">${formatPrice(subtotal)}</span>
+              <span class="body-4 text-ink">${window.formatPrice(subtotal)}</span>
             </div>
             <div class="flex justify-between">
               <span class="caption-2 text-ink-muted">Envío</span>
-              <span class="body-4 text-ink">${shipping === 0 ? 'Gratis' : formatPrice(shipping)}</span>
+              <span class="body-4 text-ink">${shipping === 0 ? 'Gratis' : window.formatPrice(shipping)}</span>
             </div>
             <div class="flex justify-between pt-3 border-t border-border">
               <span class="heading-5 text-ink">Total</span>
-              <span class="heading-5 text-ink">${formatPrice(total)}</span>
+              <span class="heading-5 text-ink">${window.formatPrice(total)}</span>
             </div>
-            ${subtotal < 30000 ? `<p class="caption-2 text-ink-muted text-center">Añade $${formatPrice(30000 - subtotal)} más para envío gratis</p>` : ''}
+            ${subtotal < 30000 ? `<p class="caption-2 text-ink-muted text-center">Añade $${window.formatPrice(30000 - subtotal)} más para envío gratis</p>` : ''}
           </div>
         `;
       }
@@ -178,16 +177,16 @@ import Icon from '../components/Icon.astro';
         const action = btn.dataset.action;
 
         if (action === 'increase') {
-          const cart = loadCart();
+          const cart = window.getCart();
           const item = cart.find(i => i.id === id);
-          if (item) updateQuantity(id, item.cantidad + 1);
+          if (item) window.updateQuantity(id, item.cantidad + 1);
         } else if (action === 'decrease') {
-          const cart = loadCart();
+          const cart = window.getCart();
           const item = cart.find(i => i.id === id);
-          if (item && item.cantidad > 1) updateQuantity(id, item.cantidad - 1);
-          else if (item && item.cantidad === 1) removeFromCart(id);
+          if (item && item.cantidad > 1) window.updateQuantity(id, item.cantidad - 1);
+          else if (item && item.cantidad === 1) window.removeFromCart(id);
         } else if (action === 'remove') {
-          removeFromCart(id);
+          window.removeFromCart(id);
         }
       });
 

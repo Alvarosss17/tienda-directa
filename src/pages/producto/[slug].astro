@@ -362,7 +362,6 @@ const PLACEHOLDERS: Record<string, string> = {
   )}
 
   <script type="module">
-    import { addToCart } from '/src/lib/cart-client.ts';
     document.addEventListener('DOMContentLoaded', () => {
       const qtyInput = document.getElementById('cantidad');
       const decrementBtn = document.querySelector('[data-action="decrement"]');
@@ -385,7 +384,7 @@ const PLACEHOLDERS: Record<string, string> = {
         const nombre = addBtn.getAttribute('data-nombre');
         const precio = parseInt(addBtn.getAttribute('data-precio') || '0');
         const imagen = addBtn.getAttribute('data-imagen');
-        addToCart({ id: slug, nombre, precio, imagen, cantidad: qty });
+        window.addToCart({ id: slug, nombre, precio, imagen, cantidad: qty });
       });
     });
   </script>
