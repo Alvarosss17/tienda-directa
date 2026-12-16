@@ -4,12 +4,12 @@ import Icon from './Icon.astro';
 
 <div class="relative" id="cart-button">
   <button
-    class="btn btn--outline btn--sm relative gap-2"
+    class="btn btn--outline btn--md relative gap-2"
     aria-label="Carrito de compras"
     aria-expanded="false"
     aria-controls="cart-dropdown"
   >
-    <Icon name="shoppingBag" size={18} class="font-bold" />
+    <Icon name="shoppingBag" size={20} class="font-bold" />
     <span class="hidden sm:inline">Carrito</span>
     <span id="cart-count" class="absolute -top-1 -right-1 min-w-[18px] h-5 bg-accent text-white text-xs font-semibold rounded-full flex items-center justify-center px-1.5" aria-live="polite">0</span>
   </button>
