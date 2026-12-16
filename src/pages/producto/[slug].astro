@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 
@@ -12,12 +12,20 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  producto: any;
+  producto?: any;
 }
 
-const { producto } = Astro.props;
+const { params } = Astro.props;
+const { slug } = params;
+
+// In server mode, getStaticPaths is ignored, so we need to fetch the product dynamically
+const producto = Astro.props.producto || (await getEntry('productos', slug));
+
+if (!producto) {
+  return Astro.redirect('/404');
+}
+
 const { nombre, descripcion, precio, imagenes, material, categoria, badge, specs, incluye, slug: slugFrontmatter } = producto.data;
-const slug = producto.id;
 
 const canonical = new URL(`/producto/${slug}`, Astro.site);
 const ogImage = imagenes[0] || 'https://tienda-directa.midudev.workers.dev/og-image.jpg';
