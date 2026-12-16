@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "src/pages/**/*.{js,ts,jsx,tsx}": {
+      "runtime": "nodejs22.x"
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
