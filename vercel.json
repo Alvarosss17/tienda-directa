@@ -3,7 +3,7 @@
     "**/*.{js,ts,jsx,tsx}": {
       "runtime": "nodejs22.x"
     },
-    "_render": {
+    "**/*.func/**": {
       "runtime": "nodejs22.x"
     }
   },
