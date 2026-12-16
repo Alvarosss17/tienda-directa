@@ -4,10 +4,10 @@ import Icon from '../components/Icon.astro';
 ---
 
 <Layout title="Contacto · Tienda3D" description="¿Tienes dudas sobre materiales, archivos STL o tu pedido? Escríbenos, llámanos o chatea con nosotros. Respuesta en menos de 2 horas hábiles.">
-  <section class="section bg-bg" aria-labelledby="contacto-title">
+  <section class="section" aria-labelledby="contacto-title">
     <div class="container">
-      <header class="text-center max-w-2xl mx-auto mb-16 reveal">
-        <p class="caption-1 text-accent uppercase tracking-wider mb-3">Contacto</p>
+      <header class="text-center max-w-2xl mx-auto mb-16">
+        <p class="caption-1 text-ink-muted mb-3">Contacto</p>
         <h1 id="contacto-title" class="heading-2 text-balance text-ink">
           ¿Necesitas ayuda?<br />Estamos para ti
         </h1>
@@ -17,7 +17,7 @@ import Icon from '../components/Icon.astro';
       </header>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-        <div class="reveal">
+        <div>
           <h2 class="heading-4 text-ink mb-6">Escríbenos</h2>
           <form class="space-y-4" action="/api/contacto" method="POST">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -93,11 +93,11 @@ import Icon from '../components/Icon.astro';
     });
   </script>
 
-        <div class="reveal" style="transition-delay: 150ms">
+        <div>
           <h2 class="heading-4 text-ink mb-6">Otros canales</h2>
           <div class="space-y-6">
-            <a href="mailto:hola@tienda3d.cl" class="flex items-start gap-4 p-5 card card--raised hover:shadow-lg transition-shadow duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
-              <div class="icon p-3 bg-accent-muted text-accent rounded-xl flex-shrink-0">
+            <a href="mailto:hola@tienda3d.cl" class="flex items-start gap-4 p-5 card">
+              <div class="icon p-3 text-ink-muted rounded-xl flex-shrink-0">
                 <Icon name="mail" size={22} class="font-bold" />
               </div>
               <div>
@@ -106,8 +106,8 @@ import Icon from '../components/Icon.astro';
                 <p class="caption-2 text-ink-muted mt-1">Respuesta < 2 h hábiles</p>
               </div>
             </a>
-            <a href="tel:+56220000000" class="flex items-start gap-4 p-5 card card--raised hover:shadow-lg transition-shadow duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
-              <div class="icon p-3 bg-accent-muted text-accent rounded-xl flex-shrink-0">
+            <a href="tel:+56220000000" class="flex items-start gap-4 p-5 card">
+              <div class="icon p-3 text-ink-muted rounded-xl flex-shrink-0">
                 <Icon name="phone" size={22} class="font-bold" />
               </div>
               <div>
@@ -116,8 +116,8 @@ import Icon from '../components/Icon.astro';
                 <p class="caption-2 text-ink-muted mt-1">Lunes a viernes 9:00-18:00</p>
               </div>
             </a>
-            <div class="flex items-start gap-4 p-5 card card--raised">
-              <div class="icon p-3 bg-accent-muted text-accent rounded-xl flex-shrink-0">
+            <div class="flex items-start gap-4 p-5 card">
+              <div class="icon p-3 text-ink-muted rounded-xl flex-shrink-0">
                 <Icon name="mapPin" size={22} class="font-bold" />
               </div>
               <div>
@@ -126,8 +126,8 @@ import Icon from '../components/Icon.astro';
                 <p class="caption-2 text-ink-muted mt-1">Santiago, Región Metropolitana</p>
               </div>
             </div>
-            <div class="flex items-start gap-4 p-5 card card--raised">
-              <div class="icon p-3 bg-accent-muted text-accent rounded-xl flex-shrink-0">
+            <div class="flex items-start gap-4 p-5 card">
+              <div class="icon p-3 text-ink-muted rounded-xl flex-shrink-0">
                 <Icon name="chat" size={22} class="font-bold" />
               </div>
               <div>

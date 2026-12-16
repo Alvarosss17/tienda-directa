@@ -1,36 +1,51 @@
 import type { APIMiddleware } from 'astro';
 
 const ADMIN_PATHS = ['/admin', '/admin/', '/api/admin'];
-const ADMIN_PASSWORD = import.meta.env.ADMIN_PASSWORD;
 const IS_PRODUCTION = import.meta.env.PROD === 'true' || import.meta.env.NODE_ENV === 'production';
 const CSRF_SECRET = import.meta.env.CSRF_SECRET || (!IS_PRODUCTION ? 'dev-secret-change-in-production' : undefined);
 const CSRF_COOKIE = 'csrf_token';
+const SESSION_SECRET = import.meta.env.SESSION_SECRET || import.meta.env.CSRF_SECRET || (!IS_PRODUCTION ? 'dev-secret-change-in-production' : undefined);
+const SESSION_COOKIE = 'admin_session';
+const SESSION_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
-// Rate limiting de intentos fallidos de auth admin (por IP)
-const ADMIN_FAIL_WINDOW_MS = 15 * 60 * 1000; // 15 min
-const ADMIN_FAIL_MAX = 5;
-const adminFailMap = new Map<string, { count: number; resetAt: number }>();
+// Rate limiting de intentos fallidos de login admin (por IP) - usando Vercel KV
+import { checkRateLimit, RATE_LIMITS } from './lib/rate-limit';
 
-function checkAdminFailLimit(ip: string): boolean {
-  const now = Date.now();
-  const entry = adminFailMap.get(ip);
-  if (!entry || now > entry.resetAt) {
-    adminFailMap.set(ip, { count: 1, resetAt: now + ADMIN_FAIL_WINDOW_MS });
-    return true;
-  }
-  if (entry.count >= ADMIN_FAIL_MAX) return false;
-  entry.count++;
-  return true;
+async function checkAdminFailLimit(ip: string): Promise<boolean> {
+  const result = await checkRateLimit(`ip:${ip}`, RATE_LIMITS.adminLogin);
+  return result.allowed;
 }
 
-function recordAdminFail(ip: string): void {
-  const now = Date.now();
-  const entry = adminFailMap.get(ip);
-  if (!entry || now > entry.resetAt) {
-    adminFailMap.set(ip, { count: 1, resetAt: now + ADMIN_FAIL_WINDOW_MS });
-  } else {
-    entry.count++;
-  }
+async function recordAdminFail(ip: string): Promise<void> {
+  // The checkRateLimit already increments the counter
+  // This function is kept for compatibility but is now a no-op
+}
+
+async function validateAdminSession(request: Request): Promise<boolean> {
+  const cookieHeader = request.headers.get('Cookie') || '';
+  const match = cookieHeader.match(new RegExp(`${SESSION_COOKIE}=([^;]+)`));
+  if (!match) return false;
+
+  const [payload, sig] = match[1].split('.');
+  if (!payload || !sig) return false;
+
+  const [role, expiryStr] = payload.split(':');
+  if (role !== 'admin' || !expiryStr) return false;
+
+  const expiry = parseInt(expiryStr, 10);
+  if (Date.now() > expiry) return false;
+
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(SESSION_SECRET),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const expectedSig = await crypto.subtle.sign('HMAC', key, encoder.encode(payload));
+  const expectedHex = Array.from(new Uint8Array(expectedSig)).map(b => b.toString(16).padStart(2, '0')).join('');
+  return sig === expectedHex;
 }
 
 function getClientIp(request: Request): string {
@@ -49,17 +64,6 @@ function getCsrfSecret(): string {
     return 'dev-secret-change-in-production';
   }
   return CSRF_SECRET;
-}
-
-function checkAdminAuth(request: Request): boolean {
-  if (!ADMIN_PASSWORD) return false;
-
-  const authHeader = request.headers.get('Authorization');
-  if (!authHeader?.startsWith('Basic ')) return false;
-
-  const credentials = atob(authHeader.slice(6));
-  const [, password] = credentials.split(':');
-  return password === ADMIN_PASSWORD;
 }
 
 async function getCsrfToken(request: Request): Promise<string> {
@@ -103,23 +107,21 @@ export const onRequest: APIMiddleware = async (context, next) => {
   const { request, url } = context;
   const nonce = makeNonce();
 
-  // Protect admin routes
-  if (ADMIN_PATHS.some(path => url.pathname.startsWith(path))) {
+  // Protect admin routes (except login endpoint)
+  if (ADMIN_PATHS.some(path => url.pathname.startsWith(path)) && !url.pathname.startsWith('/api/admin/login')) {
     const ip = getClientIp(request);
-    if (!checkAdminFailLimit(ip)) {
+    if (!await checkAdminFailLimit(ip)) {
+      const rl = await checkRateLimit(`ip:${ip}`, RATE_LIMITS.adminLogin);
       return new Response('Demasiados intentos. Intenta de nuevo más tarde.', {
         status: 429,
-        headers: { 'Content-Type': 'text/plain', 'Retry-After': '900' },
+        headers: { 'Content-Type': 'text/plain', 'Retry-After': String(rl.retryAfter || 900) },
       });
     }
-    if (!checkAdminAuth(request)) {
-      recordAdminFail(ip);
+    if (!await validateAdminSession(request)) {
+      await checkRateLimit(`ip:${ip}`, RATE_LIMITS.adminLogin); // increment counter on failed attempt
       return new Response('Unauthorized', {
         status: 401,
-        headers: {
-          'WWW-Authenticate': 'Basic realm="Admin Area"',
-          'Content-Type': 'text/plain',
-        },
+        headers: { 'Content-Type': 'application/json' },
       });
     }
   }
@@ -165,7 +167,7 @@ export const onRequest: APIMiddleware = async (context, next) => {
     const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(token));
     const sigHex = Array.from(new Uint8Array(signature)).map(b => b.toString(16).padStart(2, '0')).join('');
     const fullToken = `${token}.${sigHex}`;
-    response.headers.append('Set-Cookie', `${CSRF_COOKIE}=${fullToken}; Path=/; SameSite=Strict; Secure`);
+    response.headers.append('Set-Cookie', `${CSRF_COOKIE}=${fullToken}; Path=/; SameSite=Strict; Secure; HttpOnly`);
   }
 
   response.headers.set('X-Content-Type-Options', 'nosniff');
@@ -193,6 +195,8 @@ export const onRequest: APIMiddleware = async (context, next) => {
   );
   response.headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
   response.headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+  response.headers.set('X-Permitted-Cross-Domain-Policies', 'none');
+  response.headers.set('Cross-Origin-Resource-Policy', 'same-origin');
 
   return response;
 };

@@ -2,8 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "tienda-dev",
-      "url": "http://localhost:4321"
+      "name": "tienda-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["astro", "dev", "--port", "4321"],
+      "port": 4321
     }
   ]
 }

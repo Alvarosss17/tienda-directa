@@ -3,19 +3,16 @@ import Icon from './Icon.astro';
 
 const steps = [
   {
-    number: '01',
     icon: 'search',
     title: 'Eliges o subes tu STL',
     desc: 'Catálogo de diseños listos o subes tu archivo. Revisamos geometría, grosores y orientación gratis antes de imprimir.',
   },
   {
-    number: '02',
     icon: 'creditCard',
     title: 'Pagas',
     desc: 'Tarjeta débito/crédito, MACH, Webpay, transferencia. Factura automática con IVA desglosado. Pago cifrado SSL.',
   },
   {
-    number: '03',
     icon: 'truck',
     title: 'Recibes',
     desc: 'Imprimimos, lavamos, curamos (resina) o retiramos soportes (filamento). Empaque anti-choque. Seguimiento en tiempo real.',
@@ -25,28 +22,21 @@ const steps = [
 
 <section id="como-funciona" class="section bg-surface" aria-labelledby="como-funciona-title">
   <div class="container">
-    <header class="text-center max-w-2xl mx-auto mb-16 reveal">
+    <header class="text-center max-w-2xl mx-auto mb-16">
       <h2 id="como-funciona-title" class="heading-2 leading-tight text-balance">
         Tu pieza en 3 pasos,<br />sin complicaciones
       </h2>
     </header>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-      {steps.map((step, i) => (
-        <article class="relative reveal" style={`transition-delay: ${i * 150}ms`}>
-          <div class="absolute -top-4 left-1/2 -translate-x-1/2 text-5xl md:text-6xl font-semibold text-accent">
-            {step.number}
-          </div>
-          <div class="card card--raised text-center pt-16">
-            <div class="icon p-3 bg-accent-muted text-accent rounded-xl mb-4 mx-auto">
-              <Icon name={step.icon} size={28} class="font-bold" />
-            </div>
-            <h3 class="heading-4">{step.title}</h3>
-            <p class="body-6 text-ink-muted text-pretty">{step.desc}</p>
-          </div>
+      {steps.map((step) => (
+        <article class="card text-center">
+          <Icon name={step.icon} size={28} class="text-ink-muted mb-4 mx-auto" aria-hidden="true" />
+          <h3 class="heading-4">{step.title}</h3>
+          <p class="body-6 text-ink-muted text-pretty">{step.desc}</p>
         </article>
       ))}
     </div>
-    <div class="mt-16 text-center reveal">
+    <div class="mt-16 text-center">
       <a href="/catalogo" class="btn btn--primary btn--lg inline-flex">
         Empezar mi pedido
         <Icon name="truck" size={18} class="font-bold ml-2" />

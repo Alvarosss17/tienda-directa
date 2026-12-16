@@ -2,68 +2,37 @@
 import Icon from './Icon.astro';
 
 const proofItems = [
-  { icon: 'truck', label: 'Entrega 24 h', desc: 'Logística propia' },
-  { icon: 'shieldCheck', label: 'Pago seguro', desc: 'Cifrado SSL' },
-  { icon: 'creditCard', label: 'Tarjeta · MACH · Webpay', desc: 'Métodos de pago' },
+  { icon: 'truck', label: 'Entrega 24 h' },
+  { icon: 'shieldCheck', label: 'Pago seguro' },
+  { icon: 'creditCard', label: 'Tarjeta · MACH · Webpay' },
 ];
 ---
 
-<section class="relative pt-20 pb-28 md:pt-32 md:pb-40 overflow-hidden" aria-labelledby="hero-title">
+<section class="relative pt-20 pb-28 md:pt-32 md:pb-40" aria-labelledby="hero-title">
   <div class="container">
-    <div class="max-w-[680px] mx-auto text-center">
-      <h1 id="hero-title" class="heading-1 text-center hero-gradient-text mb-6 max-w-[680px] mx-auto animate-fade-in-up" style="animation-delay: 100ms;">
-        Impresión 3D en resina<br />y filamento<br />para makers en Chile
-      </h1>
-      <p class="body-3 text-ink-muted text-pretty max-w-[680px] mx-auto mb-10 animate-fade-in-up" style="animation-delay: 200ms;">
-        Piezas impresas en Chile, entrega en 24 h, envío gratis desde $30.000 y garantía de calidad.
-      </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14 animate-fade-in-up" style="animation-delay: 300ms;">
-        <a href="/catalogo" class="btn btn--primary btn--lg">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div class="max-w-[680px]">
+        <h1 id="hero-title" class="heading-1 mb-6">
+          Impresión 3D en resina<br />y filamento<br />para makers en Chile
+        </h1>
+        <p class="body-3 text-ink-muted text-pretty mb-10">
+          Piezas impresas en Chile, entrega en 24 h, envío gratis desde $30.000 y garantía de calidad.
+        </p>
+        <a href="/catalogo" class="btn btn--primary btn--lg inline-flex items-center gap-2">
           Ver catálogo y comprar
           <Icon name="arrowRight" size={18} class="font-bold" />
         </a>
+        <div class="flex flex-wrap items-center gap-8 caption-1 text-ink-muted mt-10">
+          {proofItems.map((item) => (
+            <div class="flex items-center gap-2">
+              <Icon name={item.icon} size={16} class="font-bold text-ink-muted" aria-hidden="true" />
+              <span class="font-medium">{item.label}</span>
+            </div>
+          ))}
+        </div>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-8 caption-1 text-ink animate-fade-in-up" style="animation-delay: 400ms;">
-        {proofItems.map((item) => (
-          <div class="flex items-center gap-2">
-            <span class="icon p-1.5 bg-accent-muted text-accent rounded-lg">
-              <Icon name={item.icon} size={16} class="font-bold" />
-            </span>
-            <span class="font-medium text-ink">{item.label}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <div class="mt-20 relative animate-fade-in-up" style="animation-delay: 600ms;">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-        <article class="card card--raised overflow-hidden">
-          <div class="aspect-[4/3] bg-accent-muted flex items-center justify-center">
-            <img src="/images/placeholders/jewelry.svg" alt="Pieza de joyería impresa en resina" class="w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="p-6">
-            <h3 class="heading-5">Resina</h3>
-            <p class="body-6 text-ink-muted text-pretty">Miniaturas, joyería, dental, prototipos de alta detalle. Curado UV incluido.</p>
-          </div>
-        </article>
-        <article class="card card--raised overflow-hidden">
-          <div class="aspect-[4/3] bg-accent-muted flex items-center justify-center">
-            <img src="/images/placeholders/organizer.svg" alt="Organizador impreso en filamento PETG" class="w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="p-6">
-            <h3 class="heading-5">Filamento</h3>
-            <p class="body-6 text-ink-muted text-pretty">Piezas funcionales, organizadores, repuestos, carcasas. PLA, PETG, ASA.</p>
-          </div>
-        </article>
-        <article class="card card--raised overflow-hidden">
-          <div class="aspect-[4/3] bg-accent-muted flex items-center justify-center">
-            <img src="/images/placeholders/prototype.svg" alt="Prototipo funcional impreso en 3D" class="w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="p-6">
-            <h3 class="heading-5">Personalizado</h3>
-            <p class="body-6 text-ink-muted text-pretty">Subes tu STL, elegimos material y acabado. Cotización en minutos.</p>
-          </div>
-        </article>
+      <div class="max-w-none">
+        <img src="/images/hero-scene.webp" alt="Impresora 3D fabricando una miniatura en el taller" class="w-full h-auto block rounded-xl shadow-lg" loading="eager" />
       </div>
     </div>
   </div>

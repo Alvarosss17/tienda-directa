@@ -4,10 +4,10 @@ import Icon from '../components/Icon.astro';
 ---
 
 <Layout title="Sobre nosotros · Tienda3D" description="Conoce la historia de Tienda3D: un taller chileno de impresión 3D en resina y filamento que entrega piezas listas para usar en 24 h.">
-  <section class="section bg-bg" aria-labelledby="sobre-title">
+  <section class="section" aria-labelledby="sobre-title">
     <div class="container">
-      <header class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <p class="caption-1 text-accent uppercase tracking-wider mb-3">Sobre nosotros</p>
+      <header class="text-center max-w-3xl mx-auto mb-16">
+        <p class="caption-1 text-ink-muted mb-3">Sobre nosotros</p>
         <h1 id="sobre-title" class="heading-2 text-balance text-ink">
           Tienda3D: impresión 3D<br />sin intermediarios
         </h1>
@@ -17,7 +17,7 @@ import Icon from '../components/Icon.astro';
       </header>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-        <article class="reveal space-y-6">
+        <article class="space-y-6">
           <h2 class="heading-4 text-ink">Nuestra historia</h2>
           <p class="body-3 text-ink-muted text-pretty">
             En 2022, tres makers chilenos notamos que conseguir piezas impresas de calidad en Chile significaba elegir entre impresoras caseras poco fiables o esperar semanas por servicios del extranjero. Decidimos cambiar eso.
@@ -30,11 +30,11 @@ import Icon from '../components/Icon.astro';
           </p>
         </article>
 
-        <article class="reveal space-y-6" style="transition-delay: 150ms">
+        <article class="space-y-6">
           <h2 class="heading-4 text-ink">Lo que nos mueve</h2>
           <dl class="space-y-5">
             <div class="flex gap-4">
-              <div class="icon p-3 bg-accent-muted text-accent rounded-xl flex-shrink-0">
+              <div class="icon p-3 text-ink-muted rounded-xl flex-shrink-0">
                 <Icon name="shieldCheck" size={22} class="font-bold" />
               </div>
               <div>
@@ -43,7 +43,7 @@ import Icon from '../components/Icon.astro';
               </div>
             </div>
             <div class="flex gap-4">
-              <div class="icon p-3 bg-accent-muted text-accent rounded-xl flex-shrink-0">
+              <div class="icon p-3 text-ink-muted rounded-xl flex-shrink-0">
                 <Icon name="truck" size={22} class="font-bold" />
               </div>
               <div>
@@ -52,7 +52,7 @@ import Icon from '../components/Icon.astro';
               </div>
             </div>
             <div class="flex gap-4">
-              <div class="icon p-3 bg-accent-muted text-accent rounded-xl flex-shrink-0">
+              <div class="icon p-3 text-ink-muted rounded-xl flex-shrink-0">
                 <Icon name="rotateCcw" size={22} class="font-bold" />
               </div>
               <div>
@@ -61,7 +61,7 @@ import Icon from '../components/Icon.astro';
               </div>
             </div>
             <div class="flex gap-4">
-              <div class="icon p-3 bg-accent-muted text-accent rounded-xl flex-shrink-0">
+              <div class="icon p-3 text-ink-muted rounded-xl flex-shrink-0">
                 <Icon name="user" size={22} class="font-bold" />
               </div>
               <div>
@@ -73,17 +73,17 @@ import Icon from '../components/Icon.astro';
         </article>
       </div>
 
-      <div class="mt-20 reveal">
+      <div class="mt-20">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto text-center">
-          <div class="card card--raised p-8">
+          <div class="card p-8">
             <p class="text-5xl heading-5 text-ink">25.000+</p>
             <p class="caption-2 text-ink-muted mt-2">Piezas impresas y enviadas</p>
           </div>
-          <div class="card card--raised p-8">
+          <div class="card p-8">
             <p class="text-5xl heading-5 text-ink">24 h</p>
             <p class="caption-2 text-ink-muted mt-2">Entrega Chile continental</p>
           </div>
-          <div class="card card--raised p-8">
+          <div class="card p-8">
             <p class="text-5xl heading-5 text-ink">12</p>
             <p class="caption-2 text-ink-muted mt-2">Impresoras en sala</p>
           </div>

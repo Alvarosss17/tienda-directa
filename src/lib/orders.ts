@@ -21,6 +21,7 @@ export interface Order {
   estado: 'pendiente' | 'pagado' | 'enviado' | 'entregado' | 'cancelado';
   token?: string;
   tokenWs?: string;
+  idempotencyKey?: string;
 }
 
 export async function initTable() {
@@ -38,22 +39,37 @@ export async function initTable() {
         estado TEXT DEFAULT 'pendiente',
         token TEXT,
         token_ws TEXT,
+        idempotency_key TEXT UNIQUE,
         created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
       )
     `;
 
     // Check if estado column exists before adding (more reliable than catching error)
-    const check = await sql`
+    const checkEstado = await sql`
       SELECT column_name FROM information_schema.columns
       WHERE table_name = 'orders' AND column_name = 'estado'
     `;
 
-    if (check.rows.length === 0) {
+    if (checkEstado.rows.length === 0) {
       console.log('Adding estado column...');
       await sql`ALTER TABLE orders ADD COLUMN estado TEXT DEFAULT 'pendiente'`;
       console.log('Added estado column successfully');
     } else {
       console.log('Estado column already exists, skipping');
+    }
+
+    // Check if idempotency_key column exists
+    const checkIdempotency = await sql`
+      SELECT column_name FROM information_schema.columns
+      WHERE table_name = 'orders' AND column_name = 'idempotency_key'
+    `;
+
+    if (checkIdempotency.rows.length === 0) {
+      console.log('Adding idempotency_key column...');
+      await sql`ALTER TABLE orders ADD COLUMN idempotency_key TEXT UNIQUE`;
+      console.log('Added idempotency_key column successfully');
+    } else {
+      console.log('Idempotency_key column already exists, skipping');
     }
   } catch (e) {
     console.error('Orders table init error:', e);
@@ -82,14 +98,15 @@ function rowToOrder(row: any): Order {
     estado: row.estado,
     token: row.token,
     tokenWs: row.token_ws,
+    idempotencyKey: row.idempotency_key,
   };
 }
 
 export async function saveOrder(order: Order): Promise<void> {
   await ensureTableInitialized();
   await sql`
-    INSERT INTO orders (orden_id, fecha, items, cliente, pago, subtotal, shipping, total, estado, token, token_ws)
-    VALUES (${order.ordenId}, ${order.fecha}, ${JSON.stringify(order.items)}::jsonb, ${JSON.stringify(order.cliente)}::jsonb, ${order.pago}, ${order.subtotal}, ${order.shipping}, ${order.total}, ${order.estado}, ${order.token ?? null}, ${order.tokenWs ?? null})
+    INSERT INTO orders (orden_id, fecha, items, cliente, pago, subtotal, shipping, total, estado, token, token_ws, idempotency_key)
+    VALUES (${order.ordenId}, ${order.fecha}, ${JSON.stringify(order.items)}::jsonb, ${JSON.stringify(order.cliente)}::jsonb, ${order.pago}, ${order.subtotal}, ${order.shipping}, ${order.total}, ${order.estado}, ${order.token ?? null}, ${order.tokenWs ?? null}, ${order.idempotencyKey ?? null})
     ON CONFLICT (orden_id) DO UPDATE SET
       fecha = EXCLUDED.fecha,
       items = EXCLUDED.items,
@@ -100,7 +117,8 @@ export async function saveOrder(order: Order): Promise<void> {
       total = EXCLUDED.total,
       estado = EXCLUDED.estado,
       token = EXCLUDED.token,
-      token_ws = EXCLUDED.token_ws
+      token_ws = EXCLUDED.token_ws,
+      idempotency_key = EXCLUDED.idempotency_key
   `;
 }
 
@@ -114,6 +132,12 @@ export async function getOrdersByEmail(email: string): Promise<Order[]> {
   await ensureTableInitialized();
   const result = await sql`SELECT * FROM orders WHERE cliente->>'email' = ${email} ORDER BY created_at DESC`;
   return result.rows.map(rowToOrder);
+}
+
+export async function getOrderByIdempotencyKey(idempotencyKey: string): Promise<Order | null> {
+  await ensureTableInitialized();
+  const result = await sql`SELECT * FROM orders WHERE idempotency_key = ${idempotencyKey}`;
+  return result.rows[0] ? rowToOrder(result.rows[0]) : null;
 }
 
 const VALID_ESTADOS = ['pendiente', 'pagado', 'enviado', 'entregado', 'cancelado'];

@@ -1,30 +1,16 @@
 import type { APIRoute } from 'astro';
 import { sendContactNotificationEmail } from '../../lib/email';
+import { checkRateLimit, getClientIp, RATE_LIMITS } from '../../lib/rate-limit';
 
 export const prerender = false;
 
-const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
-const RATE_LIMIT_MAX = 5;
-const RATE_LIMIT_WINDOW = 60 * 1000;
-
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const entry = rateLimitMap.get(ip);
-  if (!entry || now > entry.resetAt) {
-    rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW });
-    return true;
-  }
-  if (entry.count >= RATE_LIMIT_MAX) return false;
-  entry.count++;
-  return true;
-}
-
 export const POST: APIRoute = async ({ request }) => {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
-  if (!checkRateLimit(ip)) {
+  const ip = getClientIp(request);
+  const rl = await checkRateLimit(`ip:${ip}`, RATE_LIMITS.contact);
+  if (!rl.allowed) {
     return new Response(JSON.stringify({ error: 'Demasiadas solicitudes. Intenta de nuevo más tarde.' }), {
       status: 429,
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'Retry-After': String(rl.retryAfter || 3600) },
     });
   }
 

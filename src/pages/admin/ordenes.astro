@@ -81,11 +81,11 @@ const estadoLabels: Record<string, string> = {
 };
 
 const estadoBadgeColors: Record<string, string> = {
-  pendiente: 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400',
-  pagado: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400',
-  enviado: 'bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-400',
-  entregado: 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300',
-  cancelado: 'bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-400',
+  pendiente: 'bg-surface-raised text-ink-muted',
+  pagado: 'bg-surface-raised text-ink-muted',
+  enviado: 'bg-surface-raised text-ink-muted',
+  entregado: 'bg-surface-raised text-ink-muted',
+  cancelado: 'bg-surface-raised text-ink-muted',
 };
 
 const pagoLabels: Record<string, string> = {
@@ -105,7 +105,7 @@ const pagoLabels: Record<string, string> = {
       transition: border-color 0.2s;
     }
     .admin-stat-card:hover {
-      border-color: var(--color-accent);
+      border-color: var(--color-border);
     }
     .admin-stat-value {
       font-size: var(--spacing-400);
@@ -146,7 +146,7 @@ const pagoLabels: Record<string, string> = {
       border-bottom: 1px solid var(--color-border);
     }
     .admin-table tr:hover {
-      background: color-mix(in oklab, var(--color-accent) 5%, transparent);
+      background: color-mix(in oklab, var(--color-ink) 5%, transparent);
     }
     .admin-badge {
       display: inline-flex;
@@ -170,11 +170,11 @@ const pagoLabels: Record<string, string> = {
       text-decoration: none;
     }
     .admin-btn-primary {
-      background-color: var(--color-accent);
+      background-color: var(--color-ink);
       color: white;
     }
     .admin-btn-primary:hover {
-      background-color: var(--color-accent-hover);
+      background-color: color-mix(in oklab, var(--color-ink) 85%);
     }
     .admin-btn-ghost {
       background: transparent;
@@ -195,8 +195,8 @@ const pagoLabels: Record<string, string> = {
     }
     .admin-input:focus {
       outline: none;
-      border-color: var(--color-accent);
-      ring: 2px solid var(--color-accent);
+      border-color: var(--color-border);
+      ring: 2px solid var(--color-border);
     }
     .admin-select {
       width: 100%;
@@ -213,7 +213,7 @@ const pagoLabels: Record<string, string> = {
     }
     .admin-select:focus {
       outline: none;
-      border-color: var(--color-accent);
+      border-color: var(--color-border);
     }
     .admin-pagination {
       padding: var(--spacing-25) var(--spacing-50);
@@ -228,9 +228,9 @@ const pagoLabels: Record<string, string> = {
       background: var(--color-surface-raised);
     }
     .admin-pagination-active {
-      background-color: var(--color-accent);
+      background-color: var(--color-ink);
       color: white;
-      border-color: var(--color-accent);
+      border-color: var(--color-border);
     }
     .admin-empty {
       padding: var(--spacing-600) 0;
@@ -325,7 +325,7 @@ const pagoLabels: Record<string, string> = {
     .admin-detail-value.total {
       font-size: var(--spacing-100);
       font-weight: 700;
-      color: var(--color-accent);
+      color: var(--color-ink);
     }
   </style>
 
@@ -387,11 +387,11 @@ const pagoLabels: Record<string, string> = {
             </div>
             <div class="admin-detail-row">
               <dt class="admin-detail-label">Email</dt>
-              <dd class="admin-detail-value"><a href="mailto:${order.cliente.email}" style="color: var(--color-accent); text-decoration: underline;">${order.cliente.email}</a></dd>
+              <dd class="admin-detail-value"><a href="mailto:${order.cliente.email}" style="color: var(--color-ink-muted); text-decoration: underline;">${order.cliente.email}</a></dd>
             </div>
             <div class="admin-detail-row">
               <dt class="admin-detail-label">Teléfono</dt>
-              <dd class="admin-detail-value"><a href="tel:${order.cliente.telefono}" style="color: var(--color-accent); text-decoration: underline;">${order.cliente.telefono}</a></dd>
+              <dd class="admin-detail-value"><a href="tel:${order.cliente.telefono}" style="color: var(--color-ink-muted); text-decoration: underline;">${order.cliente.telefono}</a></dd>
             </div>
             <div class="admin-detail-row">
               <dt class="admin-detail-label">Región</dt>
@@ -495,7 +495,7 @@ const pagoLabels: Record<string, string> = {
     window.updateOrderStatus = updateOrderStatus;
   </script>
 
-  <section class="section bg-bg" aria-labelledby="admin-title">
+  <section class="section" aria-labelledby="admin-title">
     <div class="container">
       <header class="mb-8">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
@@ -504,7 +504,7 @@ const pagoLabels: Record<string, string> = {
             <p style="font-size: var(--spacing-75); color: var(--color-ink-muted); margin-top: var(--spacing-25);">Gestiona y supervisa todas las órdenes de la tienda</p>
           </div>
           <div class="flex items-center gap-3">
-            <span style="padding: var(--spacing-25) var(--spacing-75); font-size: var(--spacing-75); font-weight: 600; background: color-mix(in oklab, var(--color-accent) 10%); color: var(--color-accent); border-radius: var(--radius-full);">
+            <span style="padding: var(--spacing-25) var(--spacing-75); font-size: var(--spacing-75); font-weight: 600; background: var(--color-surface-raised); color: var(--color-ink-muted); border-radius: var(--radius-full);">
               {total} órdenes totales
             </span>
           </div>
@@ -517,15 +517,15 @@ const pagoLabels: Record<string, string> = {
           </article>
           <article class="admin-stat-card">
             <div class="admin-stat-label">Pendientes</div>
-            <div class="admin-stat-value" style="color: var(--color-amber-600);">{stats?.pendiente || 0}</div>
+            <div class="admin-stat-value" style="color: var(--color-ink-muted);">{stats?.pendiente || 0}</div>
           </article>
           <article class="admin-stat-card">
             <div class="admin-stat-label">Pagadas</div>
-            <div class="admin-stat-value" style="color: var(--color-emerald-600);">{stats?.pagado || 0}</div>
+            <div class="admin-stat-value" style="color: var(--color-ink-muted);">{stats?.pagado || 0}</div>
           </article>
           <article class="admin-stat-card">
             <div class="admin-stat-label">Enviadas / Entregadas</div>
-            <div class="admin-stat-value" style="color: var(--color-sky-600);">${(parseInt(stats?.enviado || '0') + parseInt(stats?.entregado || '0'))}</div>
+            <div class="admin-stat-value" style="color: var(--color-ink-muted);">${(parseInt(stats?.enviado || '0') + parseInt(stats?.entregado || '0'))}</div>
           </article>
           <article class="admin-stat-card">
             <div class="admin-stat-label">Ingresos confirmados</div>

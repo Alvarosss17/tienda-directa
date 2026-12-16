@@ -27,17 +27,17 @@ import Layout from '../layouts/Layout.astro';
       { '@type': 'Question', name: '¿Qué hago si el paquete llega dañado?', acceptedAnswer: { '@type': 'Answer', text: '1. Recíbelo con reserva (escribe "recibido con embalaje dañado" en el comprobante del courier). 2. Toma fotos: caja exterior, etiqueta de envío, sellos, contenido. 3. Escríbenos en <24 horas a reclamos@tienda3d.cl con fotos y número de orden. Sin reserva ni fotos en 24 h, el courier y nosotros no podemos responder por daños de transporte.' } }
     ]
   })} />
-  <section class="section bg-bg" aria-labelledby="shipping-title">
+  <section class="section" aria-labelledby="shipping-title">
     <div class="container max-w-3xl">
-      <header class="text-center mb-16 reveal">
-        <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Política</p>
+      <header class="text-center mb-16">
+        <p class="text-sm font-medium text-ink-muted mb-3">Política</p>
         <h1 id="shipping-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink">
           Envíos y devoluciones
         </h1>
         <p class="text-lg text-ink-muted text-pretty mt-4">Todo lo que necesitas saber sobre cómo llega tu pedido y qué pasa si algo no sale bien.</p>
       </header>
 
-      <article class="prose prose-invert max-w-none reveal space-y-12" style="transition-delay: 100ms">
+      <article class="prose prose-invert max-w-none space-y-12">
         <section aria-labelledby="envio-chile">
           <h2 id="envio-chile" class="text-2xl font-semibold text-ink mb-4">Envíos a todo Chile</h2>
           <p class="text-ink-muted text-pretty">Despachamos a todo el territorio nacional: Chile continental, Isla de Pascua, Archipiélago Juan Fernández y bases antárticas.</p>
@@ -61,7 +61,7 @@ import Layout from '../layouts/Layout.astro';
                 </tr>
               </thead>
               <tbody class="space-y-2">
-                <tr><td>Compras sobre $30.000 (Chile continental)</td><td class="text-right font-semibold text-accent">Gratis</td></tr>
+                <tr><td>Compras sobre $30.000 (Chile continental)</td><td class="text-right font-semibold text-ink">Gratis</td></tr>
                 <tr><td>Compras bajo $30.000 (Chile continental)</td><td class="text-right font-semibold">$3.900</td></tr>
                 <tr><td>Regiones extremas / Isla de Pascua</td><td class="text-right font-semibold">Por cotización</td></tr>
               </tbody>
@@ -86,7 +86,7 @@ import Layout from '../layouts/Layout.astro';
           <ol class="list-decimal list-inside space-y-2 text-ink-muted text-pretty mt-2">
             <li>Recíbelo <strong>con reserva</strong> (escribe "recibido con embalaje dañado" en el comprobante del courier).</li>
             <li>Toma fotos: caja exterior, etiqueta de envío, sellos, contenido.</li>
-            <li>Escríbenos en <strong>&lt; 24 horas</strong> a <a href="mailto:reclamos@tienda3d.cl" class="text-accent hover:underline">reclamos@tienda3d.cl</a> con fotos y número de orden.</li>
+            <li>Escríbenos en <strong>&lt; 24 horas</strong> a <a href="mailto:reclamos@tienda3d.cl" class="text-ink hover:underline">reclamos@tienda3d.cl</a> con fotos y número de orden.</li>
           </ol>
           <p class="text-ink-muted text-pretty mt-4">Sin reserva ni fotos en 24 h, el courier y nosotros no podemos responder por daños de transporte.</p>
         </section>
@@ -101,9 +101,9 @@ import Layout from '../layouts/Layout.astro';
             <li>Reembolso: valor del producto (sin envío original) en <strong>10 días hábiles</strong> tras recibir y revisar la devolución en nuestro taller.</li>
           </ul>
 
-          <div class="bg-surface-raised rounded-xl p-6 border border-border border-warning mt-6">
+          <div class="bg-surface-raised rounded-xl p-6 border border-border mt-6">
             <h3 class="font-semibold text-ink mb-2 flex items-center gap-2">
-              <svg class="w-5 h-5 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+              <svg class="w-5 h-5 text-ink-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
               No procede retracto
             </h3>
             <p class="text-ink-muted text-pretty">En <strong>piezas personalizadas, impresión bajo demanda, archivos STL del cliente y resinas especiales abiertas</strong> (art. 3 bis Ley 19.496: bienes confeccionados a especificaciones del consumidor o que por su naturaleza no pueden ser devueltos).</p>
@@ -112,7 +112,7 @@ import Layout from '../layouts/Layout.astro';
 
         <section aria-labelledby="cambios">
           <h2 id="cambios" class="text-2xl font-semibold text-ink mb-4">Cambios</h2>
-          <p class="text-ink-muted text-pretty">Si el producto de catálogo está sellado y sin usar, puedes cambiarlo por otro de igual o mayor valor pagando la diferencia. Costos de envío del cambio a cargo del cliente. Escríbenos a <a href="mailto:cambios@tienda3d.cl" class="text-accent hover:underline">cambios@tienda3d.cl</a> con tu número de orden.</p>
+          <p class="text-ink-muted text-pretty">Si el producto de catálogo está sellado y sin usar, puedes cambiarlo por otro de igual o mayor valor pagando la diferencia. Costos de envío del cambio a cargo del cliente. Escríbenos a <a href="mailto:cambios@tienda3d.cl" class="text-ink hover:underline">cambios@tienda3d.cl</a> con tu número de orden.</p>
         </section>
 
         <section aria-labelledby="garantia">
@@ -131,7 +131,7 @@ import Layout from '../layouts/Layout.astro';
         <section aria-labelledby="proceso-devolucion">
           <h2 id="proceso-devolucion" class="text-2xl font-semibold text-ink mb-4">Cómo solicitar devolución o garantía</h2>
           <ol class="list-decimal list-inside space-y-3 text-ink-muted text-pretty">
-            <li>Email a <a href="mailto:reclamos@tienda3d.cl" class="text-accent hover:underline">reclamos@tienda3d.cl</a> (asunto: "Devolución/Garantía - Orden #XXXX").</li>
+            <li>Email a <a href="mailto:reclamos@tienda3d.cl" class="text-ink hover:underline">reclamos@tienda3d.cl</a> (asunto: "Devolución/Garantía - Orden #XXXX").</li>
             <li>Incluye: número de orden, fotos claras del defecto/embalaje, descripción breve.</li>
             <li>Respondemos en <strong>&lt; 2 horas hábiles</strong> con autorización y etiqueta de devolución (si corresponde).</li>
             <li>Envías el producto a nuestro taller (dirección en la autorización).</li>
@@ -142,10 +142,10 @@ import Layout from '../layouts/Layout.astro';
         <section aria-labelledby="contacto-envio">
           <h2 id="contacto-envio" class="text-2xl font-semibold text-ink mb-4">Contacto logística</h2>
           <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty">
-            <li><strong>Seguimiento y entregas:</strong> <a href="mailto:logistica@tienda3d.cl" class="text-accent hover:underline">logistica@tienda3d.cl</a></li>
-            <li><strong>Reclamos por daño en transporte:</strong> <a href="mailto:reclamos@tienda3d.cl" class="text-accent hover:underline">reclamos@tienda3d.cl</a></li>
-            <li><strong>Cambios y retracto:</strong> <a href="mailto:cambios@tienda3d.cl" class="text-accent hover:underline">cambios@tienda3d.cl</a></li>
-            <li><strong>WhatsApp logística (solo mensajes):</strong> <a href="https://wa.me/569XXXXXXXX" class="text-accent hover:underline">+56 9 XXXX XXXX</a></li>
+            <li><strong>Seguimiento y entregas:</strong> <a href="mailto:logistica@tienda3d.cl" class="text-ink hover:underline">logistica@tienda3d.cl</a></li>
+            <li><strong>Reclamos por daño en transporte:</strong> <a href="mailto:reclamos@tienda3d.cl" class="text-ink hover:underline">reclamos@tienda3d.cl</a></li>
+            <li><strong>Cambios y retracto:</strong> <a href="mailto:cambios@tienda3d.cl" class="text-ink hover:underline">cambios@tienda3d.cl</a></li>
+            <li><strong>WhatsApp logística (solo mensajes):</strong> <a href="https://wa.me/569XXXXXXXX" class="text-ink hover:underline">+56 9 XXXX XXXX</a></li>
           </ul>
         </section>
       </article>

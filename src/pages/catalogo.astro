@@ -75,10 +75,10 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
       })} />
     )}
   </slot>
-  <section class="section bg-bg" aria-labelledby="catalogo-title">
+  <section class="section" aria-labelledby="catalogo-title">
     <div class="container">
-      <header class="text-center max-w-3xl mx-auto mb-12 reveal">
-        <p class="caption-1 text-accent uppercase tracking-wider mb-3">Catálogo</p>
+      <header class="text-center max-w-3xl mx-auto mb-12">
+        <p class="caption-1 text-ink-muted mb-3">Catálogo</p>
         <h1 id="catalogo-title" class="heading-2 text-balance text-ink">
           Todas nuestras<br />piezas impresas
         </h1>
@@ -87,7 +87,7 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
         </p>
       </header>
 
-      <div class="flex flex-wrap items-center justify-center gap-3 mb-10 reveal">
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
         <button onclick="setFilter('todos')" class={`btn ${filter === undefined || filter === 'todos' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === undefined || filter === 'todos' ? true : false} data-filter="todos">Todos</button>
         <button onclick="setFilter('resina')" class={`btn ${filter === 'resina' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'resina'} data-filter="resina">Resina</button>
         <button onclick="setFilter('filamento')" class={`btn ${filter === 'filamento' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'filamento'} data-filter="filamento">Filamento</button>
@@ -105,23 +105,23 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
           const placeholder = PLACEHOLDERS[producto.data.slug] || '/images/placeholders/generic.svg';
           const isAboveFold = i < 4; // First row on xl (4), first 2 rows on lg (3), first row on sm (2)
           return (
-            <article class="card card--raised overflow-hidden reveal group" style={`transition-delay: ${i * 50}ms`} role="listitem" data-categoria={producto.data.categoria}>
+            <article class="card overflow-hidden group" role="listitem" data-categoria={producto.data.categoria}>
               <a href={`/producto/${producto.data.slug}`} class="block">
-                <div class="aspect-square bg-accent-muted relative overflow-hidden">
+                <div class="aspect-square bg-surface relative overflow-hidden">
                   <img src={placeholder} alt="" class="absolute inset-0 w-full h-full object-cover" loading={isAboveFold ? 'eager' : 'lazy'} fetchpriority={isAboveFold ? 'high' : undefined} decoding="async" />
                   {producto.data.badge && (
-                    <span class="badge badge--primary absolute top-3 left-3">{producto.data.badge}</span>
+                    <span class="badge absolute top-3 left-3">{producto.data.badge}</span>
                   )}
-                  <span class="caption-2 absolute bottom-3 right-3 px-2 py-1 font-medium bg-black/60 text-white rounded">
-                    {producto.data.categoria === 'resina' ? '💎 Resina' : '🧱 Filamento'}
+                  <span class="caption-2 absolute bottom-3 right-3 px-2 py-1 font-medium bg-surface text-ink rounded">
+                    {producto.data.categoria === 'resina' ? 'Resina' : 'Filamento'}
                   </span>
                 </div>
                 <div class="p-5">
-                  <h3 class="heading-6 text-ink mb-1 line-clamp-1 group-hover:text-accent transition-colors duration-300">{producto.data.nombre}</h3>
+                  <h3 class="heading-6 text-ink mb-1 line-clamp-1">{producto.data.nombre}</h3>
                   <p class="body-6 text-ink-muted mb-3 line-clamp-2">{producto.data.descripcion}</p>
                   <div class="flex items-center justify-between">
                     <span class="heading-5 text-ink">${producto.data.precio.toLocaleString('es-CL')}</span>
-                    <Icon name="arrowRight" size={16} class="text-ink-muted group-hover:text-accent transition-colors duration-300 font-bold" />
+                    <Icon name="arrowRight" size={16} class="text-ink-muted font-bold" />
                   </div>
                 </div>
               </a>
@@ -131,12 +131,12 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
       </div>
 
       {filtered.length === 0 && (
-        <div class="text-center reveal">
+        <div class="text-center">
           <p class="body-6 text-ink-muted">No hay piezas en esta categoría</p>
         </div>
       )}
 
-      <div class="mt-12 text-center reveal">
+      <div class="mt-12 text-center">
         <button class="btn btn--outline btn--lg" type="button">Ver más piezas</button>
         <p class="caption-2 text-ink-muted mt-3">{filtered.length} pieza{filtered.length !== 1 ? 's' : ''} disponible{filtered.length !== 1 ? 's' : ''}</p>
       </div>

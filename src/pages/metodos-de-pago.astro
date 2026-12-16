@@ -3,20 +3,20 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Métodos de pago · Tienda3D" description="Webpay Plus (Transbank), MACH, Transferencia bancaria. Pagos seguros, confirmación inmediata o reserva 24h">
-  <section class="section bg-bg" aria-labelledby="payments-title">
+  <section class="section" aria-labelledby="payments-title">
     <div class="container max-w-3xl">
-      <header class="text-center mb-16 reveal">
-        <p class="text-sm font-medium text-accent uppercase tracking-wider mb-3">Checkout</p>
+      <header class="text-center mb-16">
+        <p class="text-sm font-medium text-ink-muted mb-3">Checkout</p>
         <h1 id="payments-title" class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink">
           Métodos de pago
         </h1>
         <p class="text-lg text-ink-muted text-pretty mt-4">Tres opciones seguras. Elige la que te acomode.</p>
       </header>
 
-      <article class="prose prose-invert max-w-none reveal space-y-12" style="transition-delay: 100ms">
+      <article class="prose prose-invert max-w-none space-y-12">
         <section aria-labelledby="webpay">
           <h2 id="webpay" class="text-2xl font-semibold text-ink mb-4 flex items-center gap-3">
-            <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4v16h16V4zm-2 14H6V6h12v12z"/></svg>
+            <svg class="w-6 h-6 text-ink-muted" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4v16h16V4zm-2 14H6V6h12v12z"/></svg>
             Webpay Plus (Transbank)
           </h2>
           <p class="text-ink-muted text-pretty"><strong>Pago con tarjeta débito o crédito, redirección segura al portal de Transbank.</strong></p>
@@ -54,7 +54,7 @@ import Layout from '../layouts/Layout.astro';
 
         <section aria-labelledby="mach">
           <h2 id="mach" class="text-2xl font-semibold text-ink mb-4 flex items-center gap-3">
-            <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+            <svg class="w-6 h-6 text-ink-muted" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
             MACH (Banco Bci)
           </h2>
           <p class="text-ink-muted text-pretty"><strong>Pago con saldo de la app MACH. Redirección segura, sin tarjeta física.</strong></p>
@@ -87,7 +87,7 @@ import Layout from '../layouts/Layout.astro';
 
         <section aria-labelledby="transferencia">
           <h2 id="transferencia" class="text-2xl font-semibold text-ink mb-4 flex items-center gap-3">
-            <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+            <svg class="w-6 h-6 text-ink-muted" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
             Transferencia bancaria
           </h2>
           <p class="text-ink-muted text-pretty"><strong>Pago por transferencia electrónica. El pedido queda reservado 24 horas hábiles.</strong></p>
@@ -117,15 +117,15 @@ import Layout from '../layouts/Layout.astro';
             <li><strong>Confirmación:</strong> hasta 24 horas hábiles (revisión manual dos veces al día). Subir el comprobante acelera el proceso.</li>
             <li><strong>Montos exactos:</strong> transfiere el total exacto (incluye envío si corresponde). Diferencias retrasan la conciliación.</li>
             <li><strong>Desde otro banco:</strong> considera tiempos de transferencia interbancaria (puede demorar horas en verse reflejado).</li>
-            <li><strong>Comprobante:</strong> guárdalo. Si hay discrepancia, escríbenos a <a href="mailto:pagos@tienda3d.cl" class="text-accent hover:underline">pagos@tienda3d.cl</a> adjuntándolo.</li>
+            <li><strong>Comprobante:</strong> guárdalo. Si hay discrepancia, escríbenos a <a href="mailto:pagos@tienda3d.cl" class="text-ink hover:underline">pagos@tienda3d.cl</a> adjuntándolo.</li>
           </ul>
 
-          <div class="bg-surface-raised rounded-xl p-6 border border-border border-warning mt-6">
+          <div class="bg-surface-raised rounded-xl p-6 border border-border mt-6">
             <h3 class="font-semibold text-ink mb-2 flex items-center gap-2">
-              <svg class="w-5 h-5 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+              <svg class="w-5 h-5 text-ink-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
               Importante
             </h3>
-            <p class="text-ink-muted text-pretty">Nunca envíes dinero a cuentas que no sean las oficiales mostradas en tu orden. No pedimos transferencias a cuentas personales, billeteras digitales ni criptomonedas. Si recibes un email con datos distintos, es phishing: reenvíalo a <a href="mailto:seguridad@tienda3d.cl" class="text-accent hover:underline">seguridad@tienda3d.cl</a>.</p>
+            <p class="text-ink-muted text-pretty">Nunca envíes dinero a cuentas que no sean las oficiales mostradas en tu orden. No pedimos transferencias a cuentas personales, billeteras digitales ni criptomonedas. Si recibes un email con datos distintos, es phishing: reenvíalo a <a href="mailto:seguridad@tienda3d.cl" class="text-ink hover:underline">seguridad@tienda3d.cl</a>.</p>
           </div>
         </section>
 
@@ -144,9 +144,9 @@ import Layout from '../layouts/Layout.astro';
               <tbody>
                 <tr class="border-b border-border">
                   <td class="p-4 font-medium text-ink">Confirmación</td>
-                  <td class="p-4 text-center text-accent font-semibold">Inmediata</td>
-                  <td class="p-4 text-center text-accent font-semibold">Inmediata</td>
-                  <td class="p-4 text-center text-warning font-semibold">Hasta 24 h hábiles</td>
+                  <td class="p-4 text-center text-ink font-semibold">Inmediata</td>
+                  <td class="p-4 text-center text-ink font-semibold">Inmediata</td>
+                  <td class="p-4 text-center text-ink-muted font-semibold">Hasta 24 h hábiles</td>
                 </tr>
                 <tr class="border-b border-border">
                   <td class="p-4 font-medium text-ink">Cuotas</td>
@@ -200,9 +200,9 @@ import Layout from '../layouts/Layout.astro';
           <h2 id="problemas" class="text-2xl font-semibold text-ink mb-4">¿Problemas con tu pago?</h2>
           <ul class="list-disc list-inside space-y-2 text-ink-muted text-pretty">
             <li><strong>Webpay/MACH rechazado:</strong> verifica saldo, límite diario, tarjeta vigente, 3D Secure activo. Intenta de nuevo o usa otro método.</li>
-            <li><strong>Transferencia no confirmada en 24 h:</strong> revisa que el concepto sea tu número de orden. Escríbenos a <a href="mailto:pagos@tienda3d.cl" class="text-accent hover:underline">pagos@tienda3d.cl</a> con comprobante adjunto.</li>
+            <li><strong>Transferencia no confirmada en 24 h:</strong> revisa que el concepto sea tu número de orden. Escríbenos a <a href="mailto:pagos@tienda3d.cl" class="text-ink hover:underline">pagos@tienda3d.cl</a> con comprobante adjunto.</li>
             <li><strong>Doble cargo:</strong> raro, pero si pasa, escríbenos inmediato con capturas. Reversamos en 48 h hábiles.</li>
-            <li><strong>Soporte pagos:</strong> <a href="mailto:pagos@tienda3d.cl" class="text-accent hover:underline">pagos@tienda3d.cl</a> · Horario: Lun–Vie 9:00–18:00 (GMT-3/4)</li>
+            <li><strong>Soporte pagos:</strong> <a href="mailto:pagos@tienda3d.cl" class="text-ink hover:underline">pagos@tienda3d.cl</a> · Horario: Lun–Vie 9:00–18:00 (GMT-3/4)</li>
           </ul>
         </section>
       </article>

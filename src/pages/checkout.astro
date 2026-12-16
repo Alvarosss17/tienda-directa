@@ -4,21 +4,21 @@ import Icon from '../components/Icon.astro';
 ---
 
 <Layout title="Checkout · Tienda3D" description="Finaliza tu pedido de piezas de impresión 3D. Pago seguro, envío gratis desde $30.000, entrega 24 h en Chile continental.">
-  <section class="section bg-bg" aria-labelledby="checkout-title">
+  <section class="section" aria-labelledby="checkout-title">
     <div class="container">
-      <header class="max-w-4xl mx-auto mb-12 reveal">
-        <p class="caption-1 text-accent uppercase tracking-wider mb-3">Checkout</p>
+      <header class="max-w-4xl mx-auto mb-12">
+        <p class="caption-1 text-ink-muted mb-3">Checkout</p>
         <h1 id="checkout-title" class="heading-2 text-balance text-ink">
           Finaliza tu<br />pedido
         </h1>
-        <div id="checkout-error" class="mt-4 hidden p-4 rounded-lg bg-error-muted border border-error text-error caption-1"></div>
+        <div id="checkout-error" class="mt-4 hidden p-4 rounded-lg border border-border text-ink-muted caption-1"></div>
       </header>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 max-w-6xl mx-auto">
-        <div class="lg:col-span-2 reveal space-y-8">
+        <div class="lg:col-span-2 space-y-8">
           <section aria-labelledby="items-title">
             <h2 id="items-title" class="heading-4 text-ink mb-6 flex items-center gap-2">
-              <Icon name="package" size={24} class="text-accent font-bold" />
+              <Icon name="package" size={24} class="text-ink-muted font-bold" />
               Productos
             </h2>
             <div id="checkout-items" class="space-y-4">
@@ -28,7 +28,7 @@ import Icon from '../components/Icon.astro';
 
           <section aria-labelledby="datos-title">
             <h2 id="datos-title" class="heading-4 text-ink mb-6 flex items-center gap-2">
-              <Icon name="user" size={24} class="text-accent font-bold" />
+              <Icon name="user" size={24} class="text-ink-muted font-bold" />
               Datos de envío
             </h2>
             <form id="checkout-form" class="space-y-6" novalidate>
@@ -89,16 +89,16 @@ import Icon from '../components/Icon.astro';
 
           <section aria-labelledby="pago-title">
             <h2 id="pago-title" class="heading-4 text-ink mb-6 flex items-center gap-2">
-              <Icon name="creditCard" size={24} class="text-accent font-bold" />
+              <Icon name="creditCard" size={24} class="text-ink-muted font-bold" />
               Método de pago
             </h2>
             <div class="space-y-3" role="radiogroup" aria-label="Método de pago">
-              <label class="pago-option flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300 pago--selected">
+              <label class="pago-option flex items-center gap-4 p-5 card cursor-pointer pago--selected">
                 <input type="radio" name="pago" value="webpay" checked class="sr-only" />
                 <span class="pay-icon flex-shrink-0">
                   <img src="/icons/payment/webpay-plus.svg" alt="Webpay Plus" class="w-10 h-10 object-contain" />
                 </span>
-                <span class="pay-check p-2 text-green-600 flex-shrink-0">
+                <span class="pay-check p-2 text-ink-muted flex-shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                 </span>
                 <div class="flex-1">
@@ -106,12 +106,12 @@ import Icon from '../components/Icon.astro';
                   <p class="body-6 text-ink-muted">Transbank, Visa, Mastercard, Amex. Redirección segura.</p>
                 </div>
               </label>
-              <label class="pago-option flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300">
+              <label class="pago-option flex items-center gap-4 p-5 card cursor-pointer">
                 <input type="radio" name="pago" value="mach" class="sr-only" />
                 <span class="pay-icon flex-shrink-0">
                   <img src="/icons/payment/mach.svg" alt="MACH" class="w-10 h-10 object-contain" />
                 </span>
-                <span class="pay-check p-2 text-purple-600 flex-shrink-0 opacity-0 pointer-events-none transition-opacity duration-300">
+                <span class="pay-check p-2 text-ink-muted flex-shrink-0 opacity-0 pointer-events-none">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                 </span>
                 <div class="flex-1">
@@ -119,12 +119,12 @@ import Icon from '../components/Icon.astro';
                   <p class="body-6 text-ink-muted">Paga con tu saldo MACH desde el celular.</p>
                 </div>
               </label>
-              <label class="pago-option flex items-center gap-4 p-5 card card--raised cursor-pointer hover:shadow-lg transition-shadow duration-300">
+              <label class="pago-option flex items-center gap-4 p-5 card cursor-pointer">
                 <input type="radio" name="pago" value="transferencia" class="sr-only" />
                 <span class="pay-icon flex-shrink-0">
                   <img src="/icons/payment/banco.svg" alt="Banco" class="w-10 h-10 object-contain" onerror="this.style.display='none'" />
                 </span>
-                <span class="pay-check p-2 text-blue-600 flex-shrink-0 opacity-0 pointer-events-none transition-opacity duration-300">
+                <span class="pay-check p-2 text-ink-muted flex-shrink-0 opacity-0 pointer-events-none">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                 </span>
                 <div class="flex-1">
@@ -137,13 +137,13 @@ import Icon from '../components/Icon.astro';
 
           <section class="pt-8 border-t border-border" aria-labelledby="terminos-title">
             <div class="flex items-start gap-3">
-              <input type="checkbox" id="terminos" name="terminos" required class="mt-1 w-5 h-5 text-accent border-border rounded focus:ring-accent" />
+              <input type="checkbox" id="terminos" name="terminos" required class="mt-1 w-5 h-5 text-ink-muted border-border rounded focus:ring-ink-muted" />
               <label for="terminos" class="caption-2 text-ink">
-                Acepto los <a href="/condiciones" class="text-accent hover:underline">términos y condiciones</a> y la <a href="/privacidad" class="text-accent hover:underline">política de privacidad</a>. *
+                Acepto los <a href="/condiciones" class="text-ink hover:underline">términos y condiciones</a> y la <a href="/privacidad" class="text-ink hover:underline">política de privacidad</a>. *
               </label>
             </div>
             <div class="flex items-start gap-3 mt-3">
-              <input type="checkbox" id="marketing" name="marketing" class="mt-1 w-5 h-5 text-accent border-border rounded focus:ring-accent" />
+              <input type="checkbox" id="marketing" name="marketing" class="mt-1 w-5 h-5 text-ink-muted border-border rounded focus:ring-ink-muted" />
               <label for="marketing" class="caption-2 text-ink">
                 Quiero recibir ofertas y novedades por email.
               </label>
@@ -151,7 +151,7 @@ import Icon from '../components/Icon.astro';
           </section>
         </div>
 
-        <aside class="reveal card card--raised p-6 sticky top-24 space-y-6" style="transition-delay: 300ms">
+        <aside class="card p-6 sticky top-24 space-y-6">
           <h3 class="font-semibold text-ink">Resumen del pedido</h3>
           <div id="checkout-summary" class="space-y-4">
             <div class="text-center py-8 body-6 text-ink">Cargando...</div>
@@ -204,12 +204,12 @@ import Icon from '../components/Icon.astro';
 
         itemsContainer.innerHTML = cart.map(item => `
           <div class="flex gap-4 p-4 bg-surface-raised rounded-xl">
-            <img src="${item.imagen || '/favicon.svg'}" alt="${item.nombre}" class="w-20 h-20 object-cover rounded-lg bg-accent-muted flex-shrink-0" loading="lazy">
+            <img src="${item.imagen || '/favicon.svg'}" alt="${item.nombre}" class="w-20 h-20 object-cover rounded-lg bg-surface flex-shrink-0" loading="lazy">
             <div class="flex-1 min-w-0">
               <h4 class="heading-6 text-ink truncate">${item.nombre}</h4>
               <p class="body-6 text-ink-muted">${formatPrice(item.precio)} c/u</p>
               <div class="flex items-center gap-3 mt-2">
-                <span class="px-3 py-1 bg-bg rounded-lg heading-6 text-ink">${item.cantidad}</span>
+                <span class="px-3 py-1 bg-surface rounded-lg heading-6 text-ink">${item.cantidad}</span>
                 <button class="caption-2 text-ink-muted hover:text-red-500 transition-colors" data-action="remove" data-id="${item.id}">Eliminar</button>
               </div>
             </div>
@@ -233,7 +233,7 @@ import Icon from '../components/Icon.astro';
               <span class="heading-5 text-ink">Total</span>
               <span class="heading-5 text-ink">${formatPrice(total)}</span>
             </div>
-            ${subtotal < 30000 ? `<p class="caption-2 text-accent text-center">Añade $${formatPrice(30000 - subtotal)} más para envío gratis</p>` : ''}
+            ${subtotal < 30000 ? `<p class="caption-2 text-ink-muted text-center">Añade $${formatPrice(30000 - subtotal)} más para envío gratis</p>` : ''}
           </div>
         `;
 
@@ -292,7 +292,7 @@ import Icon from '../components/Icon.astro';
         };
 
         btnPlaceOrder.disabled = true;
-        btnPlaceOrder.innerHTML = '<span class="animate-spin">⏳</span> Procesando...';
+        btnPlaceOrder.innerHTML = '<span class="font-bold">Procesando...</span>';
 
         try {
           const res = await fetch('/api/pedido', {
@@ -406,7 +406,7 @@ import Icon from '../components/Icon.astro';
     .pago--selected {
       border: 2px solid;
       outline: none;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-ink) 15%, transparent);
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .pago--selected .pay-check {
@@ -418,7 +418,7 @@ import Icon from '../components/Icon.astro';
       width: 80px;
       height: 80px;
       border-radius: 20px;
-      background: rgba(0,0,0,0.04);
+      background: var(--color-surface);
     }
     .pay-icon img {
       width: 80px;

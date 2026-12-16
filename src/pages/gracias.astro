@@ -4,10 +4,10 @@ import Icon from '../components/Icon.astro';
 ---
 
 <Layout title="¡Gracias por tu pedido! · Tienda3D" description="Tu pedido ha sido confirmado. Revisa tu email para los detalles y próximos pasos.">
-  <section class="section bg-bg min-h-[60vh] flex items-center" aria-labelledby="gracias-title">
+  <section class="section" aria-labelledby="gracias-title">
     <div class="container">
-      <div class="max-w-2xl mx-auto text-center reveal">
-        <div class="icon p-5 bg-green-100 text-green-700 rounded-full mx-auto mb-6" style="width: 80px; height: 80px;" id="status-icon">
+      <div class="max-w-2xl mx-auto text-center">
+        <div class="icon p-5 text-ink-muted rounded-full mx-auto mb-6" style="width: 80px; height: 80px;" id="status-icon">
           <Icon name="checkCircle" size={40} class="font-bold" />
         </div>
         <h1 id="gracias-title" class="heading-2 text-balance mb-4" id="status-title">
@@ -17,37 +17,37 @@ import Icon from '../components/Icon.astro';
           Tu orden <strong class="text-ink" id="orden-id">Cargando...</strong> ha sido registrada.
         </p>
 
-        <div id="transfer-info" class="hidden bg-blue-100 border border-blue-200 rounded-xl p-6 text-left mb-8">
-          <h3 class="heading-6 text-blue-800 mb-4 flex items-center gap-2">
+        <div id="transfer-info" class="hidden bg-surface border border-border rounded-xl p-6 text-left mb-8">
+          <h3 class="heading-6 text-ink mb-4 flex items-center gap-2">
             <Icon name="bank" size={20} class="font-bold" />
             Datos para transferencia bancaria
           </h3>
-          <dl class="space-y-2 body-6 text-blue-700" id="transfer-details"></dl>
-          <p class="caption-2 text-blue-600 mt-4">Incluye la referencia <strong id="ref-orden"></strong> en el asunto de la transferencia. Tu pedido se reserva 24 h.</p>
+          <dl class="space-y-2 body-6 text-ink-muted" id="transfer-details"></dl>
+          <p class="caption-2 text-ink-muted mt-4">Incluye la referencia <strong id="ref-orden"></strong> en el asunto de la transferencia. Tu pedido se reserva 24 h.</p>
         </div>
 
-        <div id="webpay-info" class="hidden bg-green-100 border border-green-200 rounded-xl p-6 text-left mb-8">
-          <h3 class="heading-6 text-green-800 mb-4 flex items-center gap-2">
+        <div id="webpay-info" class="hidden bg-surface border border-border rounded-xl p-6 text-left mb-8">
+          <h3 class="heading-6 text-ink mb-4 flex items-center gap-2">
             <Icon name="creditCard" size={20} class="font-bold" />
             Pago con Webpay confirmado
           </h3>
-          <p class="body-6 text-green-700">Tu pago ha sido autorizado correctamente. Recibirás la boleta/factura por email.</p>
+          <p class="body-6 text-ink-muted">Tu pago ha sido autorizado correctamente. Recibirás la boleta/factura por email.</p>
         </div>
 
-        <div id="mach-info" class="hidden bg-purple-100 border border-purple-200 rounded-xl p-6 text-left mb-8">
-          <h3 class="heading-6 text-purple-800 mb-4 flex items-center gap-2">
+        <div id="mach-info" class="hidden bg-surface border border-border rounded-xl p-6 text-left mb-8">
+          <h3 class="heading-6 text-ink mb-4 flex items-center gap-2">
             <Icon name="smartphone" size={20} class="font-bold" />
             Pago con MACH confirmado
           </h3>
-          <p class="body-6 text-purple-700">Tu pago ha sido autorizado correctamente. Recibirás la boleta/factura por email.</p>
+          <p class="body-6 text-ink-muted">Tu pago ha sido autorizado correctamente. Recibirás la boleta/factura por email.</p>
         </div>
 
-        <div id="pending-info" class="hidden bg-yellow-100 border border-yellow-200 rounded-xl p-6 text-left mb-8">
-          <h3 class="heading-6 text-yellow-800 mb-4 flex items-center gap-2">
+        <div id="pending-info" class="hidden bg-surface border border-border rounded-xl p-6 text-left mb-8">
+          <h3 class="heading-6 text-ink mb-4 flex items-center gap-2">
             <Icon name="clock" size={20} class="font-bold" />
             Pago pendiente
           </h3>
-          <p class="body-6 text-yellow-700" id="pending-message">Validando tu pago...</p>
+          <p class="body-6 text-ink-muted" id="pending-message">Validando tu pago...</p>
         </div>
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
@@ -60,18 +60,18 @@ import Icon from '../components/Icon.astro';
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-          <div class="card card--raised p-5">
-            <Icon name="mail" size={24} class="text-accent font-bold mb-2" />
+          <div class="card p-5">
+            <Icon name="mail" size={24} class="text-ink-muted font-bold mb-2" />
             <p class="heading-6 text-ink mb-1">Confirmación por email</p>
             <p class="body-6 text-ink-muted">Recibirás los detalles en <strong id="email-display"></strong></p>
           </div>
-          <div class="card card--raised p-5">
-            <Icon name="truck" size={24} class="text-accent font-bold mb-2" />
+          <div class="card p-5">
+            <Icon name="truck" size={24} class="text-ink-muted font-bold mb-2" />
             <p class="heading-6 text-ink mb-1">Envío 24 h</p>
             <p class="body-6 text-ink-muted">Preparamos y despachamos tu pieza</p>
           </div>
-          <div class="card card--raised p-5">
-            <Icon name="rotateCcw" size={24} class="text-accent font-bold mb-2" />
+          <div class="card p-5">
+            <Icon name="rotateCcw" size={24} class="text-ink-muted font-bold mb-2" />
             <p class="heading-6 text-ink mb-1">Garantía 14 días</p>
             <p class="body-6 text-ink-muted">Reimpresión gratis si hay defecto</p>
           </div>
@@ -121,7 +121,7 @@ import Icon from '../components/Icon.astro';
           <dt>Email:</dt><dd>pagos@tienda3d.cl</dd>
           <dt>Referencia:</dt><dd>${ordenId}</dd>
         `;
-        if (statusIcon) { statusIcon.className = 'icon p-5 bg-blue-50 text-blue-600 rounded-full mx-auto mb-6'; statusIcon.style.cssText = 'width: 80px; height: 80px;'; statusIcon.innerHTML = '<svg class="w-full h-full" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>'; }
+        if (statusIcon) { statusIcon.className = 'icon p-5 text-ink-muted rounded-full mx-auto mb-6'; statusIcon.style.cssText = 'width: 80px; height: 80px;'; statusIcon.innerHTML = '<svg class="w-full h-full" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>'; }
         if (statusTitle) statusTitle.textContent = '¡Pedido registrado!';
       }
 
@@ -131,7 +131,7 @@ import Icon from '../components/Icon.astro';
           // Payment was processed, show result based on token validation
           // The API endpoint /api/pago/webpay handles the commit and redirects here
           if (webpayInfo) webpayInfo.classList.remove('hidden');
-          if (statusIcon) { statusIcon.className = 'icon p-5 bg-green-50 text-green-600 rounded-full mx-auto mb-6'; statusIcon.style.cssText = 'width: 80px; height: 80px;'; statusIcon.innerHTML = '<svg class="w-full h-full" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>'; }
+          if (statusIcon) { statusIcon.className = 'icon p-5 text-ink-muted rounded-full mx-auto mb-6'; statusIcon.style.cssText = 'width: 80px; height: 80px;'; statusIcon.innerHTML = '<svg class="w-full h-full" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>'; }
           if (statusTitle) statusTitle.textContent = '¡Pago confirmado!';
         } else {
           // Initial redirect from /api/pedido - token in URL params
@@ -147,7 +147,7 @@ import Icon from '../components/Icon.astro';
       if (pago === 'mach') {
         if (machToken) {
           if (machInfo) machInfo.classList.remove('hidden');
-          if (statusIcon) { statusIcon.className = 'icon p-5 bg-purple-50 text-purple-600 rounded-full mx-auto mb-6'; statusIcon.style.cssText = 'width: 80px; height: 80px;'; statusIcon.innerHTML = '<svg class="w-full h-full" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>'; }
+          if (statusIcon) { statusIcon.className = 'icon p-5 text-ink-muted rounded-full mx-auto mb-6'; statusIcon.style.cssText = 'width: 80px; height: 80px;'; statusIcon.innerHTML = '<svg class="w-full h-full" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>'; }
           if (statusTitle) statusTitle.textContent = '¡Pago confirmado!';
         } else {
           if (pendingInfo && pendingMessage) {

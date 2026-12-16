@@ -2,39 +2,39 @@
 import Icon from './Icon.astro';
 ---
 
-<section class="section bg-black relative overflow-hidden" aria-labelledby="final-cta-title">
-  <div class="container relative z-10">
+<section class="section bg-surface" aria-labelledby="final-cta-title">
+  <div class="container">
     <div class="max-w-3xl mx-auto text-center">
-      <header class="mb-10 reveal">
-        <h2 id="final-cta-title" class="heading-2 leading-tight text-balance text-white mb-6">
+      <header class="mb-10">
+        <h2 id="final-cta-title" class="heading-2 leading-tight text-balance mb-6">
           Tu próxima pieza<br />llega mañana
         </h2>
-        <p class="body-3 text-white/70 text-pretty mb-8">
+        <p class="body-3 text-ink-muted text-pretty mb-8">
           Envío gratis desde $30.000 · Garantía de calidad · Asesoría técnica real
         </p>
       </header>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 reveal">
-        <a href="/catalogo" class="btn btn--action btn--lg w-full sm:w-auto">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+        <a href="/catalogo" class="btn btn--primary btn--lg w-full sm:w-auto">
           Ver catálogo y encargar
           <Icon name="arrowRight" size={18} class="font-bold" />
         </a>
-        <a href="/contacto" class="btn btn--outline btn--lg w-full sm:w-auto border-white/20 text-white hover:bg-white/10">
+        <a href="/contacto" class="btn btn--outline btn--lg w-full sm:w-auto">
           Consultar proyecto custom
         </a>
       </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-8 text-sm text-white/60 reveal">
+      <div class="flex flex-wrap items-center justify-center gap-8 text-sm text-ink-muted">
         <div class="flex items-center gap-2">
-          <Icon name="truck" size={16} class="text-accent font-bold" />
+          <Icon name="truck" size={16} class="text-ink-muted" aria-hidden="true" />
           <span>Entrega 24 h</span>
         </div>
         <div class="flex items-center gap-2">
-          <Icon name="shieldCheck" size={16} class="text-accent font-bold" />
+          <Icon name="shieldCheck" size={16} class="text-ink-muted" aria-hidden="true" />
           <span>Garantía de impresión</span>
         </div>
-        <div class="flex items-center gap-2">
-          <Icon name="rotateCcw" size={16} class="text-accent font-bold" />
+        <div class="flex flex-wrap items-center justify-center gap-8 text-sm text-ink-muted">
+          <Icon name="rotateCcw" size={16} class="text-ink-muted" aria-hidden="true" />
           <span>Cambios 14 días</span>
         </div>
       </div>

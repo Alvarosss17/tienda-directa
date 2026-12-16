@@ -112,7 +112,7 @@ import Icon from './Icon.astro';
     cartTotal.textContent = formatPrice(total);
 
     cartItems.innerHTML = cart.map(item => `
-      <div class="flex gap-3 p-3 bg-bg rounded-xl" data-cart-id="${item.id}">
+      <div class="flex gap-3 p-3 bg-surface rounded-xl" data-cart-id="${item.id}">
         <img src="${item.imagen || '/favicon.svg'}" alt="${item.nombre}" class="w-16 h-16 object-cover rounded-lg bg-accent-muted flex-shrink-0" loading="lazy">
         <div class="flex-1 min-w-0">
           <h4 class="heading-6 truncate">${item.nombre}</h4>

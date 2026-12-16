@@ -5,7 +5,8 @@ export const prerender = false;
 import { initWebpayTransaction, getWebpayFormUrl } from '../../lib/payment/webpay';
 import { initMachPayment, getMachPaymentUrl } from '../../lib/payment/mach';
 import { sendOrderConfirmationEmail } from '../../lib/email';
-import { saveOrder, getOrdersByEmail, updateOrderStatus, updateOrderPayment } from '../../lib/orders';
+import { saveOrder, getOrder, getOrdersByEmail, getOrderByIdempotencyKey, updateOrderStatus, updateOrderPayment } from '../../lib/orders';
+import { checkRateLimit, getClientIp, RATE_LIMITS } from '../../lib/rate-limit';
 import type { CartItem } from '../../lib/cart-calc';
 
 const SHIPPING_FREE_THRESHOLD = 30000;
@@ -35,31 +36,6 @@ const PHONE_REGEX = /^\+56\s?9\s?\d{8}$/;
 
 const BASE_URL = import.meta.env.PUBLIC_SITE_URL || 'http://localhost:4321';
 
-// Rate limiting simple en memoria (por IP y por email)
-const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minuto
-const RATE_LIMIT_MAX_REQUESTS = 10; // 10 requests por ventana
-const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
-
-function rateLimit(key: string): boolean {
-  const now = Date.now();
-  const entry = rateLimitMap.get(key);
-  if (!entry || now > entry.resetAt) {
-    rateLimitMap.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    return true;
-  }
-  if (entry.count >= RATE_LIMIT_MAX_REQUESTS) {
-    return false;
-  }
-  entry.count++;
-  return true;
-}
-
-function getClientIp(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  return 'unknown';
-}
-
 function redactPII(cliente: any) {
   return {
     nombre: '[redacted]',
@@ -80,11 +56,12 @@ export const GET: APIRoute = async ({ url }) => {
       headers: { 'Content-Type': 'application/json' },
     });
   }
-  // Rate limiting por email en consulta de órdenes
-  if (!rateLimit(`email-query:${email.toLowerCase()}`)) {
+  // Rate limiting por email en consulta de órdenes (KV)
+  const rl = await checkRateLimit(`email:${email.toLowerCase()}`, RATE_LIMITS.orderQuery);
+  if (!rl.allowed) {
     return new Response(JSON.stringify({ success: false, error: 'Demasiadas solicitudes. Intenta de nuevo más tarde.' }), {
       status: 429,
-      headers: { 'Content-Type': 'application/json', 'Retry-After': '60' },
+      headers: { 'Content-Type': 'application/json', 'Retry-After': String(rl.retryAfter || 60) },
     });
   }
   const orders = await getOrdersByEmail(email);
@@ -95,12 +72,13 @@ export const GET: APIRoute = async ({ url }) => {
 };
 
 export const POST: APIRoute = async ({ request }) => {
-  // Rate limiting por IP
+  // Rate limiting por IP (KV)
   const ip = getClientIp(request);
-  if (!rateLimit(`ip:${ip}`)) {
+  const rlIp = await checkRateLimit(`ip:${ip}`, RATE_LIMITS.orderCreate);
+  if (!rlIp.allowed) {
     return new Response(JSON.stringify({ success: false, error: 'Demasiadas solicitudes. Intenta de nuevo más tarde.' }), {
       status: 429,
-      headers: { 'Content-Type': 'application/json', 'Retry-After': '60' },
+      headers: { 'Content-Type': 'application/json', 'Retry-After': String(rlIp.retryAfter || 60) },
     });
   }
 
@@ -113,12 +91,13 @@ export const POST: APIRoute = async ({ request }) => {
       pago: 'webpay' | 'mach' | 'transferencia';
     };
 
-    // Rate limiting por email (para evitar enumeración y spam)
+    // Rate limiting por email (para evitar enumeración y spam) - KV
     if (cliente?.email) {
-      if (!rateLimit(`email:${cliente.email.toLowerCase()}`)) {
+      const rlEmail = await checkRateLimit(`email:${cliente.email.toLowerCase()}`, RATE_LIMITS.orderCreate);
+      if (!rlEmail.allowed) {
         return new Response(JSON.stringify({ success: false, error: 'Demasiadas solicitudes. Intenta de nuevo más tarde.' }), {
           status: 429,
-          headers: { 'Content-Type': 'application/json', 'Retry-After': '60' },
+          headers: { 'Content-Type': 'application/json', 'Retry-After': String(rlEmail.retryAfter || 60) },
         });
       }
     }
@@ -162,6 +141,24 @@ export const POST: APIRoute = async ({ request }) => {
     const ordenId = 'ORD-' + crypto.randomUUID().replace(/-/g, '').slice(0, 16).toUpperCase();
     const fecha = new Date().toISOString();
 
+    // Idempotency key from cart + cliente + pago
+    const idempotencyKey = await crypto.subtle.digest('SHA-256',
+      new TextEncoder().encode(JSON.stringify({ items, cliente, pago }))
+    ).then(buf => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32));
+
+    // Check for existing order with same idempotency key
+    const existing = await getOrderByIdempotencyKey(idempotencyKey);
+    if (existing) {
+      console.log('Duplicate order detected (same idempotency key), returning existing:', existing.ordenId);
+      return new Response(JSON.stringify({
+        success: true,
+        ordenId: existing.ordenId,
+        redirectUrl: existing.pago === 'webpay' || existing.pago === 'mach' ? null : null,
+        message: 'Pedido ya procesado',
+        token: existing.token,
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
+
     const order = {
       ordenId,
       fecha,
@@ -172,25 +169,8 @@ export const POST: APIRoute = async ({ request }) => {
       shipping,
       total,
       estado: 'pendiente' as const,
+      idempotencyKey,
     };
-
-    // Idempotency key from cart + cliente + pago
-    const idempotencyKey = await crypto.subtle.digest('SHA-256',
-      new TextEncoder().encode(JSON.stringify({ items, cliente, pago }))
-    ).then(buf => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32));
-
-    // Check for existing order with same idempotency key
-    const existing = await getOrdersByEmail(cliente.email);
-    const duplicate = existing.find(o => o.token === idempotencyKey);
-    if (duplicate) {
-      console.log('Duplicate order detected, returning existing:', duplicate.ordenId);
-      return new Response(JSON.stringify({
-        success: true,
-        ordenId: duplicate.ordenId,
-        redirectUrl: duplicate.pago === 'webpay' || duplicate.pago === 'mach' ? null : null,
-        message: 'Pedido ya procesado',
-      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
-    }
 
     // Save order to DB BEFORE initiating payment
     await saveOrder(order);

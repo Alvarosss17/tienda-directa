@@ -1,26 +1,11 @@
 import type { APIRoute } from 'astro';
 import { sendNewsletterConfirmationEmail } from '../../lib/email';
 import { saveSubscription, confirmSubscription } from '../../lib/newsletter';
+import { checkRateLimit, getClientIp, RATE_LIMITS } from '../../lib/rate-limit';
 
 export const prerender = false;
 
 const BASE_URL = import.meta.env.PUBLIC_SITE_URL || 'http://localhost:4321';
-
-const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
-const RATE_LIMIT_MAX = 5;
-const RATE_LIMIT_WINDOW = 60 * 1000;
-
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const entry = rateLimitMap.get(ip);
-  if (!entry || now > entry.resetAt) {
-    rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW });
-    return true;
-  }
-  if (entry.count >= RATE_LIMIT_MAX) return false;
-  entry.count++;
-  return true;
-}
 
 function makeToken(): string {
   const buf = crypto.getRandomValues(new Uint8Array(32));
@@ -28,11 +13,12 @@ function makeToken(): string {
 }
 
 export const POST: APIRoute = async ({ request }) => {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
-  if (!checkRateLimit(ip)) {
+  const ip = getClientIp(request);
+  const rl = await checkRateLimit(`ip:${ip}`, RATE_LIMITS.newsletter);
+  if (!rl.allowed) {
     return new Response(JSON.stringify({ error: 'Demasiadas solicitudes. Intenta de nuevo más tarde.' }), {
       status: 429,
-      headers: { 'Content-Type': 'application/json', 'Retry-After': '60' },
+      headers: { 'Content-Type': 'application/json', 'Retry-After': String(rl.retryAfter || 60) },
     });
   }
 

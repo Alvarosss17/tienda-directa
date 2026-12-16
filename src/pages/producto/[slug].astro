@@ -111,19 +111,19 @@ const PLACEHOLDERS: Record<string, string> = {
 
   <nav class="container py-4" aria-label="Breadcrumb">
     <ol class="flex items-center gap-2 text-sm text-ink-muted" role="list">
-      <li><a href="/" class="hover:text-accent transition-colors">Inicio</a></li>
+      <li><a href="/" class="hover:text-ink-muted transition-colors">Inicio</a></li>
       <li><Icon name="chevronRight" size={14} class="font-bold" /></li>
-      <li><a href="/catalogo" class="hover:text-accent transition-colors">Catálogo</a></li>
+      <li><a href="/catalogo" class="hover:text-ink-muted transition-colors">Catálogo</a></li>
       <li><Icon name="chevronRight" size={14} class="font-bold" /></li>
       <li aria-current="page" class="text-ink truncate max-w-xs">{nombre}</li>
     </ol>
   </nav>
 
-  <section class="section bg-bg" aria-labelledby="producto-title">
+  <section class="section" aria-labelledby="producto-title">
     <div class="container">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        <div class="reveal">
-          <div class="aspect-square bg-accent-muted rounded-2xl overflow-hidden relative mb-6">
+        <div>
+          <div class="aspect-square bg-surface rounded-2xl overflow-hidden relative mb-6">
             {imagenes.length > 0 ? (
               <img
                 src={imagenes[0]}
@@ -134,15 +134,15 @@ const PLACEHOLDERS: Record<string, string> = {
                 decoding="async"
               />
             ) : (
-              <div class="w-full h-full flex items-center justify-center text-9xl">📦</div>
+              <div class="w-full h-full flex items-center justify-center text-ink-muted/30">—</div>
             )}
             {badge && (
-              <span class="absolute top-4 left-4 px-3 py-1 text-sm font-semibold bg-accent text-white rounded-lg">
+              <span class="absolute top-4 left-4 px-3 py-1 text-sm font-semibold bg-surface text-ink rounded-lg border border-border">
                 {badge}
               </span>
             )}
-            <span class="absolute bottom-4 right-4 px-3 py-1 text-sm font-medium bg-black/70 text-white rounded-lg">
-              {material} · {categoria === 'resina' ? '💎 Resina' : '🧱 Filamento'}
+            <span class="absolute bottom-4 right-4 px-3 py-1 text-sm font-medium bg-surface text-ink rounded-lg border border-border">
+              {material} · {categoria === 'resina' ? 'Resina' : 'Filamento'}
             </span>
           </div>
 
@@ -161,9 +161,9 @@ const PLACEHOLDERS: Record<string, string> = {
           )}
         </div>
 
-        <div class="reveal space-y-6" style="transition-delay: 150ms">
+        <div class="space-y-6">
           <header>
-            <p class="caption-1 text-accent uppercase tracking-wider mb-2">{categoria === 'resina' ? '💎 Resina' : '🧱 Filamento'} · {material}</p>
+            <p class="caption-1 text-ink-muted mb-2">{categoria === 'resina' ? 'Resina' : 'Filamento'} · {material}</p>
             <h1 id="producto-title" class="heading-4 text-balance">{nombre}</h1>
             <p class="body-3 text-ink-muted text-pretty mt-3">{descripcion}</p>
           </header>
@@ -218,20 +218,20 @@ const PLACEHOLDERS: Record<string, string> = {
           </button>
 
           <p class="caption-2 text-ink-muted text-center sm:text-left">
-            <Icon name="truck" size={14} class="text-accent font-bold inline mr-1" /> Envío gratis desde $30.000 · Entrega 24 h en Santiago
+            <Icon name="truck" size={14} class="text-ink-muted font-bold inline mr-1" /> Envío gratis desde $30.000 · Entrega 24 h en Santiago
           </p>
 
           <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-border">
             <div class="flex items-center gap-2 caption-2 text-ink-muted">
-              <Icon name="rotateCcw" size={16} class="text-accent font-bold" />
+              <Icon name="rotateCcw" size={16} class="text-ink-muted font-bold" />
               <span>14 días para cambios</span>
             </div>
             <div class="flex items-center gap-2 caption-2 text-ink-muted">
-              <Icon name="shieldCheck" size={16} class="text-accent font-bold" />
+              <Icon name="shieldCheck" size={16} class="text-ink-muted font-bold" />
               <span>Garantía de impresión</span>
             </div>
             <div class="flex items-center gap-2 caption-2 text-ink-muted">
-              <Icon name="creditCard" size={16} class="text-accent font-bold" />
+              <Icon name="creditCard" size={16} class="text-ink-muted font-bold" />
               <span>Pago seguro</span>
             </div>
           </div>
@@ -239,7 +239,7 @@ const PLACEHOLDERS: Record<string, string> = {
       </div>
 
       <div class="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-2 reveal space-y-8">
+        <div class="lg:col-span-2 space-y-8">
           <section aria-labelledby="specs-title">
             <h2 id="specs-title" class="heading-4 text-ink mb-4">Especificaciones</h2>
             <dl class="grid grid-cols-1 md:grid-cols-2 gap-4 caption-2">
@@ -257,7 +257,7 @@ const PLACEHOLDERS: Record<string, string> = {
             <ul class="space-y-3" role="list">
               {incluye?.map((item: string) => (
                 <li class="flex items-start gap-3 body-6 text-ink-muted">
-                  <Icon name="check" size={18} class="text-accent font-bold flex-shrink-0 mt-0.5" />
+                  <Icon name="check" size={18} class="text-ink-muted font-bold flex-shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -265,9 +265,9 @@ const PLACEHOLDERS: Record<string, string> = {
           </section>
 
           {material === 'Resina Castable' && (
-            <section class="bg-amber-50 border border-amber-200 rounded-xl p-6" aria-labelledby="castable-title">
+            <section class="bg-surface border border-border rounded-xl p-6" aria-labelledby="castable-title">
               <h2 id="castable-title" class="font-semibold text-ink mb-2 flex items-center gap-2">
-                <Icon name="info" size={18} class="text-amber-600 font-bold" />
+                <Icon name="info" size={18} class="text-ink-muted font-bold" />
                 Importante para fundición
               </h2>
               <p class="text-sm text-amber-800">
@@ -278,7 +278,7 @@ const PLACEHOLDERS: Record<string, string> = {
           )}
         </div>
 
-        <aside class="reveal card card--raised p-6 sticky top-24 space-y-6" style="transition-delay: 300ms">
+        <aside class="card p-6 sticky top-24 space-y-6">
           <h3 class="font-semibold text-ink">¿Necesitas algo a medida?</h3>
           <p class="text-sm text-ink-muted">Subes tu STL, te cotizamos en minutos. Revisión de geometría gratis.</p>
           <a href="/contacto?asunto=personalizado" class="btn btn--outline btn--lg w-full">
@@ -312,9 +312,9 @@ const PLACEHOLDERS: Record<string, string> = {
   </section>
 
   {relatedProducts.length > 0 && (
-    <section class="section bg-bg" aria-labelledby="related-title">
+    <section class="section" aria-labelledby="related-title">
       <div class="container">
-        <header class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <header class="text-center max-w-2xl mx-auto mb-10">
           <h2 id="related-title" class="heading-3 leading-tight text-balance">También te puede interesar</h2>
           <p class="body-3 text-ink-muted text-pretty mt-3">Más piezas en {categoria === 'resina' ? 'resina' : 'filamento'}</p>
         </header>
@@ -323,23 +323,23 @@ const PLACEHOLDERS: Record<string, string> = {
             const placeholder = PLACEHOLDERS[p.data.slug] || '/images/placeholders/generic.svg';
             const isAboveFold = i < 4;
             return (
-              <article class="card card--raised overflow-hidden reveal group" style={`transition-delay: ${i * 50}ms`} role="listitem">
+              <article class="card overflow-hidden group" role="listitem">
                 <a href={`/producto/${p.data.slug}`} class="block">
-                  <div class="aspect-square bg-accent-muted relative overflow-hidden">
+                  <div class="aspect-square bg-surface relative overflow-hidden">
                     <img src={placeholder} alt="" class="absolute inset-0 w-full h-full object-cover" loading={isAboveFold ? 'eager' : 'lazy'} fetchpriority={isAboveFold ? 'high' : undefined} decoding="async" />
                     {p.data.badge && (
-                      <span class="absolute top-3 left-3 px-2 py-1 text-xs font-semibold bg-accent text-white rounded">{p.data.badge}</span>
+                      <span class="absolute top-3 left-3 px-2 py-1 text-xs font-semibold bg-surface text-ink rounded border border-border">{p.data.badge}</span>
                     )}
-                    <span class="absolute bottom-3 right-3 px-2 py-1 text-xs font-medium bg-black/60 text-white rounded">
+                    <span class="absolute bottom-3 right-3 px-2 py-1 text-xs font-medium bg-surface text-ink rounded border border-border">
                       {p.data.categoria === 'resina' ? '💎 Resina' : '🧱 Filamento'}
                     </span>
                   </div>
                   <div class="p-5">
-                    <h3 class="heading-6 text-ink mb-1 line-clamp-1 group-hover:text-accent transition-colors duration-300">{p.data.nombre}</h3>
+                    <h3 class="heading-6 text-ink mb-1 line-clamp-1">{p.data.nombre}</h3>
                     <p class="body-6 text-ink-muted mb-3 line-clamp-2">{p.data.descripcion}</p>
                     <div class="flex items-center justify-between">
                       <span class="heading-5 text-ink">${p.data.precio.toLocaleString('es-CL')}</span>
-                      <Icon name="arrowRight" size={16} class="text-ink-muted group-hover:text-accent transition-colors duration-300 font-bold" />
+                      <Icon name="arrowRight" size={16} class="text-ink-muted font-bold" />
                     </div>
                   </div>
                 </a>
