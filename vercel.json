@@ -1,9 +1,9 @@
 {
   "functions": {
-    "src/pages/**/*.{js,ts,jsx,tsx}": {
+    "**/*.{js,ts,jsx,tsx}": {
       "runtime": "nodejs22.x"
     },
-    "**/*.{js,ts,jsx,tsx}": {
+    "_render": {
       "runtime": "nodejs22.x"
     }
   },
