@@ -62,7 +62,7 @@ export async function checkRateLimit(
 
     if (count >= config.maxRequests) {
       // Get oldest entry to calculate retry-after
-      const oldest = await client.zrange(fullKey, 0, 0, { withScores: true });
+      const oldest = await client.zrange(fullKey, 0, 0, { withScores: true }) as Array<{ score: string }>;
       const oldestTime = oldest.length > 0 ? parseInt(oldest[0].score) : now;
       const retryAfter = Math.ceil((oldestTime + config.windowMs - now) / 1000);
 

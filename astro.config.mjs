@@ -14,17 +14,13 @@ export default defineConfig({
       provider: fontProviders.google(),
       name: 'Geist',
       cssVariable: '--font-geist',
-      options: {
-        variants: [{ weight: 400 }, { weight: 500 }, { weight: 600 }],
-      },
+      weights: [400, 500, 600],
     },
     {
       provider: fontProviders.google(),
       name: 'Geist Mono',
       cssVariable: '--font-geist-mono',
-      options: {
-        variants: [{ weight: 400 }],
-      },
+      weights: [400],
     },
   ],
   vite: {

@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import type { Transporter } from 'nodemailer';
 import type { CartItem } from './cart-calc';
 
 const SMTP_HOST = import.meta.env.SMTP_HOST || process.env.SMTP_HOST || 'smtp.gmail.com';
@@ -8,7 +9,7 @@ const SMTP_PASS = import.meta.env.SMTP_PASS || process.env.SMTP_PASS;
 const EMAIL_FROM = import.meta.env.EMAIL_FROM || process.env.EMAIL_FROM || 'Tienda3D <noreply@tienda3d.cl>';
 const EMAIL_BCC = import.meta.env.EMAIL_BCC || process.env.EMAIL_BCC || '';
 
-let transporter: nodemailer.Transporter | null = null;
+let transporter: Transporter | null = null;
 
 function getTransporter() {
   if (!transporter) {

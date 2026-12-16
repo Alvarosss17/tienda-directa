@@ -1,7 +1,7 @@
-import type { APIMiddleware } from 'astro';
+import type { MiddlewareHandler } from 'astro';
 
 const ADMIN_PATHS = ['/admin', '/admin/', '/api/admin'];
-const IS_PRODUCTION = import.meta.env.PROD === 'true' || import.meta.env.NODE_ENV === 'production';
+const IS_PRODUCTION = import.meta.env.PROD === true || import.meta.env.NODE_ENV === 'production';
 const CSRF_SECRET = import.meta.env.CSRF_SECRET || (!IS_PRODUCTION ? 'dev-secret-change-in-production' : undefined);
 const CSRF_COOKIE = 'csrf_token';
 const SESSION_SECRET = import.meta.env.SESSION_SECRET || import.meta.env.CSRF_SECRET || (!IS_PRODUCTION ? 'dev-secret-change-in-production' : undefined);
@@ -103,7 +103,7 @@ async function validateCsrfToken(request: Request, token: string): Promise<boole
   return sig === expectedHex;
 }
 
-export const onRequest: APIMiddleware = async (context, next) => {
+export const onRequest: MiddlewareHandler = async (context, next) => {
   const { request, url } = context;
   const nonce = makeNonce();
 

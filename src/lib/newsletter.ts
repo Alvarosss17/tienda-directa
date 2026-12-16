@@ -38,7 +38,7 @@ export async function confirmSubscription(token: string): Promise<boolean> {
     WHERE token = ${token} AND confirmed = FALSE
     RETURNING email
   `;
-  return result.rowCount > 0;
+  return (result.rowCount ?? 0) > 0;
 }
 
 export async function isSubscribed(email: string): Promise<boolean> {

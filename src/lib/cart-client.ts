@@ -17,11 +17,11 @@ function validateItem(item: { id: string; precio: number; cantidad: number }) {
 export function loadCart(): CartItem[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    const cart = raw ? JSON.parse(raw) : [];
+    const cart: unknown[] = raw ? JSON.parse(raw) : [];
     // Validate loaded data
-    return cart.filter(item => {
+    return cart.filter((item: unknown): item is CartItem => {
       try {
-        validateItem(item);
+        validateItem(item as { id: string; precio: number; cantidad: number });
         return true;
       } catch {
         return false;
@@ -56,6 +56,18 @@ export interface CartItem {
   precio: number;
   imagen?: string;
   cantidad: number;
+}
+
+// Extend Window for global cart functions
+declare global {
+  interface Window {
+    addToCart: typeof addToCart;
+    updateQuantity: typeof updateQuantity;
+    removeFromCart: typeof removeFromCart;
+    getCart: typeof getCart;
+    formatPrice: typeof formatPrice;
+    calcTotals: typeof calcTotals;
+  }
 }
 
 export function addToCart(item: Omit<CartItem, 'cantidad'> & { cantidad?: number }): void {

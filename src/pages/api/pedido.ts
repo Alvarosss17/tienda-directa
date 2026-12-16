@@ -87,7 +87,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     const { items, cliente, pago } = body as {
       items: Array<{ id: string; nombre: string; precio: number; cantidad: number; imagen?: string }>;
-      cliente: { nombre: string; email: string; telefono: string; region: string; direccion: string; comentarios?: string; marketing?: boolean };
+      cliente: { nombre: string; email: string; telefono: string; region: string; ciudad: string; direccion: string; comentarios?: string; marketing?: boolean };
       pago: 'webpay' | 'mach' | 'transferencia';
     };
 
@@ -111,7 +111,7 @@ export const POST: APIRoute = async ({ request }) => {
     if (!PHONE_REGEX.test(cliente?.telefono || '')) return new Response(JSON.stringify({ success: false, error: 'Teléfono inválido (formato +56 9 XXXX XXXX)' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
     if (!VALID_REGIONS.includes(cliente?.region)) return new Response(JSON.stringify({ success: false, error: 'Región inválida' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
     if (!cliente?.ciudad?.trim()) return new Response(JSON.stringify({ success: false, error: 'Ciudad requerida' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
-    const ciudadKey = cliente.ciudad.trim().toLowerCase().replace(/\s+/g, '-').replace(/[áéíóúñ]/g, (c) => ({ á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ñ: 'n' }[c]));
+    const ciudadKey = cliente.ciudad.trim().toLowerCase().replace(/\s+/g, '-').replace(/[áéíóúñ]/g, (c: string) => ({ á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ñ: 'n' }[c] ?? ''));
     if (!CITIES_BY_REGION[cliente.region]?.includes(ciudadKey)) return new Response(JSON.stringify({ success: false, error: 'Ciudad inválida para la región seleccionada' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
     if (!cliente?.direccion?.trim()) return new Response(JSON.stringify({ success: false, error: 'Dirección requerida' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
     if (!['webpay', 'mach', 'transferencia'].includes(pago)) return new Response(JSON.stringify({ success: false, error: 'Método de pago inválido' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
