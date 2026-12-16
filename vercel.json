@@ -1,4 +1,13 @@
 {
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "astro",
+  "functions": {
+    "src/pages/**/*.{js,ts,jsx,tsx}": {
+      "runtime": "nodejs22.x"
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
