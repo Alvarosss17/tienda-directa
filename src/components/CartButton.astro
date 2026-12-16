@@ -90,9 +90,69 @@ import Icon from './Icon.astro';
     return '$' + price.toLocaleString('es-CL');
   }
 
+  let retries = 0;
+  const MAX_RETRIES = 50; // 5 segundos máximo esperando a cart-v2.js
+
+  function windowReady() {
+    return !!(
+      window.getCart &&
+      window.addToCart &&
+      window.updateQuantity &&
+      window.removeFromCart
+    );
+  }
+
+  function attachItemListeners() {
+    cartItems.querySelectorAll('[data-action="increment"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.closest('[data-cart-id]')?.dataset.cartId;
+        if (id && window.updateQuantity) {
+          const cart = window.getCart();
+          const item = cart.find(i => i.id === id);
+          window.updateQuantity(id, (item?.cantidad || 1) + 1);
+        }
+        renderCart();
+      });
+    });
+
+    cartItems.querySelectorAll('[data-action="decrement"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.closest('[data-cart-id]')?.dataset.cartId;
+        if (id && window.updateQuantity) {
+          const cart = window.getCart();
+          const item = cart.find(i => i.id === id);
+          if (item && item.cantidad > 1) {
+            window.updateQuantity(id, item.cantidad - 1);
+          } else if (item && item.cantidad === 1) {
+            window.removeFromCart(id);
+          }
+        }
+        renderCart();
+      });
+    });
+
+    cartItems.querySelectorAll('[data-action="remove"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.closest('[data-cart-id]')?.dataset.cartId;
+        if (id && window.removeFromCart) {
+          window.removeFromCart(id);
+        }
+        renderCart();
+      });
+    });
+  }
+
   function renderCart() {
+    if (!windowReady()) {
+      if (retries < MAX_RETRIES) {
+        retries++;
+        setTimeout(renderCart, 100);
+      }
+      return;
+    }
+
     try {
-      const cart = window.getCart ? window.getCart() : [];
+      const cart = window.getCart() || [];
       const count = cart.reduce((sum, item) => sum + item.cantidad, 0);
       const subtotal = cart.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
       const shipping = subtotal >= 30000 ? 0 : (subtotal > 0 ? 3900 : 0);
@@ -131,32 +191,12 @@ import Icon from './Icon.astro';
         </div>
       `).join('');
 
-      cartItems.querySelectorAll('[data-action="increment"]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.closest('[data-cart-id]')?.dataset.cartId;
-          if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) + 1);
-          renderCart();
-        });
-      });
-
-      cartItems.querySelectorAll('[data-action="decrement"]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.closest('[data-cart-id]')?.dataset.cartId;
-          if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) - 1);
-          renderCart();
-        });
-      });
-
-      cartItems.querySelectorAll('[data-action="remove"]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.closest('[data-cart-id]')?.dataset.cartId;
-          if (id && window.removeFromCart) window.removeFromCart(id);
-          renderCart();
-        });
-      });
+      attachItemListeners();
     } catch {
-      setTimeout(renderCart, 100);
-      return;
+      if (retries < MAX_RETRIES) {
+        retries++;
+        setTimeout(renderCart, 100);
+      }
     }
   }
 
