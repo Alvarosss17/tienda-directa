@@ -10,20 +10,6 @@ export default defineConfig({
   output: 'server',
   adapter: vercel(),
   integrations: [sitemap()],
-  fonts: [
-    {
-      provider: 'google',
-      name: 'Geist',
-      cssVariable: '--font-geist',
-      weights: [400, 500, 600],
-    },
-    {
-      provider: 'google',
-      name: 'Geist Mono',
-      cssVariable: '--font-geist-mono',
-      weights: [400],
-    },
-  ],
   vite: {
     plugins: [tailwindcss()],
   },
