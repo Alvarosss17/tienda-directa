@@ -21,6 +21,7 @@
     "@upstash/redis": "^1.41.1",
     "@vercel/kv": "^3.0.0",
     "@vercel/postgres": "^0.10.0",
+    "@vercel/speed-insights": "^1.1.0",
     "astro": "^7.3.5",
     "nodemailer": "^10.6.6",
     "sharp": "^0.35.5",
