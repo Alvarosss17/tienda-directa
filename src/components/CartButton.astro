@@ -93,67 +93,67 @@ import Icon from './Icon.astro';
   function renderCart() {
     try {
       const cart = window.getCart ? window.getCart() : [];
-    const count = cart.reduce((sum, item) => sum + item.cantidad, 0);
-    const subtotal = cart.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
-    const shipping = subtotal >= 30000 ? 0 : (subtotal > 0 ? 3900 : 0);
-    const total = subtotal + shipping;
+      const count = cart.reduce((sum, item) => sum + item.cantidad, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
+      const shipping = subtotal >= 30000 ? 0 : (subtotal > 0 ? 3900 : 0);
+      const total = subtotal + shipping;
 
-    cartCount.textContent = count > 99 ? '99+' : count.toString();
-    cartCount.style.display = count > 0 ? 'flex' : 'none';
+      cartCount.textContent = count > 99 ? '99+' : count.toString();
+      cartCount.style.display = count > 0 ? 'flex' : 'none';
 
-    if (cart.length === 0) {
-      cartEmpty.style.display = 'block';
-      cartFooter.classList.add('hidden');
-      return;
-    }
+      if (cart.length === 0) {
+        cartEmpty.style.display = 'block';
+        cartFooter.classList.add('hidden');
+        return;
+      }
 
-    cartEmpty.style.display = 'none';
-    cartFooter.classList.remove('hidden');
-    cartSubtotal.textContent = formatPrice(subtotal);
-    cartShipping.textContent = shipping === 0 ? 'Gratis' : formatPrice(shipping);
-    cartTotal.textContent = formatPrice(total);
+      cartEmpty.style.display = 'none';
+      cartFooter.classList.remove('hidden');
+      cartSubtotal.textContent = formatPrice(subtotal);
+      cartShipping.textContent = shipping === 0 ? 'Gratis' : formatPrice(shipping);
+      cartTotal.textContent = formatPrice(total);
 
-    cartItems.innerHTML = cart.map(item => `
-      <div class="flex gap-3 p-3 bg-surface rounded-xl" data-cart-id="${item.id}">
-        <img src="${item.imagen || '/favicon.svg'}" alt="${item.nombre}" class="w-16 h-16 object-cover rounded-lg bg-accent-muted flex-shrink-0" loading="lazy">
-        <div class="flex-1 min-w-0">
-          <h4 class="heading-6 truncate">${item.nombre}</h4>
-          <p class="caption-2 text-ink-muted">${formatPrice(item.precio)} c/u</p>
-          <div class="flex items-center gap-2 mt-2">
-            <button class="btn btn--outline btn--sm px-2 py-1 button-sm" data-action="decrement" aria-label="Disminuir">−</button>
-            <span class="heading-6 text-ink w-8 text-center">${item.cantidad}</span>
-            <button class="btn btn--outline btn--sm px-2 py-1 button-sm" data-action="increment" aria-label="Aumentar">+</button>
-            <button class="btn btn--outline btn--sm ml-auto text-ink-muted hover:text-red-500 button-sm" data-action="remove" aria-label="Eliminar">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
+      cartItems.innerHTML = cart.map(item => `
+        <div class="flex gap-3 p-3 bg-surface rounded-xl" data-cart-id="${item.id}">
+          <img src="${item.imagen || '/favicon.svg'}" alt="${item.nombre}" class="w-16 h-16 object-cover rounded-lg bg-accent-muted flex-shrink-0" loading="lazy">
+          <div class="flex-1 min-w-0">
+            <h4 class="heading-6 truncate">${item.nombre}</h4>
+            <p class="caption-2 text-ink-muted">${formatPrice(item.precio)} c/u</p>
+            <div class="flex items-center gap-2 mt-2">
+              <button class="btn btn--outline btn--sm px-2 py-1 button-sm" data-action="decrement" aria-label="Disminuir">−</button>
+              <span class="heading-6 text-ink w-8 text-center">${item.cantidad}</span>
+              <button class="btn btn--outline btn--sm px-2 py-1 button-sm" data-action="increment" aria-label="Aumentar">+</button>
+              <button class="btn btn--outline btn--sm ml-auto text-ink-muted hover:text-red-500 button-sm" data-action="remove" aria-label="Eliminar">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    `).join('');
+      `).join('');
 
-    cartItems.querySelectorAll('[data-action="increment"]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.closest('[data-cart-id]')?.dataset.cartId;
-        if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) + 1);
-        renderCart();
+      cartItems.querySelectorAll('[data-action="increment"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.closest('[data-cart-id]')?.dataset.cartId;
+          if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) + 1);
+          renderCart();
+        });
       });
-    });
 
-    cartItems.querySelectorAll('[data-action="decrement"]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.closest('[data-cart-id]')?.dataset.cartId;
-        if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) - 1);
-        renderCart();
+      cartItems.querySelectorAll('[data-action="decrement"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.closest('[data-cart-id]')?.dataset.cartId;
+          if (id && window.updateQuantity) window.updateQuantity(id, (window.getCart?.().find(i => i.id === id)?.cantidad || 1) - 1);
+          renderCart();
+        });
       });
-    });
 
-    cartItems.querySelectorAll('[data-action="remove"]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.closest('[data-cart-id]')?.dataset.cartId;
-        if (id && window.removeFromCart) window.removeFromCart(id);
-        renderCart();
+      cartItems.querySelectorAll('[data-action="remove"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.closest('[data-cart-id]')?.dataset.cartId;
+          if (id && window.removeFromCart) window.removeFromCart(id);
+          renderCart();
+        });
       });
-    });
     } catch {
       setTimeout(renderCart, 100);
       return;
