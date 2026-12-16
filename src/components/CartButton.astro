@@ -55,7 +55,7 @@ import Icon from './Icon.astro';
   </div>
 </div>
 
-<script>
+<script type="module">
   const cartButton = document.getElementById('cart-button');
   const cartDropdown = document.getElementById('cart-dropdown');
   const cartClose = document.getElementById('cart-close');
@@ -91,7 +91,8 @@ import Icon from './Icon.astro';
   }
 
   function renderCart() {
-    const cart = window.getCart?.() || [];
+    try {
+      const cart = window.getCart ? window.getCart() : [];
     const count = cart.reduce((sum, item) => sum + item.cantidad, 0);
     const subtotal = cart.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
     const shipping = subtotal >= 30000 ? 0 : (subtotal > 0 ? 3900 : 0);
@@ -153,6 +154,10 @@ import Icon from './Icon.astro';
         renderCart();
       });
     });
+    } catch {
+      setTimeout(renderCart, 100);
+      return;
+    }
   }
 
   window.addEventListener('cart:updated', renderCart);
