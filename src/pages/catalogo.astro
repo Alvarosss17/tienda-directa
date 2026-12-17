@@ -124,12 +124,12 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
         <button class={`btn btn--outline btn--sm ${sort === 'destacado' ? 'btn--primary' : ''}`} aria-pressed={sort === 'destacado'} data-sort="destacado">Más vendidos</button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" role="list">
+      <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" role="list">
         {filtered.map((producto, i) => {
           const placeholder = PLACEHOLDERS[producto.data.slug] || '/images/placeholders/generic.svg';
           const isAboveFold = i < 4; // First row on xl (4), first 2 rows on lg (3), first row on sm (2)
           return (
-            <article class="card overflow-hidden group" role="listitem" data-categoria={producto.data.categoria}>
+            <article class="card overflow-hidden group p-3 lg:p-10" role="listitem" data-categoria={producto.data.categoria}>
               <a href={`/producto/${producto.data.slug}`} class="block">
                 <div class="aspect-square relative overflow-hidden">
                   <img src={placeholder} alt="" class="absolute inset-0 w-full h-full object-cover" loading={isAboveFold ? 'eager' : 'lazy'} fetchpriority={isAboveFold ? 'high' : undefined} decoding="async" />
@@ -140,8 +140,8 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
                     {producto.data.categoria === 'resina' ? 'Resina' : 'Filamento'}
                   </span>
                 </div>
-                <div class="p-6">
-                  <h3 class="heading-6 text-ink mb-1 line-clamp-1">{producto.data.nombre}</h3>
+                <div class="p-3 lg:p-6">
+                  <h3 class="heading-6 text-ink mb-1 line-clamp-2">{producto.data.nombre}</h3>
                   <p class="body-6 text-ink-muted mb-3 line-clamp-2">{producto.data.descripcion}</p>
                   <div class="flex items-center justify-between">
                     <span class="heading-5 text-ink">${producto.data.precio.toLocaleString('es-CL')}</span>
