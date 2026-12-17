@@ -83,16 +83,17 @@ const proofItems = [
 
           {peekProductos.length > 0 && (
             <div
-              class="carousel-wrap overflow-x-auto snap-x flex gap-4 pb-4 -mx-4 px-4 mt-8 md:hidden"
+              class="carousel-wrap overflow-x-auto snap-x flex gap-4 pb-4 -mx-4 px-4 mt-8"
               aria-label="Más productos destacados"
               role="region"
+              data-carousel-wrap
             >
               {peekProductos.map((p, i) => {
                 const img = (p.data.imagenes ?? [])[0] ?? '/images/placeholders/generic.svg';
                 return (
                   <div
-                    class="carousel-slide flex-shrink-0 w-[85%] snap-center"
-                    style="flex: 0 0 85%;"
+                    class="carousel-slide flex-shrink-0 w-full sm:w-[45%] md:w-[30%] snap-center"
+                    style="flex: 0 0 100%; min-width: 280px;"
                   >
                     <article class="flex flex-col h-full p-4">
                       {p.data.badge && (
@@ -173,7 +174,7 @@ const proofItems = [
   {destacados.length > 1 && (
     <script nonce={cspNonce}>
       const carousel = document.getElementById('hero-carousel');
-      const wrap = carousel?.querySelector('.carousel-wrap');
+      const wrap = carousel?.querySelector('[data-carousel-wrap]');
       const prevBtn = document.getElementById('carousel-prev');
       const nextBtn = document.getElementById('carousel-next');
       const progressItems = carousel?.querySelectorAll('.carousel-progress-item');
