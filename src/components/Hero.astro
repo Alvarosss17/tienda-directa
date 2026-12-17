@@ -67,7 +67,7 @@ const proofItems = [
                       <img
                         src={img}
                         alt={p.data.nombre}
-                        class="w-full h-56 object-cover rounded-md mb-3"
+                        class="w-full aspect-[4/3] object-cover rounded-md mb-3"
                         loading="lazy"
                       />
                       <h3 class="heading-5 mb-1">{p.data.nombre}</h3>
@@ -90,28 +90,30 @@ const proofItems = [
               <>
                 <button
                   type="button"
-                  class="carousel-btn absolute left-3 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-ink/25 hover:bg-ink/35 transition-colors"
+                  class="carousel-btn absolute left-0 md:left-[-60px] top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-surface-raised/90 hover:bg-surface ring-1 ring-border hover:ring-ink/20 text-ink shadow-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 hidden md:flex"
                   aria-label="Producto anterior"
                   id="carousel-prev"
                 >
-                  <Icon name="chevronLeft" size={18} class="text-ink" />
+                  <Icon name="chevronLeft" size={20} class="text-ink" />
                 </button>
                 <button
                   type="button"
-                  class="carousel-btn absolute right-3 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-ink/25 hover:bg-ink/35 transition-colors"
+                  class="carousel-btn absolute right-0 md:right-[-60px] top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-surface-raised/90 hover:bg-surface ring-1 ring-border hover:ring-ink/20 text-ink shadow-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 hidden md:flex"
                   aria-label="Producto siguiente"
                   id="carousel-next"
                 >
-                  <Icon name="chevronRight" size={18} class="text-ink" />
+                  <Icon name="chevronRight" size={20} class="text-ink" />
                 </button>
 
-                <div class="carousel-dots flex justify-center gap-2 mt-6" id="carousel-dots">
+                <div class="carousel-progress flex justify-center gap-1.5 mt-6" id="carousel-progress" role="tablist" aria-label="Progreso del carrusel">
                   {destacados.map((_, i) => (
                     <button
                       type="button"
-                      class={`carousel-dot w-2 h-2 rounded-full transition-colors ${i === 0 ? 'bg-ink' : 'bg-ink-muted/40'}`}
+                      role="tab"
+                      aria-selected={i === 0}
                       aria-label={`Diapositiva ${i + 1}`}
-                      data-slide={i}
+                      class={`carousel-progress-item w-6 h-1 rounded transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${i === 0 ? 'bg-ink' : 'bg-ink-muted/40'}`}
+                      data-index={i}
                     ></button>
                   ))}
                 </div>
@@ -126,39 +128,58 @@ const proofItems = [
   {destacados.length > 1 && (
     <script nonce={cspNonce}>
       const track = document.getElementById('carousel-track');
-      const dots = document.querySelectorAll('.carousel-dot');
+      const progressItems = document.querySelectorAll('.carousel-progress-item');
       const prevBtn = document.getElementById('carousel-prev');
       const nextBtn = document.getElementById('carousel-next');
+      const wrap = document.querySelector('.carousel-wrap');
       let index = 0;
+      let autoSlideTimer = null;
+      let isPaused = false;
 
-      function updateCarousel() {
-        if (!track) return;
-        track.style.transform = `translateX(-${index * 100}%)`;
-        dots.forEach((dot, i) => {
-          dot.classList.toggle('bg-ink', i === index);
-          dot.classList.toggle('bg-ink-muted/40', i !== index);
+      function updateProgress(activeIndex) {
+        progressItems?.forEach((item, i) => {
+          const isActive = i === activeIndex;
+          item.classList.toggle('bg-ink', isActive);
+          item.classList.toggle('bg-ink-muted/40', !isActive);
+          item.setAttribute('aria-selected', isActive.toString());
         });
       }
 
       function moveCarousel(step) {
-        index = (index + step + dots.length) % dots.length;
-        updateCarousel();
+        index = (index + step + progressItems.length) % progressItems.length;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        updateProgress(index);
       }
 
-      prevBtn?.addEventListener('click', () => moveCarousel(-1));
-      nextBtn?.addEventListener('click', () => moveCarousel(1));
-
-      dots.forEach((dot, i) => {
-        dot.addEventListener('click', () => {
+      // Progress indicator clicks
+      progressItems?.forEach((item, i) => {
+        item.addEventListener('click', () => {
           index = i;
-          updateCarousel();
+          track.style.transform = `translateX(-${index * 100}%)`;
+          updateProgress(index);
         });
       });
 
-      setInterval(() => {
-        index = (index + 1) % dots.length;
-        updateCarousel();
-      }, 5000);
+      // Arrow buttons
+      prevBtn?.addEventListener('click', () => moveCarousel(-1));
+      nextBtn?.addEventListener('click', () => moveCarousel(1));
+
+      // Pause autoplay on hover/focus
+      wrap?.addEventListener('mouseenter', () => { isPaused = true; });
+      wrap?.addEventListener('mouseleave', () => { isPaused = false; });
+      wrap?.addEventListener('focusin', () => { isPaused = true; });
+      wrap?.addEventListener('focusout', () => { isPaused = false; });
+
+      // Auto-slide with pause support
+      function startAutoSlide() {
+        autoSlideTimer = setInterval(() => {
+          if (!isPaused) {
+            moveCarousel(1);
+          }
+        }, 5000);
+      }
+
+      startAutoSlide();
     </script>
   )}
 </section>
