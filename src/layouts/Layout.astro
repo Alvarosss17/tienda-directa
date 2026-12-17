@@ -83,7 +83,7 @@ const cspNonce = Astro.locals.cspNonce;
   </head>
   <body class="min-h-svh overflow-x-clip">
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
-    {header && <Header />}
+    {header && <Header cspNonce={cspNonce} />}
     <main id="contenido" class="outline-none">
       <slot />
     </main>

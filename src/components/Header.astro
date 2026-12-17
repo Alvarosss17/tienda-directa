@@ -3,6 +3,12 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import CartButton from './CartButton.astro';
 
+interface Props {
+  cspNonce?: string;
+}
+
+const { cspNonce } = Astro.props;
+
 const navLinks = [
   { href: '/', label: 'Inicio' },
   { href: '/sobre-nosotros', label: 'Nosotros' },
@@ -26,7 +32,7 @@ const navLinks = [
       </ul>
     )}
     <div class="flex items-center gap-4 hidden sm:flex">
-      <CartButton />
+      <CartButton cspNonce={cspNonce} />
       <a href="/contacto" class="btn btn--primary btn--md min-w-[170px] justify-center whitespace-nowrap button-md">
         <Icon name="phone" size={20} /> Contacto
         <Icon name="arrowRight" size={16} class="ml-1" />
