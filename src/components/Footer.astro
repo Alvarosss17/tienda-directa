@@ -53,30 +53,36 @@ const social = [
           ))}
         </div>
       </div>
-      <nav aria-label="Empresa">
-        <h3 class="heading-5 mb-4">Empresa</h3>
-        <ul class="space-y-2 body-6 text-ink text-pretty">
-          {footerLinks.empresa.map((link) => (
-            <li><a href={link.href} class="hover:text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
-          ))}
-        </ul>
-      </nav>
-      <nav aria-label="Ayuda">
-        <h3 class="heading-5 mb-4">Ayuda</h3>
-        <ul class="space-y-2 body-6 text-ink text-pretty">
-          {footerLinks.ayuda.map((link) => (
-            <li><a href={link.href} class="hover:text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
-          ))}
-        </ul>
-      </nav>
-      <nav aria-label="Legal">
-        <h3 class="heading-5 mb-4">Legal</h3>
-        <ul class="space-y-2 body-6 text-ink text-pretty">
-          {footerLinks.legal.map((link) => (
-            <li><a href={link.href} class="hover:text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
-          ))}
-        </ul>
-      </nav>
+
+      <div class="md:col-span-2">
+        <div class="grid grid-cols-3 gap-6">
+          <nav aria-label="Empresa">
+            <h3 class="heading-5 mb-4">Empresa</h3>
+            <ul class="space-y-2 body-6 text-ink text-pretty">
+              {footerLinks.empresa.map((link) => (
+                <li><a href={link.href} class="hover:text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Ayuda">
+            <h3 class="heading-5 mb-4">Ayuda</h3>
+            <ul class="space-y-2 body-6 text-ink text-pretty">
+              {footerLinks.ayuda.map((link) => (
+                <li><a href={link.href} class="hover:text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Legal">
+            <h3 class="heading-5 mb-4">Legal</h3>
+            <ul class="space-y-2 body-6 text-ink text-pretty">
+              {footerLinks.legal.map((link) => (
+                <li><a href={link.href} class="hover:text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
+
       <div class="md:col-span-2">
         <h3 class="heading-5 mb-4">Suscríbete</h3>
         <p class="body-6 text-ink text-pretty mb-3">Ofertas exclusivas y novedades. Sin spam.</p>
