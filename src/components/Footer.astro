@@ -37,7 +37,7 @@ const social = [
 ];
 ---
 
-<footer class="border-t border-border bg-surface" role="contentinfo">
+<footer class="border-t border-border" role="contentinfo">
   <div class="max-w-7xl mx-auto px-6 py-28 pb-40">
     <div class="grid grid-cols-1 md:grid-cols-6 gap-8 md:gap-10 mb-12 md:mb-14">
       <div class="md:col-span-2">
@@ -47,7 +47,7 @@ const social = [
         </p>
         <div class="mt-6 flex gap-4">
           {social.map((s) => (
-            <a href={s.href} class="icon p-2 text-ink-muted hover:text-ink-muted rounded-lg bg-surface-raised transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-label={s.label} target="_blank" rel="noopener noreferrer">
+            <a href={s.href} class="icon p-2 text-ink-muted hover:text-ink transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-label={s.label} target="_blank" rel="noopener noreferrer">
               <Icon name={s.icon} size={20} class="font-bold" />
             </a>
           ))}
