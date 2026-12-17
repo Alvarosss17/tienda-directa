@@ -110,6 +110,8 @@ const PLACEHOLDERS: Record<string, string> = {
   'prototipo-funcional': '/images/placeholders/prototype.svg',
   'miniatura-mago': '/images/placeholders/miniature.svg',
 };
+
+const productImage = imagenes[0] || PLACEHOLDERS[slug] || '/favicon.svg';
 ---
 
 <Layout
@@ -221,7 +223,7 @@ const PLACEHOLDERS: Record<string, string> = {
             data-slug={slug}
             data-nombre={nombre}
             data-precio={precio}
-            data-imagen={imagenes[0] || ''}
+            data-imagen={productImage}
           >
             <Icon name="shoppingBag" size={20} class="font-bold" />
             Añadir al carrito
