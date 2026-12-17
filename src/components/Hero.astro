@@ -1,5 +1,11 @@
 ---
 import Icon from './Icon.astro';
+import { getCollection } from 'astro:content';
+
+const productos = await getCollection('productos');
+const destacados = productos
+  .filter((p) => p.data.destacado)
+  .sort((a, b) => (a.data.orden ?? 0) - (b.data.orden ?? 0));
 
 const proofItems = [
   { icon: 'truck', label: 'Entrega 24 h' },
@@ -32,8 +38,114 @@ const proofItems = [
         </div>
       </div>
       <div class="max-w-none">
-        <img src="/images/hero-scene.webp" alt="Impresora 3D fabricando una miniatura en el taller" class="w-full h-auto block rounded-xl shadow-lg" loading="eager" />
+        <div class="relative group">
+          <div
+            class="carousel-wrap overflow-hidden rounded-xl shadow-lg border border-border"
+            aria-label="Productos destacados"
+          >
+            <div
+              class="carousel-track flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              id="carousel-track"
+            >
+              {destacados.map((p) => {
+                const img = (p.data.imagenes ?? [])[0] ?? '/images/placeholders/generic.svg';
+                return (
+                  <div
+                    class="carousel-slide flex-shrink-0 w-full md:w-[45%] shrink-0"
+                    style="flex: 0 0 100%;"
+                  >
+                    <article class="flex flex-col h-full p-6 bg-surface rounded-lg border border-border hover:border-ink-muted transition-colors duration-300">
+                      {p.data.badge && (
+                        <span class="caption-3 text-ink-muted mb-2 uppercase tracking-wider font-semibold">{p.data.badge}</span>
+                      )}
+                      <img
+                        src={img}
+                        alt={p.data.nombre}
+                        class="w-full h-48 object-cover rounded-md mb-3"
+                        loading="lazy"
+                      />
+                      <h3 class="heading-5 mb-1">{p.data.nombre}</h3>
+                      <p class="body-5 text-ink-muted mb-3">{p.data.descripcion}</p>
+                      <div class="mt-auto flex items-baseline gap-2">
+                        <span class="heading-6 font-semibold">$ {p.data.precio.toLocaleString('es-CL')}</span>
+                        <a
+                          href={`/producto/${p.data.slug}`}
+                          class="ml-auto caption-3 text-ink underline decoration-1 decoration-ink-muted hover:text-ink"
+                          >Ver producto</a
+                        >
+                      </div>
+                    </article>
+                  </div>
+                );
+              })}
+            </div>
+
+            {destacados.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  class="carousel-btn absolute left-3 top-1/2 -translate-y-1/2 z-10 p-3 bg-surface/90 backdrop-blur border border-border rounded-full hover:bg-surface transition-colors"
+                  aria-label="Producto anterior"
+                  onclick="moveCarousel(-1)"
+                >
+                  <Icon name="chevronLeft" size={20} class="font-bold" />
+                </button>
+                <button
+                  type="button"
+                  class="carousel-btn absolute right-3 top-1/2 -translate-y-1/2 z-10 p-3 bg-surface/90 backdrop-blur border border-border rounded-full hover:bg-surface transition-colors"
+                  aria-label="Producto siguiente"
+                  onclick="moveCarousel(1)"
+                >
+                  <Icon name="chevronRight" size={20} class="font-bold" />
+                </button>
+
+                <div class="carousel-dots flex justify-center gap-2 mt-6" id="carousel-dots">
+                  {destacados.map((_, i) => (
+                    <button
+                      type="button"
+                      class={`carousel-dot w-2 h-2 rounded-full transition-colors ${i === 0 ? 'bg-ink' : 'bg-ink-muted/40'}`}
+                      aria-label={`Diapositiva ${i + 1}`}
+                      onclick="goToCarousel(${i})"
+                    ></button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   </div>
+
+  {destacados.length > 1 && (
+    <script>
+      const track = document.getElementById('carousel-track');
+      const dots = document.querySelectorAll('.carousel-dot');
+      let index = 0;
+
+      function updateCarousel() {
+        if (!track) return;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('bg-ink', i === index);
+          dot.classList.toggle('bg-ink-muted/40', i !== index);
+        });
+      }
+
+      window.moveCarousel = (step) => {
+        index = (index + step + dots.length) % dots.length;
+        updateCarousel();
+      };
+
+      window.goToCarousel = (i) => {
+        index = i;
+        updateCarousel();
+      };
+
+      setInterval(() => {
+        index = (index + 1) % dots.length;
+        updateCarousel();
+      }, 5000);
+    </script>
+  )}
 </section>
