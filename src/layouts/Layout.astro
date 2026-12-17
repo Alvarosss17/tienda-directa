@@ -72,6 +72,9 @@ const ogAlt = 'Tienda3D · Impresión 3D resina y filamento entrega 24h';
     <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/geistmono/v2/2oH0Uq3QyE4H9uKQiRyL4z8mA5GxJxw.woff2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {Astro.url.pathname === '/' && (
+      <link rel="preload" as="image" href="/images/hero-scene.webp" />
+    )}
 
     <slot name="head" />
   </head>

@@ -123,6 +123,7 @@ const productImage = imagenes[0] || PLACEHOLDERS[slug] || '/favicon.svg';
     <meta property="og:price:amount" content={precio.toString()} />
     <meta property="og:price:currency" content="CLP" />
     <meta property="og:availability" content="instock" />
+    <meta property="og:updated_time" content={new Date().toISOString()} />
     <meta property="product:brand" content="Tienda3D" />
     <meta property="product:category" content={categoria === 'resina' ? 'Resina 3D' : 'Filamento 3D'} />
     <meta property="product:retailer_item_id" content={slug} />
