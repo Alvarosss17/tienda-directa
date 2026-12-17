@@ -32,6 +32,16 @@ const navLinks = [
       </ul>
     )}
     <div class="flex items-center gap-4 hidden sm:flex">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="p-2 rounded-lg bg-surface-raised/80 hover:bg-surface ring-1 ring-border hover:ring-ink/20 text-ink transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        aria-label="Cambiar tema"
+        aria-pressed="false"
+      >
+        <Icon name="sun" size={20} class="text-ink hidden dark:block" aria-hidden="true" />
+        <Icon name="moon" size={20} class="text-ink block dark:hidden" aria-hidden="true" />
+      </button>
       <CartButton cspNonce={cspNonce} />
       <a href="/contacto" class="btn btn--primary btn--md min-w-[170px] justify-center whitespace-nowrap button-md">
         <Icon name="phone" size={20} /> Contacto
