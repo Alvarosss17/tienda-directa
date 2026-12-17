@@ -13,10 +13,6 @@ const destacados = productos
   .filter((p) => p.data.destacado)
   .sort((a, b) => (a.data.orden ?? 0) - (b.data.orden ?? 0));
 
-// Hero scene: producto principal + peek de siguientes
-const heroProducto = destacados[0];
-const peekProductos = destacados.slice(1, 4);
-
 const proofItems = [
   { icon: 'truck', label: 'Entrega 24 h' },
   { icon: 'shieldCheck', label: 'Pago seguro' },
@@ -48,71 +44,40 @@ const proofItems = [
         </div>
       </div>
       <div class="max-w-none">
-        <div class="relative group" id="hero-carousel">
-          {heroProducto && (
-            <>
-              {/* Hero product - large */}
-              <article class="flex flex-col h-full p-6 md:p-8">
-                {heroProducto.data.badge && (
-                  <span class="caption-3 text-ink-muted mb-2 uppercase tracking-wider font-semibold">{heroProducto.data.badge}</span>
-                )}
-                <div class="relative aspect-[4/3] rounded-xl overflow-hidden mb-4">
-                  <img
-                    src={(heroProducto.data.imagenes ?? [])[0] ?? '/images/placeholders/generic.svg'}
-                    alt={heroProducto.data.nombre}
-                    class="w-full h-full object-cover"
-                    loading="eager"
-                    fetchpriority="high"
-                  />
-                </div>
-                <h3 class="heading-4 mb-2">{heroProducto.data.nombre}</h3>
-                <p class="body-5 text-ink-muted mb-4">{heroProducto.data.descripcion}</p>
-                <div class="mt-auto flex items-baseline gap-3">
-                  <span class="heading-5 font-semibold">$ {heroProducto.data.precio.toLocaleString('es-CL')}</span>
-                  <a
-                    href={`/producto/${heroProducto.data.slug}`}
-                    class="btn btn--primary btn--sm"
-                  >
-                    Ver producto
-                    <Icon name="arrowRight" size={16} class="ml-1" />
-                  </a>
-                </div>
-              </article>
-            </>
-          )}
-
-          {peekProductos.length > 0 && (
+        <div class="relative group">
+          <div
+            class="carousel-wrap overflow-hidden rounded-xl"
+            aria-label="Productos destacados"
+          >
             <div
-              class="carousel-wrap overflow-x-auto snap-x flex gap-4 pb-4 -mx-4 px-4 mt-8"
-              aria-label="Más productos destacados"
-              role="region"
-              data-carousel-wrap
+              class="carousel-track flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              id="carousel-track"
             >
-              {peekProductos.map((p, i) => {
+              {destacados.map((p) => {
                 const img = (p.data.imagenes ?? [])[0] ?? '/images/placeholders/generic.svg';
                 return (
                   <div
-                    class="carousel-slide flex-shrink-0 w-full sm:w-[45%] md:w-[30%] snap-center"
-                    style="flex: 0 0 100%; min-width: 280px;"
+                    class="carousel-slide flex-shrink-0 w-full md:w-[45%] shrink-0"
+                    style="flex: 0 0 100%;"
                   >
-                    <article class="flex flex-col h-full p-4">
+                    <article class="flex flex-col h-full p-6">
                       {p.data.badge && (
-                        <span class="caption-3 text-ink-muted mb-1 uppercase tracking-wider font-semibold">{p.data.badge}</span>
+                        <span class="caption-3 text-ink-muted mb-2 uppercase tracking-wider font-semibold">{p.data.badge}</span>
                       )}
                       <img
                         src={img}
                         alt={p.data.nombre}
-                        class="w-full aspect-[4/3] object-cover rounded-lg mb-2"
+                        class="w-full h-56 object-cover rounded-md mb-3"
                         loading="lazy"
                       />
-                      <h3 class="heading-6 mb-1 line-clamp-1">{p.data.nombre}</h3>
-                      <p class="body-6 text-ink-muted mb-2 line-clamp-2">{p.data.descripcion}</p>
+                      <h3 class="heading-5 mb-1">{p.data.nombre}</h3>
+                      <p class="body-5 text-ink-muted mb-3">{p.data.descripcion}</p>
                       <div class="mt-auto flex items-baseline gap-2">
                         <span class="heading-6 font-semibold">$ {p.data.precio.toLocaleString('es-CL')}</span>
                         <a
                           href={`/producto/${p.data.slug}`}
                           class="ml-auto caption-3 text-ink underline decoration-1 decoration-ink-muted hover:text-ink"
-                          >Ver</a
+                          >Ver producto</a
                         >
                       </div>
                     </article>
@@ -120,159 +85,80 @@ const proofItems = [
                 );
               })}
             </div>
-          )}
 
-          {/* Progress indicator (replaces dots) */}
-          {(heroProducto && peekProductos.length > 0) && (
-            <div class="carousel-progress flex justify-center gap-1.5 mt-6" id="carousel-progress" role="tablist" aria-label="Progreso del carrusel">
-              <button
-                type="button"
-                role="tab"
-                aria-selected="true"
-                aria-label="Producto principal"
-                class="carousel-progress-item w-6 h-1 rounded bg-ink transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                data-index={0}
-              ></button>
-              {peekProductos.map((_, i) => (
+            {destacados.length > 1 && (
+              <>
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-label={`Producto ${i + 2}`}
-                  class="carousel-progress-item w-6 h-1 rounded bg-ink-muted/40 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                  data-index={i + 1}
-                ></button>
-              ))}
-            </div>
-          )}
+                  class="carousel-btn absolute left-3 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-ink/25 hover:bg-ink/35 transition-colors"
+                  aria-label="Producto anterior"
+                  id="carousel-prev"
+                >
+                  <Icon name="chevronLeft" size={18} class="text-ink" />
+                </button>
+                <button
+                  type="button"
+                  class="carousel-btn absolute right-3 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-ink/25 hover:bg-ink/35 transition-colors"
+                  aria-label="Producto siguiente"
+                  id="carousel-next"
+                >
+                  <Icon name="chevronRight" size={18} class="text-ink" />
+                </button>
 
-          {/* Navigation arrows - desktop only */}
-          {peekProductos.length > 0 && (
-            <>
-              <button
-                type="button"
-                class="carousel-btn absolute left-0 md:left-[-60px] top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-surface-raised/90 hover:bg-surface ring-1 ring-border hover:ring-ink/20 text-ink shadow-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 hidden md:flex"
-                aria-label="Producto anterior"
-                id="carousel-prev"
-              >
-                <Icon name="chevronLeft" size={20} class="text-ink" />
-              </button>
-              <button
-                type="button"
-                class="carousel-btn absolute right-0 md:right-[-60px] top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-surface-raised/90 hover:bg-surface ring-1 ring-border hover:ring-ink/20 text-ink shadow-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 hidden md:flex"
-                aria-label="Producto siguiente"
-                id="carousel-next"
-              >
-                <Icon name="chevronRight" size={20} class="text-ink" />
-              </button>
-            </>
-          )}
+                <div class="carousel-dots flex justify-center gap-2 mt-6" id="carousel-dots">
+                  {destacados.map((_, i) => (
+                    <button
+                      type="button"
+                      class={`carousel-dot w-2 h-2 rounded-full transition-colors ${i === 0 ? 'bg-ink' : 'bg-ink-muted/40'}`}
+                      aria-label={`Diapositiva ${i + 1}`}
+                      data-slide={i}
+                    ></button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
         </div>
+      </div>
     </div>
   </div>
 
   {destacados.length > 1 && (
     <script nonce={cspNonce}>
-      const carousel = document.getElementById('hero-carousel');
-      const wrap = carousel?.querySelector('[data-carousel-wrap]');
+      const track = document.getElementById('carousel-track');
+      const dots = document.querySelectorAll('.carousel-dot');
       const prevBtn = document.getElementById('carousel-prev');
       const nextBtn = document.getElementById('carousel-next');
-      const progressItems = carousel?.querySelectorAll('.carousel-progress-item');
-      let autoSlideTimer = null;
-      let isPaused = false;
+      let index = 0;
 
-      function updateProgress(activeIndex) {
-        progressItems?.forEach((item, i) => {
-          const isActive = i === activeIndex;
-          item.classList.toggle('bg-ink', isActive);
-          item.classList.toggle('bg-ink-muted/40', !isActive);
-          item.setAttribute('aria-selected', isActive.toString());
+      function updateCarousel() {
+        if (!track) return;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('bg-ink', i === index);
+          dot.classList.toggle('bg-ink-muted/40', i !== index);
         });
       }
 
-      function getSlideWidth() {
-        if (!wrap) return 0;
-        const slide = wrap.querySelector('.carousel-slide');
-        if (!slide) return 0;
-        return slide.offsetWidth + 16; // slide width + gap
+      function moveCarousel(step) {
+        index = (index + step + dots.length) % dots.length;
+        updateCarousel();
       }
 
-      function scrollToSlide(index) {
-        if (!wrap) return;
-        const slideWidth = getSlideWidth();
-        wrap.scrollTo({ left: slideWidth * index, behavior: 'smooth' });
-        updateProgress(index);
-      }
+      prevBtn?.addEventListener('click', () => moveCarousel(-1));
+      nextBtn?.addEventListener('click', () => moveCarousel(1));
 
-      function nextSlide() {
-        if (!wrap) return;
-        const slideWidth = getSlideWidth();
-        const maxScroll = wrap.scrollWidth - wrap.clientWidth;
-        const nextScroll = Math.min(wrap.scrollLeft + slideWidth, maxScroll);
-        wrap.scrollTo({ left: nextScroll, behavior: 'smooth' });
-        // Update progress after scroll settles
-        setTimeout(() => {
-          const newIndex = Math.round(wrap.scrollLeft / slideWidth);
-          updateProgress(newIndex);
-        }, 400);
-      }
-
-      function prevSlide() {
-        if (!wrap) return;
-        const slideWidth = getSlideWidth();
-        const nextScroll = Math.max(wrap.scrollLeft - slideWidth, 0);
-        wrap.scrollTo({ left: nextScroll, behavior: 'smooth' });
-        setTimeout(() => {
-          const newIndex = Math.round(wrap.scrollLeft / slideWidth);
-          updateProgress(newIndex);
-        }, 400);
-      }
-
-      // Progress indicator clicks
-      progressItems?.forEach((item, i) => {
-        item.addEventListener('click', () => scrollToSlide(i));
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          index = i;
+          updateCarousel();
+        });
       });
 
-      // Arrow buttons
-      prevBtn?.addEventListener('click', prevSlide);
-      nextBtn?.addEventListener('click', nextSlide);
-
-      // Pause autoplay on hover/focus
-      carousel?.addEventListener('mouseenter', () => { isPaused = true; });
-      carousel?.addEventListener('mouseleave', () => { isPaused = false; });
-      carousel?.addEventListener('focusin', () => { isPaused = true; });
-      carousel?.addEventListener('focusout', () => { isPaused = false; });
-
-      // Auto-slide with pause support
-      function startAutoSlide() {
-        autoSlideTimer = setInterval(() => {
-          if (!isPaused && wrap) {
-            const slideWidth = getSlideWidth();
-            const maxScroll = wrap.scrollWidth - wrap.clientWidth;
-            if (wrap.scrollLeft >= maxScroll - 1) {
-              wrap.scrollTo({ left: 0, behavior: 'smooth' });
-              setTimeout(() => updateProgress(0), 400);
-            } else {
-              nextSlide();
-            }
-          }
-        }, 5000);
-      }
-
-      // Sync progress on manual scroll (debounced)
-      let scrollTimeout = null;
-      wrap?.addEventListener('scroll', () => {
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-          const slideWidth = getSlideWidth();
-          if (slideWidth > 0) {
-            const newIndex = Math.round(wrap.scrollLeft / slideWidth);
-            updateProgress(newIndex);
-          }
-        }, 100);
-      });
-
-      startAutoSlide();
+      setInterval(() => {
+        index = (index + 1) % dots.length;
+        updateCarousel();
+      }, 5000);
     </script>
   )}
 </section>
