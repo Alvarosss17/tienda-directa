@@ -106,6 +106,10 @@ async function validateCsrfToken(request: Request, token: string): Promise<boole
 export const onRequest: MiddlewareHandler = async (context, next) => {
   const { request, url } = context;
 
+  // Generate CSP nonce BEFORE page renders so nonce={cspNonce} works in layouts/components
+  const nonce = makeNonce();
+  context.locals.cspNonce = nonce;
+
   // Protect admin routes (except login endpoint)
   if (ADMIN_PATHS.some(path => url.pathname.startsWith(path)) && !url.pathname.startsWith('/api/admin/login')) {
     const ip = getClientIp(request);
@@ -151,12 +155,7 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
 
   const response = await next();
 
-  // Generate CSP nonce for this response
-  const nonce = makeNonce();
   response.headers.set('X-CSP-Nonce', nonce);
-
-  // Make nonce available to pages via locals
-  context.locals.cspNonce = nonce;
 
   // Set CSRF cookie if not present
   const cookieHeader = request.headers.get('Cookie') || '';
