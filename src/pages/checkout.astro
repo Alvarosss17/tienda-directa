@@ -166,7 +166,7 @@ import Icon from '../components/Icon.astro';
     </div>
   </section>
 
-  <script type="module">
+  <script type="module" nonce={Astro.locals.cspNonce}>
     const SHIPPING_FREE_THRESHOLD = 30000;
     const SHIPPING_COST = 3900;
 
@@ -374,7 +374,7 @@ import Icon from '../components/Icon.astro';
         };
 
         btnPlaceOrder.disabled = true;
-        btnPlaceOrder.innerHTML = '<span class="font-bold">Procesando...</span>';
+        btnPlaceOrder.innerHTML = '<span class="">Procesando...</span>';
 
         try {
           const res = await fetch('/api/pedido', {

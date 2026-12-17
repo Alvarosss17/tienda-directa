@@ -8,6 +8,11 @@ const SESSION_SECRET = import.meta.env.SESSION_SECRET || import.meta.env.CSRF_SE
 const SESSION_COOKIE = 'admin_session';
 const SESSION_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
+function makeNonce(): string {
+  const buf = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(buf, b => b.toString(16).padStart(2, '0')).join('');
+}
+
 // Rate limiting de intentos fallidos de login admin (por IP) - usando Vercel KV
 import { checkRateLimit, RATE_LIMITS } from './lib/rate-limit';
 
@@ -52,11 +57,6 @@ function getClientIp(request: Request): string {
   const forwarded = request.headers.get('x-forwarded-for');
   if (forwarded) return forwarded.split(',')[0].trim();
   return 'unknown';
-}
-
-function makeNonce(): string {
-  const buf = crypto.getRandomValues(new Uint8Array(16));
-  return Array.from(buf, b => b.toString(16).padStart(2, '0')).join('');
 }
 
 function getCsrfSecret(): string {
@@ -105,7 +105,6 @@ async function validateCsrfToken(request: Request, token: string): Promise<boole
 
 export const onRequest: MiddlewareHandler = async (context, next) => {
   const { request, url } = context;
-  const nonce = makeNonce();
 
   // Protect admin routes (except login endpoint)
   if (ADMIN_PATHS.some(path => url.pathname.startsWith(path)) && !url.pathname.startsWith('/api/admin/login')) {
@@ -152,6 +151,13 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
 
   const response = await next();
 
+  // Generate CSP nonce for this response
+  const nonce = makeNonce();
+  response.headers.set('X-CSP-Nonce', nonce);
+
+  // Make nonce available to pages via locals
+  context.locals.cspNonce = nonce;
+
   // Set CSRF cookie if not present
   const cookieHeader = request.headers.get('Cookie') || '';
   if (!cookieHeader.includes(`${CSRF_COOKIE}=`)) {
@@ -177,7 +183,7 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
     'Content-Security-Policy',
     [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com/",
+      `script-src 'self' 'nonce-${nonce}' https://www.googletagmanager.com/`,
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/",
       "img-src 'self' data: https:",
       "font-src 'self' https://fonts.gstatic.com/ data:",

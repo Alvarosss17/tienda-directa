@@ -167,7 +167,7 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
     </div>
   </section>
 
-  <script>
+  <script nonce={Astro.locals.cspNonce}>
     function setFilter(categoria) {
       const url = new URL(window.location);
       url.searchParams.set('categoria', categoria);

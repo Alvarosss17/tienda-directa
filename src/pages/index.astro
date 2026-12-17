@@ -29,7 +29,7 @@ if (!site) throw new Error('Falta site en astro.config.mjs');
     contactPoint: { '@type': 'ContactPoint', telephone: '+56-9-XXXX-XXXX', contactType: 'customer service', availableLanguage: ['Spanish'], areaServed: 'CL' },
     sameAs: ['https://facebook.com/tienda3d', 'https://instagram.com/tienda3d', 'https://twitter.com/tienda3d']
   })} />
-  <Hero />
+  <Hero cspNonce={Astro.locals.cspNonce} />
   <TaglineReveal />
   <ProblemSolution />
   <Benefits />

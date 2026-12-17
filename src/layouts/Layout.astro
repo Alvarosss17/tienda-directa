@@ -20,6 +20,9 @@ const robots = noindex
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const siteName = 'Tienda3D';
 const ogAlt = 'Tienda3D · Impresión 3D resina y filamento entrega 24h';
+
+// CSP nonce from middleware
+const cspNonce = Astro.locals.cspNonce;
 ---
 
 <!doctype html>
@@ -27,7 +30,7 @@ const ogAlt = 'Tienda3D · Impresión 3D resina y filamento entrega 24h';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline nonce={cspNonce}>document.documentElement.classList.add('js');</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
@@ -84,8 +87,8 @@ const ogAlt = 'Tienda3D · Impresión 3D resina y filamento entrega 24h';
     <main id="contenido" class="outline-none">
       <slot />
     </main>
-    <Footer />
-    <script is:inline>
+    <Footer cspNonce={cspNonce} />
+    <script is:inline nonce={cspNonce}>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('/sw.js').catch(() => {});

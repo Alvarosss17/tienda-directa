@@ -329,7 +329,7 @@ const pagoLabels: Record<string, string> = {
     }
   </style>
 
-  <script>
+  <script nonce={Astro.locals.cspNonce}>
     function openModal(order) {
       const modal = document.getElementById('order-modal');
       const body = document.getElementById('modal-body');

@@ -48,7 +48,7 @@ import Icon from '../components/Icon.astro';
     </div>
   </section>
 
-  <script type="module">
+  <script type="module" nonce={Astro.locals.cspNonce}>
     document.addEventListener('DOMContentLoaded', () => {
       const itemsContainer = document.getElementById('cart-items');
       const summaryContainer = document.getElementById('cart-summary');

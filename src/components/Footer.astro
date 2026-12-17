@@ -2,6 +2,12 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 
+interface Props {
+  cspNonce?: string;
+}
+
+const { cspNonce } = Astro.props;
+
 const footerLinks = {
   empresa: [
     { href: '/sobre-nosotros', label: 'Sobre nosotros' },
@@ -48,7 +54,7 @@ const social = [
         <div class="mt-6 flex gap-4">
           {social.map((s) => (
             <a href={s.href} class="icon p-2 text-ink-muted hover:text-ink transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-label={s.label} target="_blank" rel="noopener noreferrer">
-              <Icon name={s.icon} size={20} class="font-bold" />
+              <Icon name={s.icon} size={20}  />
             </a>
           ))}
         </div>
@@ -99,7 +105,7 @@ const social = [
       {features.map((f) => (
         <div class="flex gap-3">
           <span class="icon p-2.5 text-ink-muted rounded-lg flex-shrink-0">
-            <Icon name={f.icon} size={20} class="font-bold" />
+            <Icon name={f.icon} size={20}  />
           </span>
           <div>
             <p class="heading-5">{f.label}</p>
@@ -115,7 +121,7 @@ const social = [
     </div>
   </div>
 
-  <script>
+  <script nonce={cspNonce}>
     function getCsrfToken() {
       const match = document.cookie.match(/csrf_token=([^;]+)/);
       return match ? match[1] : '';

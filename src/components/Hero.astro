@@ -2,6 +2,12 @@
 import Icon from './Icon.astro';
 import { getCollection } from 'astro:content';
 
+interface Props {
+  cspNonce?: string;
+}
+
+const { cspNonce } = Astro.props;
+
 const productos = await getCollection('productos');
 const destacados = productos
   .filter((p) => p.data.destacado)
@@ -26,12 +32,12 @@ const proofItems = [
         </p>
         <a href="/catalogo" class="btn btn--primary btn--lg inline-flex items-center gap-2">
           Ver catálogo y comprar
-          <Icon name="arrowRight" size={18} class="font-bold" />
+          <Icon name="arrowRight" size={18} />
         </a>
         <div class="flex flex-wrap items-center gap-8 caption-1 text-ink-muted mt-10">
           {proofItems.map((item) => (
             <div class="flex items-center gap-2">
-              <Icon name={item.icon} size={16} class="font-bold text-ink-muted" aria-hidden="true" />
+              <Icon name={item.icon} size={16} class="text-ink-muted" aria-hidden="true" />
               <span class="font-medium">{item.label}</span>
             </div>
           ))}
@@ -118,7 +124,7 @@ const proofItems = [
   </div>
 
   {destacados.length > 1 && (
-    <script>
+    <script nonce={cspNonce}>
       const track = document.getElementById('carousel-track');
       const dots = document.querySelectorAll('.carousel-dot');
       let index = 0;
