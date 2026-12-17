@@ -1,0 +1,1 @@
+- [Tienda-Directa Debug Learnings](tienda-directa-debug-learnings.md) — Vercel runtime, cart sync, Astro server mode patterns
