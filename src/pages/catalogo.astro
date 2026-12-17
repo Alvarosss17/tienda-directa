@@ -141,10 +141,10 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
                   </span>
                 </div>
                 <div class="p-3 lg:p-6">
-                  <h3 class="heading-6 text-ink mb-1 line-clamp-2">{producto.data.nombre}</h3>
+                  <h3 class="body-4 text-ink mb-1 line-clamp-2">{producto.data.nombre}</h3>
                   <p class="body-6 text-ink-muted mb-3 line-clamp-2">{producto.data.descripcion}</p>
                   <div class="flex items-center justify-between">
-                    <span class="heading-5 text-ink">${producto.data.precio.toLocaleString('es-CL')}</span>
+                    <span class="caption-5 text-ink">${producto.data.precio.toLocaleString('es-CL')}</span>
                     <Icon name="arrowRight" size={16} class="text-ink-muted" />
                   </div>
                 </div>
