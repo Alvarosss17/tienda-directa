@@ -167,8 +167,22 @@ import Icon from '../components/Icon.astro';
   </section>
 
   <script type="module">
-    import { calcTotals, formatPrice } from '/src/lib/cart-calc.ts';
-    document.addEventListener('DOMContentLoaded', () => {
+    const SHIPPING_FREE_THRESHOLD = 30000;
+    const SHIPPING_COST = 3900;
+
+    function calcTotals(items) {
+      const subtotal = items.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
+      const shipping = subtotal >= SHIPPING_FREE_THRESHOLD ? 0 : (subtotal > 0 ? SHIPPING_COST : 0);
+      const total = subtotal + shipping;
+      const itemCount = items.reduce((sum, item) => sum + item.cantidad, 0);
+      return { subtotal, shipping, total, itemCount };
+    }
+
+    function formatPrice(price) {
+      return '$' + price.toLocaleString('es-CL');
+    }
+
+    function init() {
       const itemsContainer = document.getElementById('checkout-items');
       const summaryContainer = document.getElementById('checkout-summary');
       const btnPlaceOrder = document.getElementById('btn-place-order');
@@ -183,7 +197,7 @@ import Icon from '../components/Icon.astro';
         setTimeout(() => errorEl.classList.add('hidden'), 5000);
       }
 
-      function createCheckoutItemElement(item: { id: string; nombre: string; precio: number; imagen?: string; cantidad: number }): HTMLElement {
+      function createCheckoutItemElement(item) {
         const div = document.createElement('div');
         div.className = 'flex gap-4 p-4 bg-surface-raised rounded-xl';
 
@@ -440,7 +454,16 @@ import Icon from '../components/Icon.astro';
       if (regionSelect.value) {
         populateCiudades(regionSelect.value);
       }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+    // Also run immediately for edge cases
+    init();
   </script>
 
   <style>
