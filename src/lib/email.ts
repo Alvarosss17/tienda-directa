@@ -109,10 +109,10 @@ export async function sendOrderConfirmationEmail(params: {
         ${params.pago === 'transferencia' ? `
           <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 16px; margin-top: 16px;">
             <h3 style="margin: 0 0 12px; color: #1e40af;">Datos para transferencia</h3>
-            <p style="margin: 0 0 8px; font-size: 14px;"><strong>Banco:</strong> Banco Estado</p>
-            <p style="margin: 0 0 8px; font-size: 14px;"><strong>Cuenta:</strong> Corriente 1234567890</p>
-            <p style="margin: 0 0 8px; font-size: 14px;"><strong>RUT:</strong> 76.123.456-7</p>
-            <p style="margin: 0 0 8px; font-size: 14px;"><strong>Titular:</strong> Tienda3D SpA</p>
+            <p style="margin: 0 0 8px; font-size: 14px;"><strong>Banco:</strong> {import.meta.env.BANK_NAME}</p>
+            <p style="margin: 0 0 8px; font-size: 14px;"><strong>Cuenta:</strong> {import.meta.env.BANK_ACCOUNT_TYPE} {import.meta.env.BANK_ACCOUNT_NUMBER}</p>
+            <p style="margin: 0 0 8px; font-size: 14px;"><strong>RUT:</strong> {import.meta.env.BANK_RUT}</p>
+            <p style="margin: 0 0 8px; font-size: 14px;"><strong>Titular:</strong> {import.meta.env.BANK_HOLDER}</p>
             <p style="margin: 0; font-size: 14px;"><strong>Referencia:</strong> ${params.ordenId} (incluir en asunto)</p>
             <p style="margin: 12px 0 0; font-size: 12px; color: #1e40af;">Tu pedido se reserva por 24 horas.</p>
           </div>

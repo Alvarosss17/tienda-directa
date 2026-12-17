@@ -108,7 +108,7 @@ function createItemElement(item) {
   const img = document.createElement('img');
   img.src = item.imagen || '/favicon.svg';
   img.alt = item.nombre;
-  img.className = 'w-16 h-16 object-cover rounded-lg bg-accent-muted flex-shrink-0';
+  img.className = 'w-16 h-16 object-cover rounded-lg flex-shrink-0';
   img.loading = 'lazy';
   div.appendChild(img);
   const content = document.createElement('div');
