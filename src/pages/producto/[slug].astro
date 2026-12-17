@@ -59,7 +59,6 @@ const productSchema = {
   },
   material: material,
   category: categoria === 'resina' ? 'Resina 3D' : 'Filamento 3D',
-  gtin: '',
   mpn: slug,
 };
 
@@ -119,6 +118,15 @@ const productImage = imagenes[0] || PLACEHOLDERS[slug] || '/favicon.svg';
   description={descripcion}
   ogImage={imagenes.length > 0 ? new URL(imagenes[0], Astro.site?.toString() ?? 'https://tienda-directa-pink.vercel.app').toString() : undefined}
 >
+  <slot name="head">
+    <meta property="og:type" content="product" />
+    <meta property="og:price:amount" content={precio.toString()} />
+    <meta property="og:price:currency" content="CLP" />
+    <meta property="og:availability" content="instock" />
+    <meta property="product:brand" content="Tienda3D" />
+    <meta property="product:category" content={categoria === 'resina' ? 'Resina 3D' : 'Filamento 3D'} />
+    <meta property="product:retailer_item_id" content={slug} />
+  </slot>
   <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
