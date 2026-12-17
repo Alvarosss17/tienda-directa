@@ -9,7 +9,7 @@ export default defineConfig({
   site: 'https://tienda-directa-pink.vercel.app',
   output: 'server',
   adapter: vercel(),
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !['/checkout/', '/carrito/'].some((p) => page.includes(p)) })],
   vite: {
     plugins: [tailwindcss()],
   },

@@ -8,11 +8,13 @@ interface Props {
   description: string;
   noindex?: boolean;
   header?: boolean;
+  ogImage?: string;
 }
 
-const { title, description, noindex = false, header = true } = Astro.props;
+const { title, description, noindex = false, header = true, ogImage } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og-image.svg', Astro.site).toString();
+const defaultOgImage = new URL('/og-image.svg', Astro.site).toString();
+const finalOgImage = ogImage || defaultOgImage;
 const robots = noindex
   ? 'noindex, follow'
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -52,8 +54,8 @@ const ogAlt = 'Tienda3D · Impresión 3D resina y filamento entrega 24h';
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image" content={finalOgImage} />
+    <meta property="og:image:secure_url" content={finalOgImage} />
     <meta property="og:image:type" content="image/svg+xml" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -63,7 +65,7 @@ const ogAlt = 'Tienda3D · Impresión 3D resina y filamento entrega 24h';
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:url" content={canonical} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={finalOgImage} />
     <meta name="twitter:image:alt" content={ogAlt} />
 
     <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/geist/v2/2oH0Uq3QyE4H9uKQiRyL4z8mA5GxJxw.woff2" />

@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tienda-directa.midudev.workers.dev/sitemap-index.xml
+Sitemap: https://tienda-directa-pink.vercel.app/sitemap-index.xml
 
 Disallow: /api/
 Disallow: /checkout/
