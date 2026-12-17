@@ -92,7 +92,7 @@ const proofItems = [
                   type="button"
                   class="carousel-btn absolute left-3 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-ink/25 hover:bg-ink/35 transition-colors"
                   aria-label="Producto anterior"
-                  onclick="moveCarousel(-1)"
+                  id="carousel-prev"
                 >
                   <Icon name="chevronLeft" size={18} class="text-ink" />
                 </button>
@@ -100,7 +100,7 @@ const proofItems = [
                   type="button"
                   class="carousel-btn absolute right-3 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-ink/25 hover:bg-ink/35 transition-colors"
                   aria-label="Producto siguiente"
-                  onclick="moveCarousel(1)"
+                  id="carousel-next"
                 >
                   <Icon name="chevronRight" size={18} class="text-ink" />
                 </button>
@@ -111,7 +111,7 @@ const proofItems = [
                       type="button"
                       class={`carousel-dot w-2 h-2 rounded-full transition-colors ${i === 0 ? 'bg-ink' : 'bg-ink-muted/40'}`}
                       aria-label={`Diapositiva ${i + 1}`}
-                      onclick="goToCarousel(${i})"
+                      data-slide={i}
                     ></button>
                   ))}
                 </div>
@@ -127,6 +127,8 @@ const proofItems = [
     <script nonce={cspNonce}>
       const track = document.getElementById('carousel-track');
       const dots = document.querySelectorAll('.carousel-dot');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
       let index = 0;
 
       function updateCarousel() {
@@ -138,15 +140,20 @@ const proofItems = [
         });
       }
 
-      window.moveCarousel = (step) => {
+      function moveCarousel(step) {
         index = (index + step + dots.length) % dots.length;
         updateCarousel();
-      };
+      }
 
-      window.goToCarousel = (i) => {
-        index = i;
-        updateCarousel();
-      };
+      prevBtn?.addEventListener('click', () => moveCarousel(-1));
+      nextBtn?.addEventListener('click', () => moveCarousel(1));
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          index = i;
+          updateCarousel();
+        });
+      });
 
       setInterval(() => {
         index = (index + 1) % dots.length;

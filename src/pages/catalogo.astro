@@ -112,16 +112,16 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
       </header>
 
       <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
-        <button onclick="setFilter('todos')" class={`btn ${filter === undefined || filter === 'todos' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === undefined || filter === 'todos' ? true : false} data-filter="todos">Todos</button>
-        <button onclick="setFilter('resina')" class={`btn ${filter === 'resina' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'resina'} data-filter="resina">Resina</button>
-        <button onclick="setFilter('filamento')" class={`btn ${filter === 'filamento' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'filamento'} data-filter="filamento">Filamento</button>
-        <button onclick="setFilter('destacado')" class={`btn ${filter === 'destacado' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'destacado'} data-filter="destacado">Destacados</button>
-        <button onclick="setFilter('oferta')" class={`btn ${filter === 'oferta' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'oferta'} data-filter="oferta">Ofertas</button>
+        <button class={`btn ${filter === undefined || filter === 'todos' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === undefined || filter === 'todos' ? true : false} data-filter="todos">Todos</button>
+        <button class={`btn ${filter === 'resina' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'resina'} data-filter="resina">Resina</button>
+        <button class={`btn ${filter === 'filamento' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'filamento'} data-filter="filamento">Filamento</button>
+        <button class={`btn ${filter === 'destacado' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'destacado'} data-filter="destacado">Destacados</button>
+        <button class={`btn ${filter === 'oferta' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'oferta'} data-filter="oferta">Ofertas</button>
         <div class="caption-2 text-ink-muted px-3 py-2 bg-surface-raised rounded-lg hidden sm:flex items-center gap-1">Ordenar por:</div>
-        <button onclick="setSort('orden')" class={`btn btn--outline btn--sm ${sort === 'orden' ? 'btn--primary' : ''}`} aria-pressed={sort === 'orden'} data-sort="orden">Recomendado</button>
-        <button onclick="setSort('precio-asc')" class={`btn btn--outline btn--sm ${sort === 'precio-asc' ? 'btn--primary' : ''}`} aria-pressed={sort === 'precio-asc'} data-sort="precio-asc">Precio: menor a mayor</button>
-        <button onclick="setSort('precio-desc')" class={`btn btn--outline btn--sm ${sort === 'precio-desc' ? 'btn--primary' : ''}`} aria-pressed={sort === 'precio-desc'} data-sort="precio-desc">Precio: mayor a menor</button>
-        <button onclick="setSort('destacado')" class={`btn btn--outline btn--sm ${sort === 'destacado' ? 'btn--primary' : ''}`} aria-pressed={sort === 'destacado'} data-sort="destacado">Más vendidos</button>
+        <button class={`btn btn--outline btn--sm ${sort === 'orden' ? 'btn--primary' : ''}`} aria-pressed={sort === 'orden'} data-sort="orden">Recomendado</button>
+        <button class={`btn btn--outline btn--sm ${sort === 'precio-asc' ? 'btn--primary' : ''}`} aria-pressed={sort === 'precio-asc'} data-sort="precio-asc">Precio: menor a mayor</button>
+        <button class={`btn btn--outline btn--sm ${sort === 'precio-desc' ? 'btn--primary' : ''}`} aria-pressed={sort === 'precio-desc'} data-sort="precio-desc">Precio: mayor a menor</button>
+        <button class={`btn btn--outline btn--sm ${sort === 'destacado' ? 'btn--primary' : ''}`} aria-pressed={sort === 'destacado'} data-sort="destacado">Más vendidos</button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" role="list">
