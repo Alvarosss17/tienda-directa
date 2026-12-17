@@ -2,7 +2,7 @@
 nombre: "Mago Hechicero Resina 54 mm"
 descripcion: "Miniatura 54 mm: capa dinámica, libro abierto con páginas, efectos de magia en resina translúcida. Soporte impreso incluido. Nivel exposición/pintura avanzado."
 precio: 13990
-imagenes: []
+imagenes: ["/images/placeholders/miniature.svg"]
 material: "Resina Standard + Translúcida"
 categoria: "resina"
 badge: "Nuevo"

@@ -123,6 +123,12 @@ import Icon from '../components/Icon.astro';
         `;
         if (statusIcon) { statusIcon.className = 'icon p-5 text-ink-muted rounded-full mx-auto mb-6'; statusIcon.style.cssText = 'width: 80px; height: 80px;'; statusIcon.innerHTML = '<svg class="w-full h-full" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>'; }
         if (statusTitle) statusTitle.textContent = '¡Pedido registrado!';
+
+        // Show pending state banner for transferencia
+        if (pendingInfo && pendingMessage) {
+          pendingInfo.classList.remove('hidden');
+          pendingMessage.textContent = 'Pago pendiente: esperando tu transferencia bancaria. Tu pedido se reserva 24 h.';
+        }
       }
 
       if (pago === 'webpay') {

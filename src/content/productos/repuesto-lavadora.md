@@ -2,7 +2,7 @@
 nombre: "Manija Lavadora PETG"
 descripcion: "Réplica exacta de manija original (OEM) para lavadoras Samsung/LG/Whirlpool. PETG resistente a químicos, humedad y calor hasta 75 °C. Encaje garantizado."
 precio: 6990
-imagenes: []
+imagenes: ["/images/placeholders/washer-part.svg"]
 material: "PETG"
 categoria: "filamento"
 slug: "repuesto-lavadora"

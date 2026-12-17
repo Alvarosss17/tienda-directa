@@ -2,7 +2,7 @@
 nombre: "Anillo Joyería Castable"
 descripcion: "Anillo para fundición en cera perdida. Resina Castable (wax-like) con detalle micra. Talla a medida, paredes uniformes 0.8 mm. Contracción calibrada 1.5%."
 precio: 18990
-imagenes: []
+imagenes: ["/images/placeholders/jewelry.svg"]
 material: "Resina Castable"
 categoria: "resina"
 badge: "Nuevo"

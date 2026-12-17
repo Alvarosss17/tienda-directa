@@ -23,14 +23,10 @@ if (!producto) {
   return Astro.redirect('/404');
 }
 
-if (!producto) {
-  return Astro.redirect('/404');
-}
-
 const { nombre, descripcion, precio, imagenes, material, categoria, badge, specs, incluye, slug: slugFrontmatter } = producto.data;
 
 const canonical = new URL(`/producto/${slug}`, Astro.site);
-const ogImage = imagenes[0] || 'https://tienda-directa.midudev.workers.dev/og-image.jpg';
+const ogImage = imagenes[0] || new URL('/og-image.svg', Astro.site).toString();
 
 const formatPrice = (price: number) => price.toLocaleString('es-CL');
 

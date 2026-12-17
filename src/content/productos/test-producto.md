@@ -2,7 +2,7 @@
 nombre: "Producto de Prueba Auto-Deploy"
 descripcion: "Producto de prueba para verificar que el auto-deploy funciona correctamente."
 precio: 9990
-imagenes: []
+imagenes: ["/images/placeholders/generic.svg"]
 material: "PLA Blanco"
 categoria: "filamento"
 badge: "Nuevo"

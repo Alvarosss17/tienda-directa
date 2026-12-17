@@ -2,7 +2,7 @@
 nombre: "Prototipo Mecánico Nylon"
 descripcion: "Engranajes, roscas y piezas con tolerancias ±0.1 mm en Nylon (PA12). Para testeo funcional antes de moldeo por inyección. Resistencia mecánica y térmica superior."
 precio: 34990
-imagenes: []
+imagenes: ["/images/placeholders/prototype.svg"]
 material: "Nylon PA12"
 categoria: "filamento"
 slug: "prototipo-funcional"

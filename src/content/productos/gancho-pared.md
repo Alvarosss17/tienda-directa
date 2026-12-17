@@ -2,7 +2,7 @@
 nombre: "Ganchos Pared Fuertes TPU"
 descripcion: "Ganchos flexibles en TPU (shore 95A) que no rayan superficies. Agarre 5 kg cada uno. Pack 6 colores. Instalación con adhesivo 3M VHB incluido, sin taladro."
 precio: 7990
-imagenes: []
+imagenes: ["/images/placeholders/hook.svg"]
 material: "TPU 95A"
 categoria: "filamento"
 badge: "Oferta"

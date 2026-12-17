@@ -2,7 +2,7 @@
 nombre: "Set 7 Dados Resina Transparente"
 descripcion: "Set completo 7 dados (d4, d6, d8, d10, d10%, d12, d20) en resina transparente. Números nítidos, bordes afilados, burbujas mínimas. Balanceados para juego competitivo."
 precio: 11990
-imagenes: []
+imagenes: ["/images/placeholders/dice.svg"]
 material: "Resina Transparente"
 categoria: "resina"
 slug: "dados-resina"
