@@ -313,7 +313,8 @@ import Icon from '../components/Icon.astro';
           </div>
         `;
 
-        btnPlaceOrder.disabled = false;
+        // checkForm() (hoisted) habilita el botón solo si el formulario está completo
+        checkForm();
         btnPlaceOrder.textContent = `Pagar ${formatPrice(total)}`;
       }
 
