@@ -23,7 +23,7 @@
   --color-warning: #f59e0b;
   --color-warning-muted: #fffbeb;
 
-  /* Dark theme */
+  /* Dark theme variables */
   --color-bg-dark: #000000;
   --color-surface-dark: #181818;
   --color-surface-raised-dark: #1f1f1f;
@@ -75,25 +75,35 @@
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-bg: var(--color-bg-dark);
-      --color-surface: var(--color-surface-dark);
-      --color-surface-raised: var(--color-surface-raised-dark);
-      --color-border: var(--color-border-dark);
-      --color-ink: var(--color-ink-dark);
-      --color-ink-muted: var(--color-ink-muted-dark);
-      --color-accent: var(--color-accent-dark);
-      --color-accent-hover: var(--color-accent-hover-dark);
-      --color-accent-muted: var(--color-accent-muted-dark);
-      --color-action: var(--color-action-dark);
-      --color-action-hover: var(--color-action-hover-dark);
-    }
+  /* Dark theme applied via .dark class on html */
+  .dark {
+    --color-bg: var(--color-bg-dark);
+    --color-surface: var(--color-surface-dark);
+    --color-surface-raised: var(--color-surface-raised-dark);
+    --color-border: var(--color-border-dark);
+    --color-ink: var(--color-ink-dark);
+    --color-ink-muted: var(--color-ink-muted-dark);
+    --color-accent: var(--color-accent-dark);
+    --color-accent-hover: var(--color-accent-hover-dark);
+    --color-accent-muted: var(--color-accent-muted-dark);
+    --color-action: var(--color-action-dark);
+    --color-action-hover: var(--color-action-hover-dark);
+    --color-error: var(--color-error-dark);
+    --color-error-hover: var(--color-error-hover-dark);
+    --color-error-muted: var(--color-error-muted-dark);
+    --color-success: var(--color-success-dark);
+    --color-success-hover: var(--color-success-hover-dark);
+    --color-success-muted: var(--color-success-muted-dark);
+    --color-warning: var(--color-warning-dark);
+    --color-warning-hover: var(--color-warning-hover-dark);
+    --color-warning-muted: var(--color-warning-muted-dark);
   }
 
   .skip-link {
@@ -195,7 +205,7 @@
   .title-3 {
     font-size: 16px;
     line-height: 1.5;
-    font-weight: 500;
+    font-weight: 500.
   }
   .title-4 {
     font-size: 14px;

@@ -1,5 +1,17 @@
 ---
 import Icon from './Icon.astro';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  cspNonce?: string;
+}
+
+const { cspNonce } = Astro.props;
+
+const productos = await getCollection('productos');
+const destacados = productos
+  .filter((p) => p.data.destacado)
+  .sort((a, b) => (a.data.orden ?? 0) - (b.data.orden ?? 0));
 
 const proofItems = [
   { icon: 'truck', label: 'Entrega 24 h' },
@@ -8,7 +20,7 @@ const proofItems = [
 ];
 ---
 
-<section class="relative pt-20 pb-28 md:pt-32 md:pb-40" aria-labelledby="hero-title">
+<section class="relative pt-800 pb-900 md:pt-900 md:pb-900" aria-labelledby="hero-title">
   <div class="container">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
       <div class="max-w-[680px]">
@@ -20,20 +32,154 @@ const proofItems = [
         </p>
         <a href="/catalogo" class="btn btn--primary btn--lg inline-flex items-center gap-2">
           Ver catálogo y comprar
-          <Icon name="arrowRight" size={18} class="font-bold" />
+          <Icon name="arrowRight" size={18} />
         </a>
         <div class="flex flex-wrap items-center gap-8 caption-1 text-ink-muted mt-10">
           {proofItems.map((item) => (
             <div class="flex items-center gap-2">
-              <Icon name={item.icon} size={16} class="font-bold text-ink-muted" aria-hidden="true" />
+              <Icon name={item.icon} size={16} class="text-ink-muted" aria-hidden="true" />
               <span class="font-medium">{item.label}</span>
             </div>
           ))}
         </div>
       </div>
-      <div class="max-w-none">
-        <img src="/images/hero-scene.webp" alt="Impresora 3D fabricando una miniatura en el taller" class="w-full h-auto block rounded-xl shadow-lg" loading="eager" />
+      <div class="max-w-none md:ml-8">
+        <div class="relative group">
+          <div
+            class="carousel-wrap overflow-hidden rounded-xl"
+            aria-label="Productos destacados"
+          >
+            <div
+              class="carousel-track flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              id="carousel-track"
+            >
+              {destacados.map((p) => {
+                const img = (p.data.imagenes ?? [])[0] ?? '/images/placeholders/generic.svg';
+                return (
+                  <div
+                    class="carousel-slide flex-shrink-0 w-full md:w-[45%] shrink-0"
+                    style="flex: 0 0 100%;"
+                  >
+                    <article class="flex flex-col h-full p-6">
+                      {p.data.badge && (
+                        <span class="caption-3 text-ink-muted mb-2 uppercase tracking-wider font-semibold">{p.data.badge}</span>
+                      )}
+                      <img
+                        src={img}
+                        alt={p.data.nombre}
+                        class="w-full aspect-[4/3] object-cover rounded-md mb-3"
+                        loading="lazy"
+                      />
+                      <h3 class="heading-5 mb-1">{p.data.nombre}</h3>
+                      <p class="body-5 text-ink-muted mb-3">{p.data.descripcion}</p>
+                      <div class="mt-auto flex items-baseline gap-2">
+                        <span class="heading-6 font-semibold">$ {p.data.precio.toLocaleString('es-CL')}</span>
+                        <a
+                          href={`/producto/${p.data.slug}`}
+                          class="ml-auto caption-3 text-ink underline decoration-1 decoration-ink-muted hover:text-ink"
+                          >Ver producto</a
+                        >
+                      </div>
+                    </article>
+                  </div>
+                );
+              })}
+            </div>
+
+            {destacados.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  class="carousel-btn absolute left-0 md:left-[-60px] top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-surface-raised/90 hover:bg-surface ring-1 ring-border hover:ring-ink/20 text-ink shadow-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 hidden md:flex"
+                  aria-label="Producto anterior"
+                  id="carousel-prev"
+                >
+                  <Icon name="chevronLeft" size={22} class="text-ink" />
+                </button>
+                <button
+                  type="button"
+                  class="carousel-btn absolute right-0 md:right-[-60px] top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-surface-raised/90 hover:bg-surface ring-1 ring-border hover:ring-ink/20 text-ink shadow-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 hidden md:flex"
+                  aria-label="Producto siguiente"
+                  id="carousel-next"
+                >
+                  <Icon name="chevronRight" size={22} class="text-ink" />
+                </button>
+
+                <div class="carousel-progress flex justify-center gap-1.5 mt-6" id="carousel-progress" role="tablist" aria-label="Progreso del carrusel">
+                  {destacados.map((_, i) => (
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={i === 0}
+                      aria-label={`Diapositiva ${i + 1}`}
+                      class={`carousel-progress-item w-6 h-1 rounded transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${i === 0 ? 'bg-ink' : 'bg-ink-muted/40'}`}
+                      data-index={i}
+                    ></button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   </div>
+
+  {destacados.length > 1 && (
+    <script nonce={cspNonce}>
+      const track = document.getElementById('carousel-track');
+      const progressItems = document.querySelectorAll('.carousel-progress-item');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
+      const wrap = document.querySelector('.carousel-wrap');
+      let index = 0;
+      let autoSlideTimer = null;
+      let isPaused = false;
+
+      function updateProgress(activeIndex) {
+        progressItems?.forEach((item, i) => {
+          const isActive = i === activeIndex;
+          item.classList.toggle('bg-ink', isActive);
+          item.classList.toggle('bg-ink-muted/40', !isActive);
+          item.setAttribute('aria-selected', isActive.toString());
+        });
+      }
+
+      function moveCarousel(step) {
+        index = (index + step + progressItems.length) % progressItems.length;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        updateProgress(index);
+      }
+
+      // Progress indicator clicks
+      progressItems?.forEach((item, i) => {
+        item.addEventListener('click', () => {
+          index = i;
+          track.style.transform = `translateX(-${index * 100}%)`;
+          updateProgress(index);
+        });
+      });
+
+      // Arrow buttons
+      prevBtn?.addEventListener('click', () => moveCarousel(-1));
+      nextBtn?.addEventListener('click', () => moveCarousel(1));
+
+      // Pause autoplay on hover/focus
+      wrap?.addEventListener('mouseenter', () => { isPaused = true; });
+      wrap?.addEventListener('mouseleave', () => { isPaused = false; });
+      wrap?.addEventListener('focusin', () => { isPaused = true; });
+      wrap?.addEventListener('focusout', () => { isPaused = false; });
+
+      // Auto-slide with pause support
+      function startAutoSlide() {
+        autoSlideTimer = setInterval(() => {
+          if (!isPaused) {
+            moveCarousel(1);
+          }
+        }, 5000);
+      }
+
+      startAutoSlide();
+    </script>
+  )}
 </section>

@@ -2,7 +2,7 @@
 nombre: "Carcasa Raspberry Pi ASA"
 descripcion: "Carcasa para Raspberry Pi 4/5 impresa en ASA (resistente UV e intemperie). Ventilación pasiva optimizada, tornillos cautivos, montaje sin herramientas. Color gris oscuro RAL 7016."
 precio: 14990
-imagenes: []
+imagenes: ["/images/placeholders/printer-part.svg"]
 material: "ASA"
 categoria: "filamento"
 badge: "Nuevo"

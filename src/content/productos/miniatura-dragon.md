@@ -2,7 +2,7 @@
 nombre: "Dragón Articulado Resina"
 descripcion: "Miniatura 75 mm impresa en resina 8K, curado UV profesional, sin líneas de capa visibles. Articulación de alas y cola funcionales. Ideal para D&D, Warhammer o pintura de display."
 precio: 12990
-imagenes: []
+imagenes: ["/images/placeholders/miniature.svg"]
 material: "Resina Standard Gris"
 categoria: "resina"
 badge: "Top ventas"

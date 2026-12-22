@@ -2,7 +2,7 @@
 nombre: "Soporte Filamento PETG"
 descripcion: "Soporte para bobina de filamento con sensor integrado. Diseñado para resistir 80 °C sin deformación. Compatible con Bambu Lab, Prusa, Creality Ender y AnkerMake. Soporta hasta 2 kg de bobina."
 precio: 8990
-imagenes: []
+imagenes: ["/images/placeholders/printer-part.svg"]
 material: "PETG"
 categoria: "filamento"
 slug: "soporte-impresora"

@@ -1,0 +1,82 @@
+/**
+ * modern.css — Modern palette override for Tienda Directa.
+ *
+ * This file overrides the color tokens defined in global.css's `@theme` block
+ * with a contemporary blue-based palette. It is written as plain CSS custom
+ * property overrides (no Tailwind directives, no duplicated component classes)
+ * so it layers cleanly on top of global.css.
+ *
+ * Why this works:
+ *  - Components style themselves with Tailwind v4 utilities (ring-accent,
+ *    text-ink, bg-surface, border-border) generated from the `@theme` tokens,
+ *    plus the .btn/.card/.badge classes in global.css. All of them reference
+ *    the same CSS variables (--color-accent, --color-ink, ...).
+ *  - Overriding those variables here restyles the entire site without editing
+ *    a single component.
+ *  - Un-layered rules (this file) take precedence over global.css's layered
+ *    `@theme` / `@layer base` output, and this file is imported after
+ *    global.css in Layout.astro, so these values win in the cascade.
+ *
+ * Design goals (approved redesign):
+ *  - Replace the amber/orange brand color with a modern, accessible blue.
+ *  - Cooler slate neutrals for a more contemporary feel.
+ *  - WCAG-friendly contrast in both light and dark modes.
+ */
+
+/* ===== LIGHT MODE ===== */
+:root {
+  /* Brand / accent — was amber (#d97706), now modern blue */
+  --color-accent: #2563eb;        /* blue-600: ~4.6:1 on white, passes AA */
+  --color-accent-hover: #1d4ed8;  /* blue-700 */
+  --color-accent-muted: #eff6ff;  /* blue-50: soft tint for badges/selection */
+
+  /* Action (success/CTA) — emerald for a fresher, modern green */
+  --color-action: #059669;        /* emerald-600 */
+  --color-action-hover: #047857;  /* emerald-700 */
+
+  /* Neutrals — slate family for a cooler, modern base */
+  --color-bg: #f8fafc;            /* slate-50 */
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-border: #e2e8f0;        /* slate-200 */
+  --color-ink: #0f172a;           /* slate-900 */
+  --color-ink-muted: #64748b;     /* slate-500 */
+
+  /* Status colors — accessible, consistent with the new palette */
+  --color-error: #dc2626;         /* red-600 */
+  --color-error-muted: #fef2f2;
+  --color-success: #059669;       /* emerald-600 */
+  --color-success-muted: #ecfdf5;
+  --color-warning: #d97706;       /* amber-600 (kept for warnings) */
+  --color-warning-muted: #fffbeb;
+}
+
+/* ===== DARK MODE ===== */
+/* Applied via the .dark class on <html> (toggled by the theme button).
+   These un-layered .dark rules override global.css's layered .dark block. */
+.dark {
+  /* Brand / accent — brighter blue for dark backgrounds */
+  --color-accent: #3b82f6;        /* blue-500 */
+  --color-accent-hover: #60a5fa;  /* blue-400 (lighter on hover in dark) */
+  --color-accent-muted: #1e3a5f;  /* deep blue tint */
+
+  /* Action */
+  --color-action: #10b981;        /* emerald-500 */
+  --color-action-hover: #34d399;  /* emerald-400 */
+
+  /* Neutrals — slate dark */
+  --color-bg: #0f172a;            /* slate-900 */
+  --color-surface: #1e293b;       /* slate-800 */
+  --color-surface-raised: #1e293b;
+  --color-border: #334155;        /* slate-700 */
+  --color-ink: #f1f5f9;           /* slate-100 */
+  --color-ink-muted: #94a3b8;     /* slate-400 */
+
+  /* Status colors */
+  --color-error: #f87171;         /* red-400 */
+  --color-error-muted: #450a0a;
+  --color-success: #34d399;       /* emerald-400 */
+  --color-success-muted: #052e16;
+  --color-warning: #fbbf24;       /* amber-400 */
+  --color-warning-muted: #451a03;
+}

@@ -48,14 +48,14 @@ import Icon from '../components/Icon.astro';
               <textarea id="mensaje" name="mensaje" rows={5} required class="input resize-none" placeholder="Cuéntanos en qué podemos ayudarte... (si es sobre un archivo, adjúntalo en la respuesta)"></textarea>
             </div>
             <button type="submit" class="btn btn--primary btn--lg w-full md:w-auto" id="btn-contacto">
-              <Icon name="arrowRight" size={18} class="font-bold" /> Enviar mensaje
+              <Icon name="arrowRight" size={18}  /> Enviar mensaje
             </button>
             <p class="caption-2 text-ink-muted text-center md:text-left">Respondemos en menos de 2 horas hábiles (lunes a viernes 9:00-18:00).</p>
             <div id="msg-contacto" class="mt-4 hidden"></div>
           </form>
         </div>
 
-  <script>
+  <script nonce={Astro.locals.cspNonce}>
     function getCsrfToken() {
       const match = document.cookie.match(/csrf_token=([^;]+)/);
       return match ? match[1] : '';
@@ -96,9 +96,9 @@ import Icon from '../components/Icon.astro';
         <div>
           <h2 class="heading-4 text-ink mb-6">Otros canales</h2>
           <div class="space-y-6">
-            <a href="mailto:hola@tienda3d.cl" class="flex items-start gap-4 p-5 card">
+            <a href="mailto:hola@tienda3d.cl" class="flex items-start gap-4 p-6 card">
               <div class="icon p-3 text-ink-muted rounded-xl flex-shrink-0">
-                <Icon name="mail" size={22} class="font-bold" />
+                <Icon name="mail" size={22}  />
               </div>
               <div>
                 <h3 class="heading-6 text-ink mb-1">Email</h3>
@@ -106,9 +106,9 @@ import Icon from '../components/Icon.astro';
                 <p class="caption-2 text-ink-muted mt-1">Respuesta < 2 h hábiles</p>
               </div>
             </a>
-            <a href="tel:+56220000000" class="flex items-start gap-4 p-5 card">
+            <a href="tel:+56220000000" class="flex items-start gap-4 p-6 card">
               <div class="icon p-3 text-ink-muted rounded-xl flex-shrink-0">
-                <Icon name="phone" size={22} class="font-bold" />
+                <Icon name="phone" size={22}  />
               </div>
               <div>
                 <h3 class="heading-6 text-ink mb-1">Teléfono</h3>
@@ -116,9 +116,9 @@ import Icon from '../components/Icon.astro';
                 <p class="caption-2 text-ink-muted mt-1">Lunes a viernes 9:00-18:00</p>
               </div>
             </a>
-            <div class="flex items-start gap-4 p-5 card">
+            <div class="flex items-start gap-4 p-6 card">
               <div class="icon p-3 text-ink-muted rounded-xl flex-shrink-0">
-                <Icon name="mapPin" size={22} class="font-bold" />
+                <Icon name="mapPin" size={22}  />
               </div>
               <div>
                 <h3 class="heading-6 text-ink mb-1">Taller (sin atención presencial)</h3>
@@ -126,9 +126,9 @@ import Icon from '../components/Icon.astro';
                 <p class="caption-2 text-ink-muted mt-1">Santiago, Región Metropolitana</p>
               </div>
             </div>
-            <div class="flex items-start gap-4 p-5 card">
+            <div class="flex items-start gap-4 p-6 card">
               <div class="icon p-3 text-ink-muted rounded-xl flex-shrink-0">
-                <Icon name="chat" size={22} class="font-bold" />
+                <Icon name="chat" size={22}  />
               </div>
               <div>
                 <h3 class="heading-6 text-ink mb-1">Chat en vivo</h3>

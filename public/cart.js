@@ -81,6 +81,8 @@ const cartCount = document.getElementById('cart-count');
 const cartSubtotal = document.getElementById('cart-subtotal');
 const cartShipping = document.getElementById('cart-shipping');
 const cartTotal = document.getElementById('cart-total');
+const cartError = document.getElementById('cart-error');
+const cartLoading = document.getElementById('cart-loading');
 
 let isOpen = false;
 
@@ -106,7 +108,7 @@ function createItemElement(item) {
   const img = document.createElement('img');
   img.src = item.imagen || '/favicon.svg';
   img.alt = item.nombre;
-  img.className = 'w-16 h-16 object-cover rounded-lg bg-accent-muted flex-shrink-0';
+  img.className = 'w-16 h-16 object-cover rounded-lg flex-shrink-0';
   img.loading = 'lazy';
   div.appendChild(img);
   const content = document.createElement('div');
@@ -148,24 +150,43 @@ function createItemElement(item) {
   return div;
 }
 
-function renderCart() {
-  const cart = loadCart() || [];
-  const { subtotal, shipping, total, itemCount } = calcTotals(cart);
-  cartCount.textContent = itemCount > 99 ? '99+' : itemCount.toString();
-  cartCount.style.display = itemCount > 0 ? 'flex' : 'none';
-  if (cart.length === 0) {
-    cartEmpty.style.display = 'block';
-    cartFooter.classList.add('hidden');
-    return;
+function showLoading(show) {
+  if (cartLoading) cartLoading.style.display = show ? 'block' : 'none';
+}
+
+function showError(msg) {
+  if (cartError) {
+    cartError.textContent = msg;
+    cartError.style.display = msg ? 'block' : 'none';
   }
-  cartEmpty.style.display = 'none';
-  cartFooter.classList.remove('hidden');
-  cartSubtotal.textContent = formatPrice(subtotal);
-  cartShipping.textContent = shipping === 0 ? 'Gratis' : formatPrice(shipping);
-  cartTotal.textContent = formatPrice(total);
-  cartItems.innerHTML = '';
-  cart.forEach(item => cartItems.appendChild(createItemElement(item)));
-  attachItemListeners();
+}
+
+function renderCart() {
+  showLoading(true);
+  showError(null);
+  try {
+    const cart = loadCart() || [];
+    const { subtotal, shipping, total, itemCount } = calcTotals(cart);
+    cartCount.textContent = itemCount > 99 ? '99+' : itemCount.toString();
+    cartCount.style.display = itemCount > 0 ? 'flex' : 'none';
+    if (cart.length === 0) {
+      cartEmpty.style.display = 'block';
+      cartFooter.classList.add('hidden');
+      return;
+    }
+    cartEmpty.style.display = 'none';
+    cartFooter.classList.remove('hidden');
+    cartSubtotal.textContent = formatPrice(subtotal);
+    cartShipping.textContent = shipping === 0 ? 'Gratis' : formatPrice(shipping);
+    cartTotal.textContent = formatPrice(total);
+    cartItems.innerHTML = '';
+    cart.forEach(item => cartItems.appendChild(createItemElement(item)));
+    attachItemListeners();
+  } catch (e) {
+    showError('Error al cargar el carrito');
+  } finally {
+    showLoading(false);
+  }
 }
 
 function attachItemListeners() {
@@ -193,6 +214,7 @@ function attachItemListeners() {
 }
 
 window.addEventListener('cart:updated', renderCart);
+window.addEventListener('cart:error', (e) => showError(e.detail?.message || 'Error en el carrito'));
 window.addEventListener('storage', (e) => { if (e.key === 'tienda3d_cart') renderCart(); });
 document.addEventListener('DOMContentLoaded', renderCart);
 

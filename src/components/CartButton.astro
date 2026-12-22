@@ -1,58 +1,141 @@
 ---
+client:load
+import { useStore } from '../lib/store';
 import Icon from './Icon.astro';
----
 
-<div class="relative overflow-visible" id="cart-button">
-  <button
-    class="btn btn--outline btn--md min-w-[170px] justify-center relative gap-2 overflow-visible"
-    aria-label="Carrito de compras"
-    aria-expanded="false"
-    aria-controls="cart-dropdown"
-    style="overflow: visible;"
-  >
-    <Icon name="shoppingBag" size={20} class="font-bold" />
-    <span class="hidden sm:inline">Carrito</span>
-    <span id="cart-count" class="cart-badge btn-badge" aria-live="polite">0</span>
-  </button>
+interface Props {
+  cspNonce?: string;
+}
 
-  <div
-    id="cart-dropdown"
-    class="absolute right-0 top-full mt-2 w-80 md:w-96 bg-surface-raised border border-border rounded-2xl shadow-xl opacity-0 invisible transform translate-y-2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-50"
-    role="dialog"
-    aria-label="Carrito de compras"
-  >
-    <div class="p-4 border-b border-border flex items-center justify-between">
-      <h3 class="heading-5">Carrito</h3>
-      <button class="text-ink-muted hover:text-ink" aria-label="Cerrar carrito" id="cart-close">
-        <Icon name="x" size={20} class="font-bold" />
-      </button>
-    </div>
+const { cspNonce } = Astro.props;
+const { cart } = useStore();
+const itemCount = cart.reduce((sum, item) => sum + item.cantidad, 0);
+const subtotal = cart.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
+const shipping = subtotal >= 30000 ? 0 : subtotal > 0 ? 3900 : 0;
+const total = subtotal + shipping;
 
-    <div id="cart-items" class="max-h-96 overflow-y-auto p-4 space-y-4">
-      <div id="cart-empty" class="text-center py-8 text-ink">
-        <Icon name="shoppingBag" size={48} class="mx-auto mb-3 text-ink/30" />
-        <p class="body-6">Tu carrito está vacío</p>
-        <a href="/catalogo" class="btn btn--primary btn--sm mt-4 inline-block">Ver catálogo</a>
-      </div>
-    </div>
+let isOpen = false;
 
-    <div id="cart-footer" class="border-t border-border p-4 space-y-3 hidden">
-      <div class="flex justify-between caption-1">
-        <span class="text-ink-muted">Subtotal</span>
-        <span id="cart-subtotal" class="heading-6 text-ink">$0</span>
-      </div>
-      <div class="flex justify-between caption-1">
-        <span class="text-ink-muted">Envío</span>
-        <span id="cart-shipping" class="heading-6 text-ink">Calculando...</span>
-      </div>
-      <div class="flex justify-between pt-2 border-t border-border">
-        <span class="heading-5 text-ink">Total</span>
-        <span id="cart-total" class="heading-5 text-ink">$0</span>
-      </div>
-      <a href="/checkout" class="btn btn--action btn--lg w-full text-center button-lg">Ir al checkout</a>
-      <p class="caption-2 text-ink-muted text-center">Envío gratis desde $30.000</p>
-    </div>
-  </div>
-</div>
+const toggleCart = () => {
+  isOpen = !isOpen;
+  const dropdown = document.getElementById('cart-dropdown');
+  if (dropdown) {
+    dropdown.style.opacity = isOpen ? '1' : '0';
+    dropdown.style.visibility = isOpen ? 'visible' : 'hidden';
+    dropdown.style.transform = isOpen ? 'translateY(0)' : 'translateY(8px)';
+  }
+  const button = document.querySelector('#cart-button button');
+  if (button) button.setAttribute('aria-expanded', isOpen.toString());
+};
 
-<script type="module" src="/cart.js"></script>
+const closeCart = () => toggleCart();
+
+const renderTotals = () => {
+  const subtotalEl = document.getElementById('cart-subtotal');
+  const shippingEl = document.getElementById('cart-shipping');
+  const totalEl = document.getElementById('cart-total');
+  if (subtotalEl) subtotalEl.textContent = `$${subtotal.toLocaleString('es-CL')}`;
+  if (shippingEl) shippingEl.textContent = shipping === 0 ? 'Gratis' : `$${shipping.toLocaleString('es-CL')}`;
+  if (totalEl) totalEl.textContent = `$${total.toLocaleString('es-CL')}`;
+};
+
+const showLoading = (show) => {
+  const loading = document.getElementById('cart-loading');
+  if (loading) loading.style.display = show ? 'block' : 'none';
+};
+
+const showError = (msg) => {
+  const errorEl = document.getElementById('cart-error');
+  if (errorEl) {
+    errorEl.textContent = msg;
+    errorEl.style.display = msg ? 'block' : 'none';
+  }
+};
+
+const renderCart = () => {
+  showLoading(true);
+  showError(null);
+  try {
+    const itemCountEl = document.getElementById('cart-count');
+    const subtotalEl = document.getElementById('cart-subtotal');
+    const shippingEl = document.getElementById('cart-shipping');
+    const totalEl = document.getElementById('cart-total');
+    const emptyEl = document.getElementById('cart-empty');
+    const footerEl = document.getElementById('cart-footer');
+
+    if (itemCountEl) itemCountEl.textContent = itemCount > 99 ? '99+' : itemCount.toString();
+    itemCountEl.style.display = itemCount > 0 ? 'flex' : 'none';
+
+    if (cart.length === 0) {
+      emptyEl.style.display = 'block';
+      footerEl.classList.add('hidden');
+    } else {
+      emptyEl.style.display = 'none';
+      footerEl.classList.remove('hidden');
+      renderTotals();
+      // Render items
+      const itemsContainer = document.getElementById('cart-items');
+      if (itemsContainer) itemsContainer.innerHTML = '';
+      cart.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'flex gap-3 p-3 bg-surface rounded-xl';
+        el.dataset.cartId = item.id;
+        const img = document.createElement('img');
+        img.src = item.imageUrl || '/favicon.svg';
+        img.alt = item.name;
+        img.className = 'w-16 h-16 object-cover rounded-lg flex-shrink-0';
+        img.loading = 'lazy';
+        el.appendChild(img);
+        const content = document.createElement('div');
+        content.className = 'flex-1 min-w-0';
+        const h4 = document.createElement('h4');
+        h4.className = 'heading-6 truncate';
+        h4.textContent = item.name;
+        content.appendChild(h4);
+        const priceP = document.createElement('p');
+        priceP.className = 'caption-2 text-ink-muted';
+        priceP.textContent = `$${item.precio.toLocaleString('es-CL')} c/u`;
+        content.appendChild(priceP);
+        const controls = document.createElement('div');
+        controls.className = 'flex items-center gap-2 mt-2';
+        const decBtn = document.createElement('button');
+        decBtn.className = 'btn btn--outline btn--sm px-2 py-1 button-sm';
+        decBtn.dataset.action = 'decrement';
+        decBtn.setAttribute('aria-label', 'Disminuir');
+        decBtn.textContent = '−';
+        controls.appendChild(decBtn);
+        const qtySpan = document.createElement('span');
+        qtySpan.className = 'heading-6 text-ink w-8 text-center';
+        qtySpan.textContent = item.cantidad.toString();
+        controls.appendChild(qtySpan);
+        const incBtn = document.createElement('button');
+        incBtn.className = 'btn btn--outline btn--sm px-2 py-1 button-sm';
+        incBtn.dataset.action = 'increment';
+        incBtn.setAttribute('aria-label', 'Aumentar');
+        incBtn.textContent = '+';
+        controls.appendChild(incBtn);
+        const remBtn = document.createElement('button');
+        remBtn.className = 'btn btn--outline btn--sm ml-auto text-ink-muted hover:text-red-500 button-sm';
+        remBtn.dataset.action = 'remove';
+        remBtn.setAttribute('aria-label', 'Eliminar');
+        remBtn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>';
+        controls.appendChild(remBtn);
+        content.appendChild(controls);
+        el.appendChild(content);
+        itemsContainer.appendChild(el);
+      });
+    }
+  } catch (e) {
+    showError('Error al cargar el carrito');
+  } finally {
+    showLoading(false);
+  }
+};
+
+// Attach listeners
+document.getElementById('cart-button')?.querySelector('button')?.addEventListener('click', toggleCart);
+document.getElementById('cart-close')?.addEventListener('click', closeCart);
+document.addEventListener('click', (e) => {
+  if (isOpen && !document.getElementById('cart-button')?.contains(e.target)) toggleCart();
+});
+renderCart();

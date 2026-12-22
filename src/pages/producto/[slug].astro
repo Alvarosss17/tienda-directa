@@ -3,6 +3,8 @@ import { getCollection, getEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 
+export const prerender = true;
+
 export async function getStaticPaths() {
   const productos = await getCollection('productos');
   return productos.map((producto) => ({
@@ -15,13 +17,9 @@ interface Props {
   producto?: any;
 }
 
-// In server mode, getStaticPaths is ignored, so we need to fetch the product dynamically
+// Prerendered via getStaticPaths above; getEntry is a fallback if the route is ever served outside prerender.
 const slug = Astro.params?.slug || Astro.props?.params?.slug;
 const producto = Astro.props?.producto || (slug ? await getEntry('productos', slug) : null);
-
-if (!producto) {
-  return Astro.redirect('/404');
-}
 
 if (!producto) {
   return Astro.redirect('/404');
@@ -30,7 +28,7 @@ if (!producto) {
 const { nombre, descripcion, precio, imagenes, material, categoria, badge, specs, incluye, slug: slugFrontmatter } = producto.data;
 
 const canonical = new URL(`/producto/${slug}`, Astro.site);
-const ogImage = imagenes[0] || 'https://tienda-directa.midudev.workers.dev/og-image.jpg';
+const ogImage = imagenes[0] || new URL('/og-image.svg', Astro.site).toString();
 
 const formatPrice = (price: number) => price.toLocaleString('es-CL');
 
@@ -59,7 +57,6 @@ const productSchema = {
   },
   material: material,
   category: categoria === 'resina' ? 'Resina 3D' : 'Filamento 3D',
-  gtin: '',
   mpn: slug,
 };
 
@@ -110,21 +107,34 @@ const PLACEHOLDERS: Record<string, string> = {
   'prototipo-funcional': '/images/placeholders/prototype.svg',
   'miniatura-mago': '/images/placeholders/miniature.svg',
 };
+
+const productImage = imagenes[0] || PLACEHOLDERS[slug] || '/favicon.svg';
 ---
 
 <Layout
   title={`${nombre} · ${formatPrice(precio)} CLP · Tienda3D`}
   description={descripcion}
+  ogImage={imagenes.length > 0 ? new URL(imagenes[0], Astro.site?.toString() ?? 'https://tienda-directa-pink.vercel.app').toString() : undefined}
 >
+  <slot name="head">
+    <meta property="og:type" content="product" />
+    <meta property="og:price:amount" content={precio.toString()} />
+    <meta property="og:price:currency" content="CLP" />
+    <meta property="og:availability" content="instock" />
+    <meta property="og:updated_time" content={new Date().toISOString()} />
+    <meta property="product:brand" content="Tienda3D" />
+    <meta property="product:category" content={categoria === 'resina' ? 'Resina 3D' : 'Filamento 3D'} />
+    <meta property="product:retailer_item_id" content={slug} />
+  </slot>
   <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
   <nav class="container py-4" aria-label="Breadcrumb">
     <ol class="flex items-center gap-2 text-sm text-ink-muted" role="list">
       <li><a href="/" class="hover:text-ink-muted transition-colors">Inicio</a></li>
-      <li><Icon name="chevronRight" size={14} class="font-bold" /></li>
+      <li><Icon name="chevronRight" size={14}  /></li>
       <li><a href="/catalogo" class="hover:text-ink-muted transition-colors">Catálogo</a></li>
-      <li><Icon name="chevronRight" size={14} class="font-bold" /></li>
+      <li><Icon name="chevronRight" size={14}  /></li>
       <li aria-current="page" class="text-ink truncate max-w-xs">{nombre}</li>
     </ol>
   </nav>
@@ -133,7 +143,7 @@ const PLACEHOLDERS: Record<string, string> = {
     <div class="container">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
         <div>
-          <div class="aspect-square bg-surface rounded-2xl overflow-hidden relative mb-6">
+          <div class="aspect-square rounded-2xl overflow-hidden relative mb-6">
             {imagenes.length > 0 ? (
               <img
                 src={imagenes[0]}
@@ -147,11 +157,11 @@ const PLACEHOLDERS: Record<string, string> = {
               <div class="w-full h-full flex items-center justify-center text-ink-muted/30">—</div>
             )}
             {badge && (
-              <span class="absolute top-4 left-4 px-3 py-1 text-sm font-semibold bg-surface text-ink rounded-lg border border-border">
+              <span class="absolute top-4 left-4 px-3 py-1 text-sm font-semibold text-ink rounded-lg border border-border">
                 {badge}
               </span>
             )}
-            <span class="absolute bottom-4 right-4 px-3 py-1 text-sm font-medium bg-surface text-ink rounded-lg border border-border">
+            <span class="absolute bottom-4 right-4 px-3 py-1 text-sm font-medium text-ink rounded-lg border border-border">
               {material} · {categoria === 'resina' ? 'Resina' : 'Filamento'}
             </span>
           </div>
@@ -192,7 +202,7 @@ const PLACEHOLDERS: Record<string, string> = {
                 aria-label="Disminuir cantidad"
                 data-action="decrement"
               >
-                <Icon name="minus" size={18} class="font-bold" />
+                <Icon name="minus" size={18} />
               </button>
               <input
                 type="number"
@@ -210,7 +220,7 @@ const PLACEHOLDERS: Record<string, string> = {
                 aria-label="Aumentar cantidad"
                 data-action="increment"
               >
-                <Icon name="plus" size={18} class="font-bold" />
+                <Icon name="plus" size={18} />
               </button>
             </div>
           </div>
@@ -221,27 +231,27 @@ const PLACEHOLDERS: Record<string, string> = {
             data-slug={slug}
             data-nombre={nombre}
             data-precio={precio}
-            data-imagen={imagenes[0] || ''}
+            data-imagen={productImage}
           >
-            <Icon name="shoppingBag" size={20} class="font-bold" />
+            <Icon name="shoppingBag" size={20} />
             Añadir al carrito
           </button>
 
           <p class="caption-2 text-ink-muted text-center sm:text-left">
-            <Icon name="truck" size={14} class="text-ink-muted font-bold inline mr-1" /> Envío gratis desde $30.000 · Entrega 24 h en Santiago
+            <Icon name="truck" size={14} class="text-ink-muted  inline mr-1" /> Envío gratis desde $30.000 · Entrega 24 h en Santiago
           </p>
 
           <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-border">
             <div class="flex items-center gap-2 caption-2 text-ink-muted">
-              <Icon name="rotateCcw" size={16} class="text-ink-muted font-bold" />
+              <Icon name="rotateCcw" size={16} class="text-ink-muted " />
               <span>14 días para cambios</span>
             </div>
             <div class="flex items-center gap-2 caption-2 text-ink-muted">
-              <Icon name="shieldCheck" size={16} class="text-ink-muted font-bold" />
+              <Icon name="shieldCheck" size={16} class="text-ink-muted " />
               <span>Garantía de impresión</span>
             </div>
             <div class="flex items-center gap-2 caption-2 text-ink-muted">
-              <Icon name="creditCard" size={16} class="text-ink-muted font-bold" />
+              <Icon name="creditCard" size={16} class="text-ink-muted " />
               <span>Pago seguro</span>
             </div>
           </div>
@@ -267,7 +277,7 @@ const PLACEHOLDERS: Record<string, string> = {
             <ul class="space-y-3" role="list">
               {incluye?.map((item: string) => (
                 <li class="flex items-start gap-3 body-6 text-ink-muted">
-                  <Icon name="check" size={18} class="text-ink-muted font-bold flex-shrink-0 mt-0.5" />
+                  <Icon name="check" size={18} class="text-ink-muted flex-shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -275,9 +285,9 @@ const PLACEHOLDERS: Record<string, string> = {
           </section>
 
           {material === 'Resina Castable' && (
-            <section class="bg-surface border border-border rounded-xl p-6" aria-labelledby="castable-title">
+            <section class="border border-border rounded-xl p-6" aria-labelledby="castable-title">
               <h2 id="castable-title" class="font-semibold text-ink mb-2 flex items-center gap-2">
-                <Icon name="info" size={18} class="text-ink-muted font-bold" />
+                <Icon name="info" size={18} class="text-ink-muted" />
                 Importante para fundición
               </h2>
               <p class="text-sm text-amber-800">
@@ -292,7 +302,7 @@ const PLACEHOLDERS: Record<string, string> = {
           <h3 class="font-semibold text-ink">¿Necesitas algo a medida?</h3>
           <p class="text-sm text-ink-muted">Subes tu STL, te cotizamos en minutos. Revisión de geometría gratis.</p>
           <a href="/contacto?asunto=personalizado" class="btn btn--outline btn--lg w-full">
-            <Icon name="upload" size={18} class="font-bold" /> Cotizar pieza personalizada
+            <Icon name="upload" size={18} /> Cotizar pieza personalizada
           </a>
 
           <div class="pt-4 border-t border-border space-y-3">
@@ -338,18 +348,18 @@ const PLACEHOLDERS: Record<string, string> = {
                   <div class="aspect-square bg-surface relative overflow-hidden">
                     <img src={placeholder} alt="" class="absolute inset-0 w-full h-full object-cover" loading={isAboveFold ? 'eager' : 'lazy'} fetchpriority={isAboveFold ? 'high' : undefined} decoding="async" />
                     {p.data.badge && (
-                      <span class="absolute top-3 left-3 px-2 py-1 text-xs font-semibold bg-surface text-ink rounded border border-border">{p.data.badge}</span>
+                      <span class="absolute top-3 left-3 px-2 py-1 text-xs font-semibold text-ink rounded border border-border">{p.data.badge}</span>
                     )}
-                    <span class="absolute bottom-3 right-3 px-2 py-1 text-xs font-medium bg-surface text-ink rounded border border-border">
-                      {p.data.categoria === 'resina' ? '💎 Resina' : '🧱 Filamento'}
+                    <span class="absolute bottom-3 right-3 px-2 py-1 text-xs font-medium text-ink rounded border border-border">
+                      {p.data.categoria === 'resina' ? 'Resina' : 'Filamento'}
                     </span>
                   </div>
-                  <div class="p-5">
+                  <div class="p-6">
                     <h3 class="heading-6 text-ink mb-1 line-clamp-1">{p.data.nombre}</h3>
                     <p class="body-6 text-ink-muted mb-3 line-clamp-2">{p.data.descripcion}</p>
                     <div class="flex items-center justify-between">
                       <span class="heading-5 text-ink">${p.data.precio.toLocaleString('es-CL')}</span>
-                      <Icon name="arrowRight" size={16} class="text-ink-muted font-bold" />
+                      <Icon name="arrowRight" size={16} class="text-ink-muted" />
                     </div>
                   </div>
                 </a>
@@ -361,7 +371,7 @@ const PLACEHOLDERS: Record<string, string> = {
     </section>
   )}
 
-  <script type="module">
+  <script type="module" nonce={Astro.locals.cspNonce}>
     document.addEventListener('DOMContentLoaded', () => {
       const qtyInput = document.getElementById('cantidad');
       const decrementBtn = document.querySelector('[data-action="decrement"]');

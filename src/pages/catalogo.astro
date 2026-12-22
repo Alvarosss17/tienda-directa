@@ -48,7 +48,31 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
 <Layout title="Catálogo · Tienda3D" description="Explora piezas de impresión 3D en resina y filamento: miniaturas, joyería, prototipos, organizadores. Envío gratis desde $30.000, entrega en 24 h." noindex={hasParams}>
   <slot name="head">
     {hasParams && (
-      <link rel="canonical" href={new URL('/catalogo', Astro.site).toString()} />
+      <>
+        <link rel="canonical" href={new URL('/catalogo', Astro.site).toString()} />
+        <script type="application/ld+json" set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: `Catálogo Tienda3D - ${filter ? categoriasLabel[filter] || filter : 'Todos'} ${sort ? `(${sort})` : ''}`,
+          description: `Piezas de impresión 3D filtradas: ${filter ? categoriasLabel[filter] || filter : 'todas'} ${sort ? `ordenadas por ${sort}` : ''}.`,
+          numberOfItems: filtered.length,
+          itemListElement: filtered.map((producto, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+              '@type': 'Product',
+              name: producto.data.nombre,
+              url: new URL(`/producto/${producto.data.slug}`, Astro.site).toString(),
+              image: PLACEHOLDERS[producto.data.slug] || '/images/placeholders/generic.svg',
+              description: producto.data.descripcion,
+              sku: producto.data.slug,
+              brand: { '@type': 'Brand', name: 'Tienda3D' },
+              category: producto.data.categoria === 'resina' ? 'Resina 3D' : 'Filamento 3D',
+              offers: { '@type': 'Offer', priceCurrency: 'CLP', price: producto.data.precio, availability: 'https://schema.org/InStock' }
+            }
+          }))
+        })} />
+      </>
     )}
     {!hasParams && (
       <script type="application/ld+json" set:html={JSON.stringify({
@@ -88,40 +112,39 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
       </header>
 
       <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
-        <button onclick="setFilter('todos')" class={`btn ${filter === undefined || filter === 'todos' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === undefined || filter === 'todos' ? true : false} data-filter="todos">Todos</button>
-        <button onclick="setFilter('resina')" class={`btn ${filter === 'resina' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'resina'} data-filter="resina">Resina</button>
-        <button onclick="setFilter('filamento')" class={`btn ${filter === 'filamento' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'filamento'} data-filter="filamento">Filamento</button>
-        <button onclick="setFilter('destacado')" class={`btn ${filter === 'destacado' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'destacado'} data-filter="destacado">Destacados</button>
-        <button onclick="setFilter('oferta')" class={`btn ${filter === 'oferta' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'oferta'} data-filter="oferta">Ofertas</button>
+        <button class={`btn ${filter === undefined || filter === 'todos' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === undefined || filter === 'todos' ? true : false} data-filter="todos">Todos</button>
+        <button class={`btn ${filter === 'resina' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'resina'} data-filter="resina">Resina</button>
+        <button class={`btn ${filter === 'filamento' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'filamento'} data-filter="filamento">Filamento</button>
+        <button class={`btn ${filter === 'destacado' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'destacado'} data-filter="destacado">Destacados</button>
+        <button class={`btn ${filter === 'oferta' ? 'btn--primary' : 'btn--outline'} btn--sm`} aria-pressed={filter === 'oferta'} data-filter="oferta">Ofertas</button>
         <div class="caption-2 text-ink-muted px-3 py-2 bg-surface-raised rounded-lg hidden sm:flex items-center gap-1">Ordenar por:</div>
-        <button onclick="setSort('orden')" class={`btn btn--outline btn--sm ${sort === 'orden' ? 'btn--primary' : ''}`} aria-pressed={sort === 'orden'} data-sort="orden">Recomendado</button>
-        <button onclick="setSort('precio-asc')" class={`btn btn--outline btn--sm ${sort === 'precio-asc' ? 'btn--primary' : ''}`} aria-pressed={sort === 'precio-asc'} data-sort="precio-asc">Precio: menor a mayor</button>
-        <button onclick="setSort('precio-desc')" class={`btn btn--outline btn--sm ${sort === 'precio-desc' ? 'btn--primary' : ''}`} aria-pressed={sort === 'precio-desc'} data-sort="precio-desc">Precio: mayor a menor</button>
-        <button onclick="setSort('destacado')" class={`btn btn--outline btn--sm ${sort === 'destacado' ? 'btn--primary' : ''}`} aria-pressed={sort === 'destacado'} data-sort="destacado">Más vendidos</button>
+        <button class={`btn btn--outline btn--sm ${sort === 'orden' ? 'btn--primary' : ''}`} aria-pressed={sort === 'orden'} data-sort="orden">Recomendado</button>
+        <button class={`btn btn--outline btn--sm ${sort === 'precio-asc' ? 'btn--primary' : ''}`} aria-pressed={sort === 'precio-asc'} data-sort="precio-asc">Precio: menor a mayor</button>
+        <button class={`btn btn--outline btn--sm ${sort === 'precio-desc' ? 'btn--primary' : ''}`} aria-pressed={sort === 'precio-desc'} data-sort="precio-desc">Precio: mayor a menor</button>
+        <button class={`btn btn--outline btn--sm ${sort === 'destacado' ? 'btn--primary' : ''}`} aria-pressed={sort === 'destacado'} data-sort="destacado">Más vendidos</button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" role="list">
+      <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" role="list">
         {filtered.map((producto, i) => {
           const placeholder = PLACEHOLDERS[producto.data.slug] || '/images/placeholders/generic.svg';
           const isAboveFold = i < 4; // First row on xl (4), first 2 rows on lg (3), first row on sm (2)
           return (
-            <article class="card overflow-hidden group" role="listitem" data-categoria={producto.data.categoria}>
+            <article class="card overflow-hidden group p-3 lg:p-10 rounded-lg border-[0.5px]" role="listitem" data-categoria={producto.data.categoria}>
               <a href={`/producto/${producto.data.slug}`} class="block">
-                <div class="aspect-square bg-surface relative overflow-hidden">
+                <div class="aspect-square relative overflow-hidden">
                   <img src={placeholder} alt="" class="absolute inset-0 w-full h-full object-cover" loading={isAboveFold ? 'eager' : 'lazy'} fetchpriority={isAboveFold ? 'high' : undefined} decoding="async" />
                   {producto.data.badge && (
                     <span class="badge absolute top-3 left-3">{producto.data.badge}</span>
                   )}
-                  <span class="caption-2 absolute bottom-3 right-3 px-2 py-1 font-medium bg-surface text-ink rounded">
+                  <span class="caption-2 absolute bottom-3 right-3 px-2 py-1 font-medium text-ink rounded hidden sm:block">
                     {producto.data.categoria === 'resina' ? 'Resina' : 'Filamento'}
                   </span>
                 </div>
-                <div class="p-5">
-                  <h3 class="heading-6 text-ink mb-1 line-clamp-1">{producto.data.nombre}</h3>
-                  <p class="body-6 text-ink-muted mb-3 line-clamp-2">{producto.data.descripcion}</p>
+                <div class="p-3 lg:p-6">
+                  <h3 class="body-2 text-ink mb-1 line-clamp-4">{producto.data.nombre}</h3>
                   <div class="flex items-center justify-between">
-                    <span class="heading-5 text-ink">${producto.data.precio.toLocaleString('es-CL')}</span>
-                    <Icon name="arrowRight" size={16} class="text-ink-muted font-bold" />
+                    <span class="caption-5 text-ink">${producto.data.precio.toLocaleString('es-CL')}</span>
+                    <Icon name="arrowRight" size={16} class="text-ink-muted" />
                   </div>
                 </div>
               </a>
@@ -143,7 +166,7 @@ else if (sort === 'orden') filtered.sort((a, b) => (a.data.orden ?? 999) - (b.da
     </div>
   </section>
 
-  <script>
+  <script nonce={Astro.locals.cspNonce}>
     function setFilter(categoria) {
       const url = new URL(window.location);
       url.searchParams.set('categoria', categoria);

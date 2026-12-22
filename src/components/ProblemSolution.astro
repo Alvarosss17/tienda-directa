@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 ---
 
-<section id="problema-solucion" class="section bg-surface" aria-labelledby="problema-title">
+<section id="problema-solucion" class="section" aria-labelledby="problema-title">
   <div class="container">
     <header class="text-center max-w-2xl mx-auto mb-16">
       <h2 id="problema-title" class="heading-2 leading-tight text-balance">
@@ -32,24 +32,22 @@ import Icon from './Icon.astro';
       </article>
     </div>
 
-    <div class="mt-16 divider" />
-
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto mt-12">
       <article>
-        <Icon name="checkCircle" size={26} class="text-success mb-4" aria-hidden="true" />
+        <Icon name="checkCircle" size={26} class="text-ink-muted mb-4" aria-hidden="true" />
         <h3 class="heading-4 mb-3">Nuestra solución: taller directo en Chile</h3>
         <ul class="space-y-3 body-6 text-ink-muted text-pretty">
-          <li class="flex items-start gap-3"><Icon name="check" size={18} class="text-success font-bold flex-shrink-0 mt-0.5" aria-hidden="true" /> Imprimimos, curamos y enviamos desde Santiago en <strong>24 h hábiles</strong>.</li>
-          <li class="flex items-start gap-3"><Icon name="check" size={18} class="text-success font-bold flex-shrink-0 mt-0.5" aria-hidden="true" /> <strong>Envío gratis desde $30.000</strong>, empaque anti-choque incluido.</li>
-          <li class="flex items-start gap-3"><Icon name="check" size={18} class="text-success font-bold flex-shrink-0 mt-0.5" aria-hidden="true" /> Revisamos geometría y orientación <strong>gratis</strong> antes de imprimir.</li>
-          <li class="flex items-start gap-3"><Icon name="check" size={18} class="text-success font-bold flex-shrink-0 mt-0.5" aria-hidden="true" /> Equipo maker en Chile responde en <strong>&lt; 2 h hábiles</strong>. Sin bots.</li>
-          <li class="flex items-start gap-3"><Icon name="check" size={18} class="text-success font-bold flex-shrink-0 mt-0.5" aria-hidden="true" /> Garantía de calidad: reimprimimos gratis si hay defecto. <strong>14 días</strong> para cambios.</li>
+          <li class="flex items-start gap-3"><Icon name="check" size={18} class="text-ink flex-shrink-0 mt-0.5" aria-hidden="true" /> Imprimimos, curamos y enviamos desde Santiago en <strong>24 h hábiles</strong>.</li>
+          <li class="flex items-start gap-3"><Icon name="check" size={18} class="text-ink flex-shrink-0 mt-0.5" aria-hidden="true" /> <strong>Envío gratis desde $30.000</strong>, empaque anti-choque incluido.</li>
+          <li class="flex items-start gap-3"><Icon name="check" size={18} class="text-ink flex-shrink-0 mt-0.5" aria-hidden="true" /> Revisamos geometría y orientación <strong>gratis</strong> antes de imprimir.</li>
+          <li class="flex items-start gap-3"><Icon name="check" size={18} class="text-ink flex-shrink-0 mt-0.5" aria-hidden="true" /> Equipo maker en Chile responde en <strong>&lt; 2 h hábiles</strong>. Sin bots.</li>
+          <li class="flex items-start gap-3"><Icon name="check" size={18} class="text-ink flex-shrink-0 mt-0.5" aria-hidden="true" /> Garantía de calidad: reimprimimos gratis si hay defecto. <strong>14 días</strong> para cambios.</li>
         </ul>
       </article>
 
       <article>
-        <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-surface flex items-center justify-center">
-          <img src="/images/placeholders/generic.svg" alt="Taller de impresión 3D en Chile" class="w-full h-full object-cover" loading="lazy" />
+        <div class="aspect-[4/3] rounded-2xl overflow-hidden flex items-center justify-center">
+          <img src="/images/hero-scene.webp" alt="Taller de impresión 3D en Chile" class="w-full h-full object-cover" loading="lazy" />
         </div>
         <p class="caption-1 text-center text-ink-muted mt-4">Producción local, control total, entrega rápida</p>
       </article>

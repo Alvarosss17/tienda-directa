@@ -3,19 +3,25 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import CartButton from './CartButton.astro';
 
+interface Props {
+  cspNonce?: string;
+}
+
+const { cspNonce } = Astro.props;
+
 const navLinks = [
   { href: '/', label: 'Inicio' },
   { href: '/sobre-nosotros', label: 'Nosotros' },
   { href: '/catalogo', label: 'Catálogo' },
   { href: '/contacto', label: 'Contacto' },
 ];
----
 
-<nav class="sticky top-0 z-50 bg-surface/95 backdrop-blur-xl border-b border-border overflow-visible" aria-label="Navegación principal">
-  <div class="container flex items-center justify-between py-9 px-0">
+---
+<nav class="sticky top-0 z-50 backdrop-blur-xl border-b border-border overflow-visible" aria-label="Navegación principal">
+  <div class="container flex items-center justify-between py-7 px-4">
     <Logo />
     {navLinks.length > 0 && (
-      <ul class="flex items-center gap-8 text-sm font-medium text-ink text-pretty">
+      <ul class="hidden sm:flex items-center gap-8 text-sm font-medium text-ink text-pretty">
         {navLinks.map((link) => (
           <li>
             <a href={link.href} class="hover:text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] body-5">
@@ -25,12 +31,30 @@ const navLinks = [
         ))}
       </ul>
     )}
-    <div class="flex items-center gap-4 hidden sm:flex">
-      <CartButton />
+
+    <div class="flex items-center gap-4">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="p-2 rounded-lg bg-surface-raised/80 hover:bg-surface ring-1 ring-border hover:ring-ink/20 text-ink transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        aria-label="Cambiar tema"
+        aria-pressed="false"
+      >
+        <Icon name="sun" size={20} class="text-ink hidden dark:block" aria-hidden="true" />
+        <Icon name="moon" size={20} class="text-ink block dark:hidden" aria-hidden="true" />
+      </button>
+
+      <a href="/carrito" class="btn btn--secondary btn--md min-w-[170px] justify-center whitespace-nowrap button-md" aria-label="Ver carrito">
+        <Icon name="shoppingBag" size={20} />
+        <span class="hidden sm:inline-block">Carrito</span>
+      </a>
+
       <a href="/contacto" class="btn btn--primary btn--md min-w-[170px] justify-center whitespace-nowrap button-md">
-        <Icon name="phone" size={20} class="font-bold" /> Contacto
-        <Icon name="arrowRight" size={16} class="ml-1 font-bold" />
+        <Icon name="phone" size={20} />
+        Contacto
+        <Icon name="arrowRight" size={16} class="ml-1" />
       </a>
     </div>
   </div>
 </nav>
+</header>

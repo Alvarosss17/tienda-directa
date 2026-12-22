@@ -2,7 +2,7 @@
 nombre: "Guerrero 28 mm Resina"
 descripcion: "Miniatura de guerra 28 mm con detalle facial, armadura y arma. Base incluida. Pintura lista para acrílicos. Pack de 3 unidades con poses diferentes."
 precio: 9990
-imagenes: []
+imagenes: ["/images/placeholders/miniature.svg"]
 material: "Resina Standard Gris"
 categoria: "resina"
 slug: "miniatura-guerrero"

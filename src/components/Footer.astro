@@ -2,6 +2,12 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 
+interface Props {
+  cspNonce?: string;
+}
+
+const { cspNonce } = Astro.props;
+
 const footerLinks = {
   empresa: [
     { href: '/sobre-nosotros', label: 'Sobre nosotros' },
@@ -31,13 +37,13 @@ const features = [
 
 const social = [
   { icon: 'facebook', href: 'https://facebook.com/tienda3d', label: 'Facebook' },
-  { icon: 'instagram', href: 'https://instagram.com/tienda3d', label: 'Instagram' },
+  { icon: 'instagram', href: 'https://www.instagram.com/vark.cl/', label: 'Instagram' },
   { icon: 'twitter', href: 'https://twitter.com/tienda3d', label: 'Twitter' },
   { icon: 'mail', href: 'mailto:hola@tienda3d.cl', label: 'Email' },
 ];
 ---
 
-<footer class="border-t border-border bg-surface" role="contentinfo">
+<footer class="border-t border-border" role="contentinfo">
   <div class="max-w-7xl mx-auto px-6 py-28 pb-40">
     <div class="grid grid-cols-1 md:grid-cols-6 gap-8 md:gap-10 mb-12 md:mb-14">
       <div class="md:col-span-2">
@@ -47,37 +53,43 @@ const social = [
         </p>
         <div class="mt-6 flex gap-4">
           {social.map((s) => (
-            <a href={s.href} class="icon p-2 text-ink-muted hover:text-ink-muted rounded-lg bg-surface-raised transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-label={s.label} target="_blank" rel="noopener noreferrer">
-              <Icon name={s.icon} size={20} class="font-bold" />
+            <a href={s.href} class="icon p-2 text-ink-muted hover:text-ink transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-label={s.label} target="_blank" rel="noopener noreferrer">
+              <Icon name={s.icon} size={20}  />
             </a>
           ))}
         </div>
       </div>
-      <nav aria-label="Empresa">
-        <h3 class="heading-5 mb-4">Empresa</h3>
-        <ul class="space-y-2 body-6 text-ink text-pretty">
-          {footerLinks.empresa.map((link) => (
-            <li><a href={link.href} class="hover:text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
-          ))}
-        </ul>
-      </nav>
-      <nav aria-label="Ayuda">
-        <h3 class="heading-5 mb-4">Ayuda</h3>
-        <ul class="space-y-2 body-6 text-ink text-pretty">
-          {footerLinks.ayuda.map((link) => (
-            <li><a href={link.href} class="hover:text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
-          ))}
-        </ul>
-      </nav>
-      <nav aria-label="Legal">
-        <h3 class="heading-5 mb-4">Legal</h3>
-        <ul class="space-y-2 body-6 text-ink text-pretty">
-          {footerLinks.legal.map((link) => (
-            <li><a href={link.href} class="hover:text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
-          ))}
-        </ul>
-      </nav>
-      <div>
+
+      <div class="md:col-span-2">
+        <div class="grid grid-cols-3 gap-6">
+          <nav aria-label="Empresa">
+            <h3 class="heading-5 mb-4">Empresa</h3>
+            <ul class="space-y-2 body-6 text-ink text-pretty">
+              {footerLinks.empresa.map((link) => (
+                <li><a href={link.href} class="hover:text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Ayuda">
+            <h3 class="heading-5 mb-4">Ayuda</h3>
+            <ul class="space-y-2 body-6 text-ink text-pretty">
+              {footerLinks.ayuda.map((link) => (
+                <li><a href={link.href} class="hover:text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Legal">
+            <h3 class="heading-5 mb-4">Legal</h3>
+            <ul class="space-y-2 body-6 text-ink text-pretty">
+              {footerLinks.legal.map((link) => (
+                <li><a href={link.href} class="hover:text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">{link.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="md:col-span-2">
         <h3 class="heading-5 mb-4">Suscríbete</h3>
         <p class="body-6 text-ink text-pretty mb-3">Ofertas exclusivas y novedades. Sin spam.</p>
         <form class="flex gap-2" id="form-newsletter">
@@ -93,7 +105,7 @@ const social = [
       {features.map((f) => (
         <div class="flex gap-3">
           <span class="icon p-2.5 text-ink-muted rounded-lg flex-shrink-0">
-            <Icon name={f.icon} size={20} class="font-bold" />
+            <Icon name={f.icon} size={20}  />
           </span>
           <div>
             <p class="heading-5">{f.label}</p>
@@ -109,7 +121,7 @@ const social = [
     </div>
   </div>
 
-  <script>
+  <script nonce={cspNonce}>
     function getCsrfToken() {
       const match = document.cookie.match(/csrf_token=([^;]+)/);
       return match ? match[1] : '';

@@ -2,7 +2,7 @@
 nombre: "Organizador Modular PLA+"
 descripcion: "Set de 5 piezas para escritorio: lapicero, porta clips, bandeja tarjetas, soporte teléfono, gancho llaves. Sistema modular encastrable. Colores a elección entre 8 opciones PLA+."
 precio: 15990
-imagenes: []
+imagenes: ["/images/placeholders/organizer.svg"]
 material: "PLA+"
 categoria: "filamento"
 badge: "Oferta"

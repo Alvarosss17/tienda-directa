@@ -1,12 +1,4 @@
 {
-  "functions": {
-    "**/*.{js,ts,jsx,tsx}": {
-      "runtime": "nodejs22.x"
-    },
-    "**/*.func/**": {
-      "runtime": "nodejs22.x"
-    }
-  },
   "headers": [
     {
       "source": "/(.*)",
