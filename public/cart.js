@@ -72,8 +72,12 @@ function calcTotals(cart) {
 }
 
 // --- Dropdown del carrito en el header (solo si existe el botón) ---
-const cartButton = document.getElementById('cart-button');
-if (cartButton) {
+// Se ejecuta en DOMContentLoaded porque cart.js vive en el <head> y el
+// botón del header está más abajo en el body.
+document.addEventListener('DOMContentLoaded', () => {
+  const cartButton = document.getElementById('cart-button');
+  if (!cartButton) return;
+
   const cartDropdown = document.getElementById('header-cart-dropdown');
   const cartClose = document.getElementById('header-cart-close');
   const cartItems = document.getElementById('header-cart-items');
@@ -225,8 +229,8 @@ if (cartButton) {
   window.addEventListener('cart:updated', renderCart);
   window.addEventListener('cart:error', (e) => showError(e.detail?.message || 'Error en el carrito'));
   window.addEventListener('storage', (e) => { if (e.key === 'tienda3d_cart') renderCart(); });
-  document.addEventListener('DOMContentLoaded', renderCart);
-}
+  renderCart();
+});
 
 // Exponer globales para que cart.astro y checkout.astro los usen
 window.addToCart = addToCart;
