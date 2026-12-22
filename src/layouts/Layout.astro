@@ -93,6 +93,7 @@ const cspNonce = Astro.locals.cspNonce;
     )}
 
     <slot name="head" />
+    <script nonce={cspNonce} src="/cart.js"></script>
   </head>
   <body class="min-h-svh overflow-x-clip">
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
@@ -101,8 +102,6 @@ const cspNonce = Astro.locals.cspNonce;
       <slot />
     </main>
     <Footer cspNonce={cspNonce} />
-    <script nonce={cspNonce} src="/cart.js"></script>
-
     <script is:inline nonce={cspNonce}>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
@@ -145,6 +144,5 @@ const cspNonce = Astro.locals.cspNonce;
         });
       });
     </script>
-    <script nonce={cspNonce} src="/cart.js"></script>
   </body>
 </html>
