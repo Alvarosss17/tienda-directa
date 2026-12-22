@@ -11,7 +11,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "npm run build && vercel --prod"
+    "deploy": "npm run build && vercel --prod",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:local": "cross-env BASE_URL=http://localhost:4321 playwright test",
+    "test:e2e:prod": "cross-env BASE_URL=https://tienda-directa-pink.vercel.app playwright test"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -32,6 +37,8 @@
     "esbuild": true
   },
   "devDependencies": {
-    "@types/nodemailer": "^8.0.2"
+    "@playwright/test": "^1.66.1",
+    "@types/nodemailer": "^8.0.2",
+    "cross-env": "^10.1.0"
   }
 }
