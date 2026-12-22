@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const { subtotal, shipping, total, itemCount } = calcTotals(cart);
       if (cartCount) {
         cartCount.textContent = itemCount > 99 ? '99+' : itemCount.toString();
-        cartCount.style.display = itemCount > 0 ? 'flex' : 'none';
+        cartCount.classList.toggle('hidden', itemCount === 0);
       }
       if (cart.length === 0) {
         if (cartEmpty) cartEmpty.style.display = 'block';

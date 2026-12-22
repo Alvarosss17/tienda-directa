@@ -13,12 +13,12 @@ const { cspNonce } = Astro.props;
     type="button"
     aria-expanded="false"
     aria-label="Carrito"
-    class="p-2 rounded-lg bg-surface-raised/80 hover:bg-surface ring-1 ring-border text-ink transition-all duration-200"
+    class="relative p-2 rounded-lg bg-surface-raised/80 hover:bg-surface ring-1 ring-border text-ink transition-all duration-200"
   >
     <Icon name="shoppingBag" size="20" />
     <span
       id="header-cart-count"
-      class="absolute top-[-2px] right-[-2px] z-10 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-ink text-[10px] font-bold opacity-0 transition-opacity duration-200"
+      class="absolute top-[-2px] right-[-2px] z-10 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-ink text-[10px] font-bold transition-opacity duration-200 hidden"
     >
       0
     </span>
