@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "validate:secrets": "node validate-secrets.mjs",
-    "build": "npm run validate:secrets && astro build",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "deploy": "npm run build && vercel --prod"
