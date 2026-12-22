@@ -46,8 +46,16 @@ import Icon from '../components/Icon.astro';
       </div>
     </div>
   </section>
-  <script type="module" nonce={Astro.locals.cspNonce}>
+  <script nonce={Astro.locals.cspNonce}>
     document.addEventListener('DOMContentLoaded', () => {
+      if (typeof window.getCart !== 'function') {
+        // cart.js aún no se ha ejecutado; reintentar en breve
+        setTimeout(() => {
+          // re-ejecutar todo el bloque de inicialización
+          location.reload();
+        }, 100);
+        return;
+      }
       const itemsContainer = document.getElementById('cart-items');
       const summaryContainer = document.getElementById('cart-summary');
       const btnGoCheckout = document.getElementById('btn-go-checkout');

@@ -183,6 +183,11 @@ import Icon from '../components/Icon.astro';
     }
 
     function init() {
+      if (typeof window.getCart !== 'function') {
+        // cart.js aún no se ha ejecutado; reintentar en breve
+        setTimeout(init, 50);
+        return;
+      }
       const itemsContainer = document.getElementById('checkout-items');
       const summaryContainer = document.getElementById('checkout-summary');
       const btnPlaceOrder = document.getElementById('btn-place-order');

@@ -101,7 +101,7 @@ const cspNonce = Astro.locals.cspNonce;
       <slot />
     </main>
     <Footer cspNonce={cspNonce} />
-    <script type="module" nonce={cspNonce} src="/cart.js"></script>
+    <script nonce={cspNonce} src="/cart.js"></script>
 
     <script is:inline nonce={cspNonce}>
       if ('serviceWorker' in navigator) {
@@ -145,6 +145,6 @@ const cspNonce = Astro.locals.cspNonce;
         });
       });
     </script>
-    <script type="module" nonce={cspNonce} src="/cart.js"></script>
+    <script nonce={cspNonce} src="/cart.js"></script>
   </body>
 </html>
