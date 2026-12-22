@@ -1,0 +1,584 @@
+{
+  ".claude/launch.json": {
+    "mtime": 1797386292.4795673,
+    "seen": 1797902021.1116352,
+    "ast_hash": "066c7d9f5c2eeed113274ed58eb899d7",
+    "semantic_hash": "066c7d9f5c2eeed113274ed58eb899d7"
+  },
+  ".github/workflows/auto-deploy.yml": {
+    "mtime": 1797052355.827702,
+    "seen": 1797902021.1116407,
+    "ast_hash": "24d0895ee557a0067aff6f337b5458ad",
+    "semantic_hash": "24d0895ee557a0067aff6f337b5458ad"
+  },
+  "C\uf03aUsersAlvarotienda-directapatch-vercel-runtime.js": {
+    "mtime": 1797466097.9421103,
+    "seen": 1797902021.1116447,
+    "ast_hash": "81412f9ad45e8ae0c3d04c189fe66be2",
+    "semantic_hash": "81412f9ad45e8ae0c3d04c189fe66be2"
+  },
+  "astro.config.mjs": {
+    "mtime": 1797471675.5102346,
+    "seen": 1797902021.1116464,
+    "ast_hash": "048e32574a12468dc8a9906a94b5e8ab",
+    "semantic_hash": "048e32574a12468dc8a9906a94b5e8ab"
+  },
+  "package.json": {
+    "mtime": 1797466834.1412647,
+    "seen": 1797902021.111648,
+    "ast_hash": "88694a192423b0ceac9453b6040dc949",
+    "semantic_hash": "88694a192423b0ceac9453b6040dc949"
+  },
+  "patch-vercel-runtime.cjs": {
+    "mtime": 1797466110.3182013,
+    "seen": 1797902021.1116493,
+    "ast_hash": "81412f9ad45e8ae0c3d04c189fe66be2",
+    "semantic_hash": "81412f9ad45e8ae0c3d04c189fe66be2"
+  },
+  "public/cart.js": {
+    "mtime": 1797529505.396668,
+    "seen": 1797902021.1116502,
+    "ast_hash": "815ced5a0fbc9317e898be9420b0b522",
+    "semantic_hash": "815ced5a0fbc9317e898be9420b0b522"
+  },
+  "public/sw.js": {
+    "mtime": 1797473515.3117461,
+    "seen": 1797902021.1116514,
+    "ast_hash": "e0c5add82b046a6bd471b0d96f564350",
+    "semantic_hash": "e0c5add82b046a6bd471b0d96f564350"
+  },
+  "render_stl_blender.py": {
+    "mtime": 1797476850.1677327,
+    "seen": 1797902021.1116524,
+    "ast_hash": "f093d9d27e50a900e73da1385409405d",
+    "semantic_hash": "f093d9d27e50a900e73da1385409405d"
+  },
+  "skills-lock.json": {
+    "mtime": 1797023845.4707825,
+    "seen": 1797902021.1116533,
+    "ast_hash": "539005de6408b33ee5f30d46b07409f0",
+    "semantic_hash": "539005de6408b33ee5f30d46b07409f0"
+  },
+  "src/components/Benefits.astro": {
+    "mtime": 1797478456.1703506,
+    "seen": 1797902021.1116543,
+    "ast_hash": "2c0cba4fc147e61f2afcac29a0a0d6c2",
+    "semantic_hash": "2c0cba4fc147e61f2afcac29a0a0d6c2"
+  },
+  "src/components/CartButton.astro": {
+    "mtime": 1797544670.1505456,
+    "seen": 1797902021.1116557,
+    "ast_hash": "9353c6ce6640fd354fa05ccbfbd9bca1",
+    "semantic_hash": "9353c6ce6640fd354fa05ccbfbd9bca1"
+  },
+  "src/components/FAQ.astro": {
+    "mtime": 1797543386.8337412,
+    "seen": 1797902021.1116567,
+    "ast_hash": "e4921b47b9542b500133cb4ce1779d88",
+    "semantic_hash": "e4921b47b9542b500133cb4ce1779d88"
+  },
+  "src/components/FinalCta.astro": {
+    "mtime": 1797543395.4268663,
+    "seen": 1797902021.1116576,
+    "ast_hash": "dad9a1f5f4fb441dde1090b522bbedbe",
+    "semantic_hash": "dad9a1f5f4fb441dde1090b522bbedbe"
+  },
+  "src/components/Footer.astro": {
+    "mtime": 1797543798.3933518,
+    "seen": 1797902021.1116588,
+    "ast_hash": "181809cfea0e277b6d8cdba812aceabc",
+    "semantic_hash": "181809cfea0e277b6d8cdba812aceabc"
+  },
+  "src/components/Header.astro": {
+    "mtime": 1797553517.2021737,
+    "seen": 1797902021.1116598,
+    "ast_hash": "b85c9ddb0a4e99218fd32b12288a1781",
+    "semantic_hash": "b85c9ddb0a4e99218fd32b12288a1781"
+  },
+  "src/components/Hero.astro": {
+    "mtime": 1797547944.7952778,
+    "seen": 1797902021.111661,
+    "ast_hash": "e6c5948efc35fa5cf314c9d5857b1a79",
+    "semantic_hash": "e6c5948efc35fa5cf314c9d5857b1a79"
+  },
+  "src/components/HowItWorks.astro": {
+    "mtime": 1797543409.2078257,
+    "seen": 1797902021.1116621,
+    "ast_hash": "61f1eb7b45d287825c5f67f9c55e217e",
+    "semantic_hash": "61f1eb7b45d287825c5f67f9c55e217e"
+  },
+  "src/components/Icon.astro": {
+    "mtime": 1797548216.330748,
+    "seen": 1797902021.111663,
+    "ast_hash": "036c0c9c9d79568728b2ea6358b542ae",
+    "semantic_hash": "036c0c9c9d79568728b2ea6358b542ae"
+  },
+  "src/components/Logo.astro": {
+    "mtime": 1797525460.9540584,
+    "seen": 1797902021.111664,
+    "ast_hash": "9bf8ed48bcc0ac2bf6ad6bb38a51e51e",
+    "semantic_hash": "9bf8ed48bcc0ac2bf6ad6bb38a51e51e"
+  },
+  "src/components/ProblemSolution.astro": {
+    "mtime": 1797543421.5697083,
+    "seen": 1797902021.1116652,
+    "ast_hash": "5f51e24975aeb1ef9fdfc78736b603be",
+    "semantic_hash": "5f51e24975aeb1ef9fdfc78736b603be"
+  },
+  "src/components/Proof.astro": {
+    "mtime": 1797478458.4118104,
+    "seen": 1797902021.1116662,
+    "ast_hash": "ef6a9dde9517a1f0ecd3daca987d1977",
+    "semantic_hash": "ef6a9dde9517a1f0ecd3daca987d1977"
+  },
+  "src/components/TaglineReveal.astro": {
+    "mtime": 1797478940.5010371,
+    "seen": 1797902021.1116676,
+    "ast_hash": "93b5abfd3b17be3b201b4dc9861db034",
+    "semantic_hash": "93b5abfd3b17be3b201b4dc9861db034"
+  },
+  "src/content.config.ts": {
+    "mtime": 1797017956.4765186,
+    "seen": 1797902021.1116688,
+    "ast_hash": "b1b22a1d5e75dc2729590a4313d5d241",
+    "semantic_hash": "b1b22a1d5e75dc2729590a4313d5d241"
+  },
+  "src/layouts/Layout.astro": {
+    "mtime": 1797731455.3519318,
+    "seen": 1797902021.1116698,
+    "ast_hash": "cdb14bbf42326dd056236999e64e016f",
+    "semantic_hash": "cdb14bbf42326dd056236999e64e016f"
+  },
+  "src/lib/cart-calc.ts": {
+    "mtime": 1797021897.5839734,
+    "seen": 1797902021.1116705,
+    "ast_hash": "a4ea2e00a5559f00bf65ae1517ba31f0",
+    "semantic_hash": "a4ea2e00a5559f00bf65ae1517ba31f0"
+  },
+  "src/lib/cart-client.ts": {
+    "mtime": 1797461474.7953649,
+    "seen": 1797902021.111672,
+    "ast_hash": "7a7f3d1d2bc56a85ed75ed79e9ccf040",
+    "semantic_hash": "7a7f3d1d2bc56a85ed75ed79e9ccf040"
+  },
+  "src/lib/email.ts": {
+    "mtime": 1797529579.3906977,
+    "seen": 1797902021.1116726,
+    "ast_hash": "782f96786b96d1cd58c46b81c0f8aba1",
+    "semantic_hash": "782f96786b96d1cd58c46b81c0f8aba1"
+  },
+  "src/lib/newsletter.ts": {
+    "mtime": 1797461510.339549,
+    "seen": 1797902021.1116736,
+    "ast_hash": "f0ef27d5282a62a76ad8dff599031e16",
+    "semantic_hash": "f0ef27d5282a62a76ad8dff599031e16"
+  },
+  "src/lib/orders.ts": {
+    "mtime": 1797195060.8898876,
+    "seen": 1797902021.1116745,
+    "ast_hash": "c5e8fba935401938f36ea480be30eb88",
+    "semantic_hash": "c5e8fba935401938f36ea480be30eb88"
+  },
+  "src/lib/payment/mach.ts": {
+    "mtime": 1797105380.1752226,
+    "seen": 1797902021.1116757,
+    "ast_hash": "695ab0fd92efff4029b19667ffa6d541",
+    "semantic_hash": "695ab0fd92efff4029b19667ffa6d541"
+  },
+  "src/lib/payment/webpay.ts": {
+    "mtime": 1797105352.8629913,
+    "seen": 1797902021.1116767,
+    "ast_hash": "cc01e604b2e36d81b83aaf32d072a71b",
+    "semantic_hash": "cc01e604b2e36d81b83aaf32d072a71b"
+  },
+  "src/lib/rate-limit.ts": {
+    "mtime": 1797461540.3328235,
+    "seen": 1797902021.1116776,
+    "ast_hash": "fc4f0abd50a52e1b70735d96dab56270",
+    "semantic_hash": "fc4f0abd50a52e1b70735d96dab56270"
+  },
+  "src/middleware.ts": {
+    "mtime": 1797545171.9923594,
+    "seen": 1797902021.1116788,
+    "ast_hash": "a4db471165c92e3ea50eeaad21569ec9",
+    "semantic_hash": "a4db471165c92e3ea50eeaad21569ec9"
+  },
+  "src/pages/404.astro": {
+    "mtime": 1797543438.1816423,
+    "seen": 1797902021.1116796,
+    "ast_hash": "267e838fb555392d7b9f469ffde98dc5",
+    "semantic_hash": "267e838fb555392d7b9f469ffde98dc5"
+  },
+  "src/pages/admin/ordenes.astro": {
+    "mtime": 1797543990.114432,
+    "seen": 1797902021.1116807,
+    "ast_hash": "1e6dfaa5156cab77a8f819df2d78087f",
+    "semantic_hash": "1e6dfaa5156cab77a8f819df2d78087f"
+  },
+  "src/pages/api/admin/login.ts": {
+    "mtime": 1797461605.7962723,
+    "seen": 1797902021.1116817,
+    "ast_hash": "6fab2f3f6057e604d2a1245b8fb146f8",
+    "semantic_hash": "6fab2f3f6057e604d2a1245b8fb146f8"
+  },
+  "src/pages/api/admin/ordenes.ts": {
+    "mtime": 1797189088.8661165,
+    "seen": 1797902021.111683,
+    "ast_hash": "0d15f031fb2fef70f4470e06224fdf3e",
+    "semantic_hash": "0d15f031fb2fef70f4470e06224fdf3e"
+  },
+  "src/pages/api/contacto.ts": {
+    "mtime": 1797195589.2894044,
+    "seen": 1797902021.111684,
+    "ast_hash": "a8bb13a82da3b4d195a158d5127a6f40",
+    "semantic_hash": "a8bb13a82da3b4d195a158d5127a6f40"
+  },
+  "src/pages/api/cron/check-content.ts": {
+    "mtime": 1797189088.8686285,
+    "seen": 1797902021.111685,
+    "ast_hash": "3092fbf9312a118df97a6615b51402b6",
+    "semantic_hash": "3092fbf9312a118df97a6615b51402b6"
+  },
+  "src/pages/api/newsletter.ts": {
+    "mtime": 1797195567.6887648,
+    "seen": 1797902021.1116865,
+    "ast_hash": "15bc52797240cd4021243b0cda51c6af",
+    "semantic_hash": "15bc52797240cd4021243b0cda51c6af"
+  },
+  "src/pages/api/pago/mach.ts": {
+    "mtime": 1797189088.8716395,
+    "seen": 1797902021.1116874,
+    "ast_hash": "43640d8eabe759c1883c9abd4a8c36f7",
+    "semantic_hash": "43640d8eabe759c1883c9abd4a8c36f7"
+  },
+  "src/pages/api/pago/webpay.ts": {
+    "mtime": 1797189088.8726404,
+    "seen": 1797902021.1116881,
+    "ast_hash": "88b1e7e4ede9718c7d5cdfeb43e0943b",
+    "semantic_hash": "88b1e7e4ede9718c7d5cdfeb43e0943b"
+  },
+  "src/pages/api/pedido.ts": {
+    "mtime": 1797461653.155378,
+    "seen": 1797902021.1116898,
+    "ast_hash": "ff97947abd528e2500965d703528fc11",
+    "semantic_hash": "ff97947abd528e2500965d703528fc11"
+  },
+  "src/pages/aviso-legal.astro": {
+    "mtime": 1797385725.5560043,
+    "seen": 1797902021.1116908,
+    "ast_hash": "f4d3cb81d4c6a63b01eafd1d8543b58a",
+    "semantic_hash": "f4d3cb81d4c6a63b01eafd1d8543b58a"
+  },
+  "src/pages/carrito.astro": {
+    "mtime": 1797543939.427398,
+    "seen": 1797902021.1116917,
+    "ast_hash": "1cd9ee71b13eb33b6971b24967bb8987",
+    "semantic_hash": "1cd9ee71b13eb33b6971b24967bb8987"
+  },
+  "src/pages/catalogo.astro": {
+    "mtime": 1797552398.358385,
+    "seen": 1797902021.111693,
+    "ast_hash": "f5b7e636a541d57838cb3f1759ac9a02",
+    "semantic_hash": "f5b7e636a541d57838cb3f1759ac9a02"
+  },
+  "src/pages/checkout.astro": {
+    "mtime": 1797545629.0967479,
+    "seen": 1797902021.1116939,
+    "ast_hash": "dd0d25f17ddc230d4d668d2fce4cbdfc",
+    "semantic_hash": "dd0d25f17ddc230d4d668d2fce4cbdfc"
+  },
+  "src/pages/condiciones.astro": {
+    "mtime": 1797385733.9902503,
+    "seen": 1797902021.1116946,
+    "ast_hash": "4fdb37c2f29fd31a5b337000d31720a7",
+    "semantic_hash": "4fdb37c2f29fd31a5b337000d31720a7"
+  },
+  "src/pages/contacto.astro": {
+    "mtime": 1797545635.88032,
+    "seen": 1797902021.1116958,
+    "ast_hash": "0ee7ba53d7a0d79773be551de417b324",
+    "semantic_hash": "0ee7ba53d7a0d79773be551de417b324"
+  },
+  "src/pages/cookies.astro": {
+    "mtime": 1797385740.0278308,
+    "seen": 1797902021.111697,
+    "ast_hash": "d068b9353fc3e6f189ec26256fe74b25",
+    "semantic_hash": "d068b9353fc3e6f189ec26256fe74b25"
+  },
+  "src/pages/envios-y-devoluciones.astro": {
+    "mtime": 1797385747.7662826,
+    "seen": 1797902021.111698,
+    "ast_hash": "0d6ea21aecf2e5e92f4ac31683ee98e6",
+    "semantic_hash": "0d6ea21aecf2e5e92f4ac31683ee98e6"
+  },
+  "src/pages/gracias.astro": {
+    "mtime": 1797545685.520569,
+    "seen": 1797902021.1116986,
+    "ast_hash": "0932627c2c288746e044ad9d92757bce",
+    "semantic_hash": "0932627c2c288746e044ad9d92757bce"
+  },
+  "src/pages/index.astro": {
+    "mtime": 1797543880.7751944,
+    "seen": 1797902021.1116998,
+    "ast_hash": "a77ed7f8d1adc0641d08837c173557df",
+    "semantic_hash": "a77ed7f8d1adc0641d08837c173557df"
+  },
+  "src/pages/metodos-de-pago.astro": {
+    "mtime": 1797385875.6138089,
+    "seen": 1797902021.1117008,
+    "ast_hash": "30d337040f3e3b00a4c6db98e697d9d3",
+    "semantic_hash": "30d337040f3e3b00a4c6db98e697d9d3"
+  },
+  "src/pages/preguntas-frecuentes.astro": {
+    "mtime": 1797385754.666584,
+    "seen": 1797902021.1117017,
+    "ast_hash": "8ec298cb6fddbfa4d7965368da3c6cd6",
+    "semantic_hash": "8ec298cb6fddbfa4d7965368da3c6cd6"
+  },
+  "src/pages/prensa.astro": {
+    "mtime": 1797385758.298343,
+    "seen": 1797902021.1117027,
+    "ast_hash": "a089ef7633e7dc26be9d91994edf6f10",
+    "semantic_hash": "a089ef7633e7dc26be9d91994edf6f10"
+  },
+  "src/pages/privacidad.astro": {
+    "mtime": 1797385743.0137024,
+    "seen": 1797902021.111704,
+    "ast_hash": "d9caba715a92a65bf46294a92e6bc34b",
+    "semantic_hash": "d9caba715a92a65bf46294a92e6bc34b"
+  },
+  "src/pages/producto/[slug].astro": {
+    "mtime": 1797891931.3777514,
+    "seen": 1797902021.111705,
+    "ast_hash": "f4a6a0ab0a4c2e0a5bf89be3b66fca6f",
+    "semantic_hash": "f4a6a0ab0a4c2e0a5bf89be3b66fca6f"
+  },
+  "src/pages/sobre-nosotros.astro": {
+    "mtime": 1797545781.5421546,
+    "seen": 1797902021.111706,
+    "ast_hash": "2cb918a6b3544c7738351adbb5a1eb3b",
+    "semantic_hash": "2cb918a6b3544c7738351adbb5a1eb3b"
+  },
+  "src/pages/trabaja-con-nosotros.astro": {
+    "mtime": 1797385761.182355,
+    "seen": 1797902021.1117074,
+    "ast_hash": "de852838dd1a626660a65358086b33d1",
+    "semantic_hash": "de852838dd1a626660a65358086b33d1"
+  },
+  "src/scripts/reveal.js": {
+    "mtime": 1797033875.3559654,
+    "seen": 1797902021.1117086,
+    "ast_hash": "65696b7cddd9af955598806b5024c9ae",
+    "semantic_hash": "65696b7cddd9af955598806b5024c9ae"
+  },
+  "src/styles/global.css": {
+    "mtime": 1797548339.4275496,
+    "seen": 1797902021.1117096,
+    "ast_hash": "25a72926e8924add61e977bfa8bc5baf",
+    "semantic_hash": "25a72926e8924add61e977bfa8bc5baf"
+  },
+  "src/styles/modern.css": {
+    "mtime": 1797884477.580052,
+    "seen": 1797902021.1117108,
+    "ast_hash": "54be78cf25e97906214e6a6e6ca74e74",
+    "semantic_hash": "54be78cf25e97906214e6a6e6ca74e74"
+  },
+  "tsconfig.json": {
+    "mtime": 1797461421.4473243,
+    "seen": 1797902021.1117117,
+    "ast_hash": "8e9b0408117c5cbd6064d1c55840622c",
+    "semantic_hash": "8e9b0408117c5cbd6064d1c55840622c"
+  },
+  "validate-secrets.mjs": {
+    "mtime": 1797195151.0068705,
+    "seen": 1797902021.111713,
+    "ast_hash": "c391bda2aaf68f7ec0a108587b30f301",
+    "semantic_hash": "c391bda2aaf68f7ec0a108587b30f301"
+  },
+  "vercel.json": {
+    "mtime": 1797466994.7335744,
+    "seen": 1797902021.1117144,
+    "ast_hash": "6f1ab34ebad2c27123dcf033414b597b",
+    "semantic_hash": "6f1ab34ebad2c27123dcf033414b597b"
+  },
+  ".agents/skills/figma-designer/SKILL.md": {
+    "mtime": 1797023843.711915,
+    "seen": 1797902021.1117153,
+    "ast_hash": "9644bafce593577024ac315939ab4383",
+    "semantic_hash": "9644bafce593577024ac315939ab4383"
+  },
+  ".agents/skills/landing-page-design/SKILL.md": {
+    "mtime": 1797023843.7124367,
+    "seen": 1797902021.1117165,
+    "ast_hash": "781c3a5b67a414f21c79a0147633d0c2",
+    "semantic_hash": "781c3a5b67a414f21c79a0147633d0c2"
+  },
+  ".claude/skills/figma-designer/SKILL.md": {
+    "mtime": 1797023843.711915,
+    "seen": 1797902021.1117177,
+    "ast_hash": "9644bafce593577024ac315939ab4383",
+    "semantic_hash": "9644bafce593577024ac315939ab4383"
+  },
+  ".claude/skills/landing-page-design/SKILL.md": {
+    "mtime": 1797023843.7124367,
+    "seen": 1797902021.1117187,
+    "ast_hash": "781c3a5b67a414f21c79a0147633d0c2",
+    "semantic_hash": "781c3a5b67a414f21c79a0147633d0c2"
+  },
+  "cookies.txt": {
+    "mtime": 1797198100.9339643,
+    "seen": 1797902021.1117196,
+    "ast_hash": "e9bcd838cb98a39e417d52f2502b7199",
+    "semantic_hash": "e9bcd838cb98a39e417d52f2502b7199"
+  },
+  "public/robots.txt": {
+    "mtime": 1797471893.901816,
+    "seen": 1797902021.111721,
+    "ast_hash": "09280cace7b2b56fb7b50de895e371d9",
+    "semantic_hash": "09280cace7b2b56fb7b50de895e371d9"
+  },
+  "src/content/productos/anillo-personalizado.md": {
+    "mtime": 1797473257.9654195,
+    "seen": 1797906411.1917708,
+    "ast_hash": "09222f1a7c19351e5c8dc6cf824dc46a",
+    "semantic_hash": "09222f1a7c19351e5c8dc6cf824dc46a"
+  },
+  "src/content/productos/busto-coleccion.md": {
+    "mtime": 1797473381.5523121,
+    "seen": 1797906411.1917744,
+    "ast_hash": "4bb8a10ec8fa25ac4d1c9ac46f083840",
+    "semantic_hash": "4bb8a10ec8fa25ac4d1c9ac46f083840"
+  },
+  "src/content/productos/carcasa-electronica.md": {
+    "mtime": 1797473335.3935547,
+    "seen": 1797906411.1917765,
+    "ast_hash": "015ca16c7db0070ddb0f7ef47bb7bb85",
+    "semantic_hash": "015ca16c7db0070ddb0f7ef47bb7bb85"
+  },
+  "src/content/productos/dados-resina.md": {
+    "mtime": 1797473350.8653023,
+    "seen": 1797906411.191778,
+    "ast_hash": "5d3b396ebfe3c064fcd6e1018deace0c",
+    "semantic_hash": "5d3b396ebfe3c064fcd6e1018deace0c"
+  },
+  "src/content/productos/gancho-pared.md": {
+    "mtime": 1797473413.2575674,
+    "seen": 1797906411.19178,
+    "ast_hash": "396c598f1a3fa8238541a75ff84057fb",
+    "semantic_hash": "396c598f1a3fa8238541a75ff84057fb"
+  },
+  "src/content/productos/miniatura-dragon.md": {
+    "mtime": 1797473238.9378655,
+    "seen": 1797906411.1917815,
+    "ast_hash": "2e0576318b47fbc3fce59f3a9ae5fc02",
+    "semantic_hash": "2e0576318b47fbc3fce59f3a9ae5fc02"
+  },
+  "src/content/productos/miniatura-guerrero.md": {
+    "mtime": 1797473301.5950892,
+    "seen": 1797906411.1917832,
+    "ast_hash": "6212cfb07006cbfc187b589c88f2237a",
+    "semantic_hash": "6212cfb07006cbfc187b589c88f2237a"
+  },
+  "src/content/productos/miniatura-mago.md": {
+    "mtime": 1797473447.7317052,
+    "seen": 1797906411.1917849,
+    "ast_hash": "48a0d5cfdd9c652dd936cea850074de7",
+    "semantic_hash": "48a0d5cfdd9c652dd936cea850074de7"
+  },
+  "src/content/productos/organizador-escritorio.md": {
+    "mtime": 1797473293.2321348,
+    "seen": 1797906411.1917865,
+    "ast_hash": "1300cdfbdb59ab21b5c5093a0ddf1dba",
+    "semantic_hash": "1300cdfbdb59ab21b5c5093a0ddf1dba"
+  },
+  "src/content/productos/prototipo-funcional.md": {
+    "mtime": 1797473428.6575127,
+    "seen": 1797906411.1917877,
+    "ast_hash": "86d9546e30851f356ef7b29ef6cf4953",
+    "semantic_hash": "86d9546e30851f356ef7b29ef6cf4953"
+  },
+  "src/content/productos/repuesto-lavadora.md": {
+    "mtime": 1797473366.704194,
+    "seen": 1797906411.1917899,
+    "ast_hash": "68443e61e1aeb560762d7c95ee3e89e6",
+    "semantic_hash": "68443e61e1aeb560762d7c95ee3e89e6"
+  },
+  "src/content/productos/soporte-impresora.md": {
+    "mtime": 1797473276.7053316,
+    "seen": 1797906411.191791,
+    "ast_hash": "6f659f025e0f7db55e0842e3b68331ed",
+    "semantic_hash": "6f659f025e0f7db55e0842e3b68331ed"
+  },
+  "src/content/productos/test-producto.md": {
+    "mtime": 1797473460.518052,
+    "seen": 1797906411.191793,
+    "ast_hash": "9b9f61e65063964474dffed47afbdbd5",
+    "semantic_hash": "9b9f61e65063964474dffed47afbdbd5"
+  },
+  "public/apple-touch-icon.svg": {
+    "mtime": 1797019130.5934799,
+    "seen": 1797906411.1918135,
+    "ast_hash": "b16be36c82ff6c1a4640e4b86ea53269",
+    "semantic_hash": "b16be36c82ff6c1a4640e4b86ea53269"
+  },
+  "public/icons/payment/banco.svg": {
+    "mtime": 1797178022.437673,
+    "seen": 1797906411.1918218,
+    "ast_hash": "cd45d5d5d9600b94fdf9849b089baf0b",
+    "semantic_hash": "cd45d5d5d9600b94fdf9849b089baf0b"
+  },
+  "public/icons/payment/mach.svg": {
+    "mtime": 1797122543.3237603,
+    "seen": 1797906411.1918244,
+    "ast_hash": "7647bdde6a6b055727aaca109d604ee1",
+    "semantic_hash": "7647bdde6a6b055727aaca109d604ee1"
+  },
+  "public/images/placeholders/bust.svg": {
+    "mtime": 1797101799.6445537,
+    "seen": 1797906411.1918259,
+    "ast_hash": "542d8dbc973a01c6d2774d3580da442c",
+    "semantic_hash": "542d8dbc973a01c6d2774d3580da442c"
+  },
+  "public/images/placeholders/dice.svg": {
+    "mtime": 1797101747.9600022,
+    "seen": 1797906411.1918273,
+    "ast_hash": "44d27360044ab31c67b833045049ebf8",
+    "semantic_hash": "44d27360044ab31c67b833045049ebf8"
+  },
+  "public/images/placeholders/generic.svg": {
+    "mtime": 1797101882.1377082,
+    "seen": 1797906411.1918285,
+    "ast_hash": "ac45d308efbbd021310d22fea03aa4f6",
+    "semantic_hash": "ac45d308efbbd021310d22fea03aa4f6"
+  },
+  "public/images/placeholders/hook.svg": {
+    "mtime": 1797101823.6344461,
+    "seen": 1797906411.19183,
+    "ast_hash": "85a542dbfa1697405ee0fff84022ce2b",
+    "semantic_hash": "85a542dbfa1697405ee0fff84022ce2b"
+  },
+  "public/images/placeholders/jewelry.svg": {
+    "mtime": 1797101653.9877942,
+    "seen": 1797906411.1918316,
+    "ast_hash": "4786b4f7dacf1aa06819198abbd63a61",
+    "semantic_hash": "4786b4f7dacf1aa06819198abbd63a61"
+  },
+  "public/images/placeholders/organizer.svg": {
+    "mtime": 1797101717.295489,
+    "seen": 1797906411.1918328,
+    "ast_hash": "9c0977cbd1486828892cca7ead6956d2",
+    "semantic_hash": "9c0977cbd1486828892cca7ead6956d2"
+  },
+  "public/images/placeholders/printer-part.svg": {
+    "mtime": 1797101679.4071212,
+    "seen": 1797906411.1918342,
+    "ast_hash": "42ec64b424072ce7145a9f740ff59ded",
+    "semantic_hash": "42ec64b424072ce7145a9f740ff59ded"
+  },
+  "public/images/placeholders/prototype.svg": {
+    "mtime": 1797101859.64581,
+    "seen": 1797906411.1918352,
+    "ast_hash": "eee2c15aad0a9e908ec8380c913a7b6c",
+    "semantic_hash": "eee2c15aad0a9e908ec8380c913a7b6c"
+  }
+}
