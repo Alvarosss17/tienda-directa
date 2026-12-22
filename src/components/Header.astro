@@ -44,10 +44,7 @@ const navLinks = [
         <Icon name="moon" size={20} class="text-ink block dark:hidden" aria-hidden="true" />
       </button>
 
-      <a href="/carrito" class="btn btn--secondary btn--md min-w-[170px] justify-center whitespace-nowrap button-md" aria-label="Ver carrito">
-        <Icon name="shoppingBag" size={20} />
-        <span class="hidden sm:inline-block">Carrito</span>
-      </a>
+      <CartButton cspNonce={cspNonce} />
 
       <a href="/contacto" class="btn btn--primary btn--md min-w-[170px] justify-center whitespace-nowrap button-md">
         <Icon name="phone" size={20} />
