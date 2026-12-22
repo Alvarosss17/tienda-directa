@@ -72,8 +72,6 @@ function calcTotals(cart) {
 }
 
 // --- Dropdown del carrito en el header (solo si existe el botón) ---
-// Se ejecuta en DOMContentLoaded porque cart.js vive en el <head> y el
-// botón del header está más abajo en el body.
 document.addEventListener('DOMContentLoaded', () => {
   const cartButton = document.getElementById('cart-button');
   if (!cartButton) return;
@@ -83,12 +81,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const cartItems = document.getElementById('header-cart-items');
   const cartEmpty = document.getElementById('header-cart-empty');
   const cartFooter = document.getElementById('header-cart-footer');
-  const cartCount = document.getElementById('header-cart-count');
   const cartSubtotal = document.getElementById('header-cart-subtotal');
   const cartShipping = document.getElementById('header-cart-shipping');
   const cartTotal = document.getElementById('header-cart-total');
   const cartError = document.getElementById('header-cart-error');
   const cartLoading = document.getElementById('header-cart-loading');
+
+  // Obtener el badge dinámicamente en cada render (no capturar referencia estática)
+  function getCartCountEl() { return document.getElementById('header-cart-count'); }
 
   let isOpen = false;
 
@@ -169,16 +169,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Sincroniza el badge del header con el carrito real
+  function updateBadge() {
+    const cart = loadCart() || [];
+    const { itemCount } = calcTotals(cart);
+    const cartCount = getCartCountEl();
+    if (cartCount) {
+      cartCount.textContent = itemCount > 99 ? '99+' : itemCount.toString();
+      cartCount.classList.toggle('hidden', itemCount === 0);
+    }
+  }
+
   function renderCart() {
     showLoading(true);
     showError(null);
     try {
       const cart = loadCart() || [];
       const { subtotal, shipping, total, itemCount } = calcTotals(cart);
-      if (cartCount) {
-        cartCount.textContent = itemCount > 99 ? '99+' : itemCount.toString();
-        cartCount.classList.toggle('hidden', itemCount === 0);
-      }
+      updateBadge();
       if (cart.length === 0) {
         if (cartEmpty) cartEmpty.style.display = 'block';
         if (cartFooter) cartFooter.classList.add('hidden');
